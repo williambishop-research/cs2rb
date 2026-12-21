@@ -10,8 +10,10 @@ B. Stored database timestamps (evidence/stored_round_timestamps.parquet): plant 
    freeze-end ticks for rounds from late July 2026 on, used to check the v1.0 plant
    flag for look-ahead and to measure the freeze-end estimate behind elapsed_s.
 
-The output matches results/eligibility_audit.json (produced before release from
-the same underlying tables) field for field.
+The output reproduces the canary and stored-timestamp audit sections of
+results/eligibility_audit.json (which was produced before release from the same
+underlying tables and also carries build metadata). Requires the released state
+tables under data/states/ (from Zenodo) in addition to evidence/.
 """
 from __future__ import annotations
 
@@ -41,7 +43,7 @@ def main():
     a["live"] = (a.tick >= a.freeze_end_tick) & (a.tick < a.resolution_tick)
     a["true_planted"] = a.plant_tick.notna() & (a.tick >= a.plant_tick)
     kept = a[a.kept_in_v1]
-    res = kept[~kept.live]
+    res = kept[~kept.live & (kept.tick >= kept.resolution_tick)]
     after = int((a.tick >= a.resolution_tick).sum())
     canary = {
         "rounds": int(rounds.shape[0]), "recordings": int(rounds.demo_id.nunique()),
@@ -52,14 +54,20 @@ def main():
         "v1_kept_states_after_resolution": int(len(res)),
         "v1_kept_after_resolution_share": float(len(res) / max(len(kept), 1)),
         "v1_kept_after_resolution_by_raw_win_reason": res.win_reason.value_counts().to_dict(),
-        "v1_kept_after_resolution_seconds": {q: float(np.quantile((res.tick - res.resolution_tick) / TICK, x))
-                                               for q, x in (("median", .5), ("p90", .9), ("max", 1.0))},
+        "v1_kept_after_resolution_seconds": (
+            {q: float(np.quantile((res.tick - res.resolution_tick) / TICK, x))
+             for q, x in (("median", .5), ("p90", .9), ("max", 1.0))}
+            if len(res) else {"median": 0.0, "p90": 0.0, "max": 0.0}
+        ),
         "historical_after_resolution_removed_share": float(1 - len(res) / max(after, 1)),
         "kept_by_partition": kept.partition.value_counts().to_dict(),
         "plant_flag_on_before_raw_plant": int(((kept.v01_planted == 1) & ~kept.true_planted & kept.plant_tick.notna()).sum()),
         "plant_flag_on_raw_round_without_plant": int(((kept.v01_planted == 1) & kept.plant_tick.isna()).sum()),
         "plant_flag_late": int(((kept.v01_planted == 0) & kept.true_planted).sum()),
-        "plant_flag_late_seconds_max": float(((kept.tick - kept.plant_tick) / TICK)[(kept.v01_planted == 0) & kept.true_planted].max()),
+        "plant_flag_late_seconds_max": (
+            float(((kept.tick - kept.plant_tick) / TICK)[(kept.v01_planted == 0) & kept.true_planted].max())
+            if ((kept.v01_planted == 0) & kept.true_planted).any() else 0.0
+        ),
     }
     stored = pd.read_parquet(args.evidence / "stored_round_timestamps.parquet")
     b = []
@@ -76,9 +84,11 @@ def main():
     stored_audit = {
         "v1_states_in_rounds_with_stored_plant": int(len(bp)),
         "rounds_with_stored_plant": int(bp[["demo_id", "round_num"]].drop_duplicates().shape[0]),
+        "by_partition": bp.partition.value_counts().to_dict(),
         "plant_flag_on_before_stored_plant": int(len(early)),
         "plant_flag_on_before_stored_plant_max_seconds": float(((early.stored_plant_tick - early.tick) / TICK).max()) if len(early) else 0.0,
         "plant_flag_late": int(len(late)),
+        "plant_flag_late_max_seconds": float(((late.tick - late.stored_plant_tick) / TICK).max()) if len(late) else 0.0,
         "rounds_with_stored_freeze_end": int(len(bf)),
         "freeze_end_estimate_minus_stored_seconds": {q: float(np.quantile(err, x)) for q, x in
                                                      (("p01", .01), ("p05", .05), ("median", .5), ("p95", .95), ("p99", .99))},

@@ -1,0 +1,347 @@
+{
+ "note": "Post hoc check added on 21 December 2026 and refined on 22 December 2026, after the holdout results were known. Not in PROTOCOL_v1.1.md.",
+ "stored_timestamp_check": {
+  "states_checked": 369411,
+  "rounds_checked": 18608,
+  "matches_checked_utc": {
+   "first": "2026-07-21",
+   "last": "2026-08-18"
+  },
+  "late_states": 2596,
+  "late_share_of_states": 0.007027403082203833,
+  "rounds_with_late_states": 2008,
+  "plant_time_known": {
+   "rounds": 18469,
+   "rounds_with_late_states": 1880,
+   "late_states": 1880,
+   "max_states_per_round": 1,
+   "rounds_within_1s": 1879,
+   "max_seconds": 2.4375,
+   "flag_turns_on_later": {
+    "rounds": 1796,
+    "rounds_within_1s": 1795
+   },
+   "last_kept_state": {
+    "rounds": 84,
+    "max_seconds": 0.890625,
+    "by_win_reason": {
+     "bomb_defused": 3,
+     "ct_killed": 81
+    }
+   }
+  },
+  "plant_time_missing": {
+   "rounds": 139,
+   "rounds_flag_ever_on": 0,
+   "rounds_with_late_states": 128,
+   "late_states": 716,
+   "share_of_rounds_checked": 0.006878761822871883,
+   "share_of_states_checked": 0.0019382205727495932,
+   "freeze_end_missing": {
+    "rounds": 132,
+    "round_1": 131,
+    "rounds_with_late_states": 121,
+    "round_1_with_late_states": 121,
+    "late_states": 606,
+    "max_seconds": 46.859375,
+    "by_win_reason": {
+     "bomb_defused": 28,
+     "bomb_exploded": 22,
+     "ct_killed": 71
+    }
+   },
+   "plant_before_freeze_end": {
+    "rounds": 7,
+    "round_1": 0,
+    "rounds_with_late_states": 7,
+    "round_1_with_late_states": 0,
+    "late_states": 110,
+    "max_seconds": 165.140625,
+    "by_win_reason": {
+     "bomb_exploded": 1,
+     "ct_killed": 4,
+     "t_killed": 1,
+     "time_ran_out": 1
+    },
+    "seconds_before_freeze_end": [
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     53.46875,
+     64.21875
+    ]
+   }
+  },
+  "exploded_rounds_export_end_after_stored_plant_seconds": {
+   "freeze_end_missing": {
+    "rounds": 22,
+    "median": 44.2734375,
+    "min": 41.8125,
+    "max": 46.859375
+   },
+   "flag_on": {
+    "rounds": 6064,
+    "median": 44.375,
+    "p01": 34.76390625,
+    "p99": 47.90625
+   }
+  }
+ },
+ "corpus": {
+  "rounds_with_states": 273053,
+  "bomb_ended_rounds": 81660,
+  "flag_never_on_rounds": 635,
+  "flag_never_on_share_of_bomb_ended": 0.007776144991427872,
+  "by_round": {
+   "round_1": {
+    "bomb_ended_rounds": 3266,
+    "flag_never_on_rounds": 385,
+    "flag_never_on_share_of_bomb_ended": 0.11788120024494794
+   },
+   "later_rounds": {
+    "bomb_ended_rounds": 78394,
+    "flag_never_on_rounds": 250,
+    "flag_never_on_share_of_bomb_ended": 0.003189019567824068
+   }
+  },
+  "by_win_reason": {
+   "bomb_defused": 333,
+   "bomb_exploded": 302
+  },
+  "states_in_those_rounds": 8988,
+  "share_of_states": 0.0018846781620571594,
+  "recordings_involved": 625,
+  "by_partition": {
+   "test": {
+    "bomb_ended_rounds": 12140,
+    "flag_never_on_rounds": 109
+   },
+   "train": {
+    "bomb_ended_rounds": 57157,
+    "flag_never_on_rounds": 411
+   },
+   "validation": {
+    "bomb_ended_rounds": 12363,
+    "flag_never_on_rounds": 115
+   }
+  }
+ },
+ "holdout": {
+  "rounds_with_states": 68348,
+  "bomb_ended_rounds": 20715,
+  "flag_never_on_rounds": 180,
+  "flag_never_on_share_of_bomb_ended": 0.008689355539464157,
+  "by_round": {
+   "round_1": {
+    "bomb_ended_rounds": 871,
+    "flag_never_on_rounds": 109,
+    "flag_never_on_share_of_bomb_ended": 0.1251435132032147
+   },
+   "later_rounds": {
+    "bomb_ended_rounds": 19844,
+    "flag_never_on_rounds": 71,
+    "flag_never_on_share_of_bomb_ended": 0.003577907679903245
+   }
+  },
+  "by_win_reason": {
+   "bomb_defused": 89,
+   "bomb_exploded": 91
+  },
+  "states_in_those_rounds": 2537,
+  "share_of_states": 0.0021282182275138267,
+  "recordings_involved": 177
+ },
+ "exclusion": {
+  "test": {
+   "s0.2": {
+    "point": -1.4103047965140925,
+    "lo": -2.383607117943513,
+    "hi": -0.4370024750846717,
+    "se": 0.45278908411650526,
+    "se_boot": 0.3301419552895413,
+    "sd_seed": 0.6197555777971253,
+    "dof": 13.675501268005103,
+    "boot_lo": -2.0707852340305815,
+    "boot_hi": -0.77511417148696,
+    "seed_points": [
+     -0.5787939911131365,
+     -2.0793969834934596,
+     -1.4933100249292566,
+     -1.4897181865205216
+    ],
+    "states": 710042.0,
+    "matches": 1048
+   },
+   "s1": {
+    "point": -0.9693242559948997,
+    "lo": -1.8432054144685504,
+    "hi": -0.09544309752124917,
+    "se": 0.42829733673135734,
+    "se_boot": 0.35508006175126744,
+    "sd_seed": 0.47898542106368863,
+    "dof": 30.685524642129078,
+    "boot_lo": -1.6725501756713768,
+    "boot_hi": -0.2808094977081489,
+    "seed_points": [
+     -1.2928361726912072,
+     -1.210817328799522,
+     -1.1144237474635101,
+     -0.2592197750253096
+    ],
+    "states": 710042.0,
+    "matches": 1048
+   },
+   "change": {
+    "point": 0.4409805405192361,
+    "lo": -0.8492098238273623,
+    "hi": 1.7311709048658344,
+    "se": 0.5873714182572187,
+    "se_boot": 0.4078346824722831,
+    "sd_seed": 0.8454018092202752,
+    "dof": 11.18509777113092,
+    "boot_lo": -0.3479513640583617,
+    "boot_hi": 1.2438017739915659,
+    "seed_points": [
+     -0.71404218157807,
+     0.8685796546940103,
+     0.37888627746577586,
+     1.2304984114952315
+    ],
+    "states": 710042.0,
+    "matches": 1048
+   },
+   "excluded_states": 1609,
+   "excluded_share_of_states": 0.0022609397021854383,
+   "excluded_rounds": 109,
+   "rounds": 40679
+  },
+  "test_with_stored_check": {
+   "s0.2": {
+    "point": -1.4364821930572982,
+    "lo": -2.4028916266831226,
+    "hi": -0.47007275943147364,
+    "se": 0.4502663354929907,
+    "se_boot": 0.3294480642244181,
+    "sd_seed": 0.6138525746694239,
+    "dof": 13.895136635784013,
+    "boot_lo": -2.0925126752170358,
+    "boot_hi": -0.8015595756751607,
+    "seed_points": [
+     -0.5962878174612178,
+     -2.070346004360177,
+     -1.5665628921742083,
+     -1.5127320582335664
+    ],
+    "states": 709023.0,
+    "matches": 1048
+   },
+   "s1": {
+    "point": -0.984140009945999,
+    "lo": -1.8416582149569545,
+    "hi": -0.12662180493504357,
+    "se": 0.4226514643091197,
+    "se_boot": 0.35605094615358934,
+    "sd_seed": 0.45546452782089153,
+    "dof": 35.592009808980784,
+    "boot_lo": -1.6905016250847007,
+    "boot_hi": -0.2930389305323134,
+    "seed_points": [
+     -1.2871681748624317,
+     -1.21637929007208,
+     -1.124750722464605,
+     -0.3082618523848659
+    ],
+    "states": 709023.0,
+    "matches": 1048
+   },
+   "change": {
+    "point": 0.4523421831113281,
+    "lo": -0.8132085037607468,
+    "hi": 1.717892869983403,
+    "se": 0.5797087772359918,
+    "se_boot": 0.40811351687830694,
+    "sd_seed": 0.8234212135855344,
+    "dof": 11.792137527926993,
+    "boot_lo": -0.34123796706841486,
+    "boot_hi": 1.257671190675595,
+    "seed_points": [
+     -0.6908803574011999,
+     0.8539667142881775,
+     0.4418121697096268,
+     1.2044702058487076
+    ],
+    "states": 709023.0,
+    "matches": 1048
+   },
+   "excluded_states": 2628,
+   "excluded_share_of_states": 0.003692821340797625,
+   "excluded_rounds": 185,
+   "rounds": 40679
+  },
+  "holdout": {
+   "s0.2": {
+    "point": -1.418046002284844,
+    "lo": -2.0665233078444327,
+    "hi": -0.769568696725255,
+    "se": 0.32058958935466936,
+    "se_boot": 0.27249959285602143,
+    "sd_seed": 0.3377671191569606,
+    "dof": 38.95555707758938,
+    "boot_lo": -1.9563978366266888,
+    "boot_hi": -0.8821348873533774,
+    "seed_points": [
+     -0.976312176511111,
+     -1.7671834950432512,
+     -1.5666844790922734,
+     -1.3620038584927037
+    ],
+    "states": 1189540.0,
+    "matches": 1536
+   },
+   "s1": {
+    "point": -0.6036317786249477,
+    "lo": -1.1870286960270808,
+    "hi": -0.020234861222814468,
+    "se": 0.2941834766823061,
+    "se_boot": 0.267999488859444,
+    "sd_seed": 0.242653596090935,
+    "dof": 103.6972918636211,
+    "boot_lo": -1.1177939690484786,
+    "boot_hi": -0.07998362711997435,
+    "seed_points": [
+     -0.8901480340720528,
+     -0.7114962462804799,
+     -0.45717561506666643,
+     -0.3557072190804449
+    ],
+    "states": 1189540.0,
+    "matches": 1536
+   },
+   "change": {
+    "point": 0.8144142236599187,
+    "lo": -0.016116353117020806,
+    "hi": 1.644944800436858,
+    "se": 0.4003217284237624,
+    "se_boot": 0.31762520802698546,
+    "sd_seed": 0.4873262294356946,
+    "dof": 21.857412144328066,
+    "boot_lo": 0.20280502561927966,
+    "boot_hi": 1.4423411636538352,
+    "seed_points": [
+     0.08616414243903082,
+     1.0556872487627855,
+     1.1095088640256154,
+     1.0062966394122626
+    ],
+    "states": 1189540.0,
+    "matches": 1536
+   },
+   "excluded_states": 2537,
+   "excluded_share_of_states": 0.002128218227513856,
+   "excluded_rounds": 180,
+   "rounds": 68348
+  }
+ }
+}

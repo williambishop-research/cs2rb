@@ -1,0 +1,9 @@
+State of the test-period analysis when the holdout comparisons were first computed (29 November 2026, 14:34 AEDT).
+SHA-256 of results_test.json, paper_source/paragraphs.py and paper_source/template.md at that moment, in my working copy:
+
+e2bf6ec32bcc2bf565d5494540b2a52114aadb1d2176b4c66aa818cd075fab65  results_test.json
+d1af1817197d116f05bda8582e36f6427bfffde6cef7f7e26afff4c669a5e23f  paper_v11/paragraphs.py
+0b458ecd3c7a79cb1b08e5da7a82072c9b97bf59d85a71c867c8218245f234e7  paper_v11/template.md
+
+results_test.json has not changed since (same hash). paragraphs.py and template.md changed afterwards only to add the
+holdout sentences, the two procedural disclosures in Section 4.5, wording fixes and the path changes for packaging.

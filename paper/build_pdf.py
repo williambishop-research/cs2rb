@@ -294,7 +294,7 @@ def build(src: Path, out: Path, font_dir: Path, author: str, allow_placeholders:
     left = sorted(set(PLACEHOLDER.findall(text)))
     if left and not allow_placeholders:
         raise SystemExit("unfilled release fields " + ", ".join(left)
-                         + " -- run paper/release.py first, or pass --allow-placeholders")
+                         + " -- run paper/release_fill.py first, or pass --allow-placeholders")
     register_fonts(font_dir)
     from reportlab import rl_config
     rl_config.canvas_basefontname = "body"     # keep Helvetica out of the page preamble
