@@ -1,7 +1,9 @@
-"""Render the CS2RB paper (a Markdown subset) to a self-contained PDF.
+"""Render the CS2RB version 1.0 paper (a Markdown subset) to a self-contained PDF.
+
+The current paper is typeset with benchmark/v1_2/build_pdf.py.
 
 Usage:
-  python paper/build_pdf.py                         # paper/CS2RB.md -> paper/CS2RB.pdf
+  python paper/build_pdf.py                         # paper/CS2RB_v1.0.md -> paper/CS2RB_v1.0.pdf
   python paper/build_pdf.py --src FILE.md --out FILE.pdf
   python paper/build_pdf.py --allow-placeholders    # build while {{RELEASE}} fields are unfilled
 
@@ -38,8 +40,8 @@ from reportlab.platypus import (Image, KeepTogether, Paragraph, SimpleDocTemplat
                                 Spacer, Table, TableStyle)
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_SRC = HERE / "CS2RB.md"
-DEFAULT_OUT = HERE / "CS2RB.pdf"
+DEFAULT_SRC = HERE / "CS2RB_v1.0.md"
+DEFAULT_OUT = HERE / "CS2RB_v1.0.pdf"
 DEFAULT_FONT_DIR = Path(r"C:\Windows\Fonts")
 
 # family -> (regular, bold, italic, bold-italic); "file#N" selects face N of a .ttc
@@ -294,7 +296,7 @@ def build(src: Path, out: Path, font_dir: Path, author: str, allow_placeholders:
     left = sorted(set(PLACEHOLDER.findall(text)))
     if left and not allow_placeholders:
         raise SystemExit("unfilled release fields " + ", ".join(left)
-                         + " -- run paper/release_fill.py first, or pass --allow-placeholders")
+                         + " -- fill them, or pass --allow-placeholders")
     register_fonts(font_dir)
     from reportlab import rl_config
     rl_config.canvas_basefontname = "body"     # keep Helvetica out of the page preamble

@@ -1,0 +1,644 @@
+{
+ "check": "Matches and maps in CS2RB, compared with the matches in our match list for the same period",
+ "status": "Post hoc: added in version 1.2 after the holdout results were known, not part of PROTOCOL_v1.1.md. Counts only, no model is scored.",
+ "source": {
+  "note": "Teams, rankings, online status and results come from a match list that is not released. The match list is an extract of the project database named in benchmark/holdout_protocol.md. It holds the matches that the database collected from the source of the recordings, with starts from 22 January to 25 September 2026 (UTC). A match that the list lacks cannot be counted here. Only the counts below are published. The block released_files comes from the released files alone.",
+  "match_list_sha256": {
+   "matches.parquet": "503880459e8b7b8a532da914ca3868b1b1277094cd42e09c79a9222615f80d22",
+   "maps.parquet": "ea482774bee479da8ec47ca96279738f4df50e350f1d689f1bb87e6092d31ed9"
+  }
+ },
+ "definitions": {
+  "rank": "The source of the recordings has its own world team ranking. The rank of a team is its position in that ranking as shown on the page of the match, which is the position at the time of the match. The pages of matches from 11 September 2026 also show a second ranking, which is not used here. A team without a position is unranked, and a_team_unranked means that at least one of the two teams is unranked. both_top_30 means that both teams hold position 30 or better. A match with an unranked team is never in a both_top group.",
+  "by_level": "In the block coverage, each listed match is in exactly one of five groups. If both teams are ranked, the lower-placed team decides: position 1 to 30 (both_top_30), 31 to 50 (both_top_50_not_30), 51 to 100 (both_top_100_not_50) or beyond 100 (both_ranked_not_both_top_100, in which one team or both teams are beyond 100). All matches with at least one unranked team are in a_team_unranked. In the other blocks the groups both_top_30, both_top_50 and both_top_100 overlap: each contains the one before it.",
+  "listed_match": "A match in our match list with a final score on at least one of the seven benchmark maps (six maps, without Overpass, in the holdout window).",
+  "known_map": "One of these maps in a listed match with a final score in the list.",
+  "included": "The match, or that map of the match, has released states in CS2RB.",
+  "corpus_window": "From the first to the last start of a corpus match, both included. The calendar window begins at 22 January 2026 00:00 UTC instead and ends with 18 August.",
+  "holdout_window": "19 August 2026 00:00 UTC to the end of 25 September 2026 UTC.",
+  "11_june": "before_11_june and from_11_june split at the start of the match, 11 June 2026 00:00 UTC.",
+  "entry": "A match-map entry is one map of one match. It has exactly one recording. In released_files and entries_by_partition, matches and both_top_30_matches count different matches. A match with maps in more than one partition counts in each of them.",
+  "online": "The source marks the match as played online. All other matches are LAN matches.",
+  "median_rank_of_ranked_teams": "Median over the two sides of every match, without unranked teams. In matches_by_period each match counts once, and in entries_by_partition each entry. ranked_teams is the number of these sides, so a team counts once for each of its matches or entries.",
+  "share": "In the blocks top_30_matches, coverage and holdout_recordings, included divided by listed. Elsewhere, n divided by the number of matches or entries of the block.",
+  "team_overlap": "For each entry, whether its teams also play in a training entry of the same map. A team is identified by the source's own team number, so a renamed team stays the same team. Its players can have changed. A line-up that moves to another organisation gets that organisation's number and then counts as a different team, so neither_team does not mean that the players are new.",
+  "thin_stretches": "Days (UTC) on which at least 30% of the known maps have no processed recording at all. Such days are joined when at most one other day lies between them. The threshold was set after these stretches had been noticed. Any threshold from 30% to 50% gives the same three. At 25%, 6 March and 10 March are added. The block days_with_less_than_half_of_the_known_maps lists single days (UTC) by the share of known maps that are included.",
+  "recording": "Only processed recordings can be counted. with_positions: processed with player positions and in the project database when the holdout was built (backup of 26 September 2026). with_positions_later: added after that. without_positions: processed only with an earlier parser that did not keep positions. The block recordings_held counts these recordings. not_included_with_a_recording_without_positions counts the matches in which this holds for at least one known map.",
+  "overpass_and_cache": "Overpass is one of the seven benchmark maps. The list has no Overpass map after the start given here, so the holdout has none. Cache is not a benchmark map. The Cache counts and all_maps_in_the_holdout_window count maps with a final score in the list. The list also has four such maps on Train and one on Cobblestone, all before March 2026. They are not benchmark maps either and are not counted in any block.",
+  "no_recording": "Known maps for which no processed recording is in the project database. A recording that was obtained but could not be processed would also count here, and so do the maps of one show match (23 February 2026), whose recordings carry the names of modified map versions. In coverage and holdout_recordings, without_positions and no_recording count maps that are not included."
+ },
+ "released_files": {
+  "corpus": {
+   "entries": 12742,
+   "recordings": 12742,
+   "matches": 5725,
+   "maps": 7,
+   "first_start_utc": "2026-01-22 18:05",
+   "last_start_utc": "2026-08-18 17:25"
+  },
+  "train": {
+   "entries": 8922,
+   "recordings": 8922,
+   "matches": 4079,
+   "maps": 7,
+   "first_start_utc": "2026-01-22 18:05",
+   "last_start_utc": "2026-06-08 17:30"
+  },
+  "validation": {
+   "entries": 1906,
+   "recordings": 1906,
+   "matches": 1100,
+   "maps": 7,
+   "first_start_utc": "2026-05-02 01:00",
+   "last_start_utc": "2026-07-25 12:50"
+  },
+  "test": {
+   "entries": 1914,
+   "recordings": 1914,
+   "matches": 1048,
+   "maps": 7,
+   "first_start_utc": "2026-05-28 17:10",
+   "last_start_utc": "2026-08-18 17:25"
+  },
+  "holdout": {
+   "entries": 3182,
+   "recordings": 3182,
+   "matches": 1536,
+   "maps": 6,
+   "first_start_utc": "2026-08-19 08:00",
+   "last_start_utc": "2026-09-25 18:45"
+  }
+ },
+ "top_30_matches": {
+  "corpus_window": {
+   "first_start_utc": "2026-01-22 18:05",
+   "last_start_utc": "2026-08-18 17:25",
+   "before_11_june": {
+    "listed_matches": 359,
+    "included": 4,
+    "share": 0.011142061281337047,
+    "not_included": 355,
+    "not_included_with_a_recording_without_positions": 351
+   },
+   "from_11_june": {
+    "listed_matches": 96,
+    "included": 89,
+    "share": 0.9270833333333334,
+    "not_included": 7,
+    "not_included_with_a_recording_without_positions": 0
+   }
+  },
+  "calendar_window": {
+   "first_day": "2026-01-22",
+   "last_day": "2026-08-18",
+   "before_11_june": {
+    "listed_matches": 361,
+    "included": 4,
+    "share": 0.0110803324099723,
+    "not_included": 357,
+    "not_included_with_a_recording_without_positions": 351
+   },
+   "from_11_june": {
+    "listed_matches": 96,
+    "included": 89,
+    "share": 0.9270833333333334,
+    "not_included": 7,
+    "not_included_with_a_recording_without_positions": 0
+   }
+  }
+ },
+ "entries_by_partition": {
+  "train": {
+   "entries": 8922,
+   "both_top_30": {
+    "n": 11,
+    "share": 0.0012329074198610178
+   },
+   "both_top_50": {
+    "n": 325,
+    "share": 0.03642681013225734
+   },
+   "both_top_100": {
+    "n": 1979,
+    "share": 0.22181125308226854
+   },
+   "a_team_unranked": {
+    "n": 1903,
+    "share": 0.21329298363595606
+   },
+   "online": {
+    "n": 6559,
+    "share": 0.7351490697153105
+   },
+   "ranked_teams": 15678,
+   "median_rank_of_ranked_teams": 109.0,
+   "matches": 4079,
+   "both_top_30_matches": 4
+  },
+  "validation": {
+   "entries": 1906,
+   "both_top_30": {
+    "n": 114,
+    "share": 0.05981112277019937
+   },
+   "both_top_50": {
+    "n": 194,
+    "share": 0.10178384050367262
+   },
+   "both_top_100": {
+    "n": 543,
+    "share": 0.2848898216159496
+   },
+   "a_team_unranked": {
+    "n": 550,
+    "share": 0.2885624344176285
+   },
+   "online": {
+    "n": 1247,
+    "share": 0.6542497376705142
+   },
+   "ranked_teams": 3113,
+   "median_rank_of_ranked_teams": 100.0,
+   "matches": 1100,
+   "both_top_30_matches": 55
+  },
+  "test": {
+   "entries": 1914,
+   "both_top_30": {
+    "n": 88,
+    "share": 0.04597701149425287
+   },
+   "both_top_50": {
+    "n": 179,
+    "share": 0.09352142110762801
+   },
+   "both_top_100": {
+    "n": 515,
+    "share": 0.2690700104493208
+   },
+   "a_team_unranked": {
+    "n": 614,
+    "share": 0.3207941483803553
+   },
+   "online": {
+    "n": 1261,
+    "share": 0.6588296760710554
+   },
+   "ranked_teams": 3105,
+   "median_rank_of_ranked_teams": 95.0,
+   "matches": 1048,
+   "both_top_30_matches": 48
+  },
+  "holdout": {
+   "entries": 3182,
+   "both_top_30": {
+    "n": 176,
+    "share": 0.05531112507856694
+   },
+   "both_top_50": {
+    "n": 341,
+    "share": 0.10716530483972345
+   },
+   "both_top_100": {
+    "n": 850,
+    "share": 0.26712759270898806
+   },
+   "a_team_unranked": {
+    "n": 1002,
+    "share": 0.31489629164047767
+   },
+   "online": {
+    "n": 2560,
+    "share": 0.8045254556882464
+   },
+   "ranked_teams": 5172,
+   "median_rank_of_ranked_teams": 100.0,
+   "matches": 1536,
+   "both_top_30_matches": 84
+  }
+ },
+ "matches_by_period": {
+  "corpus": {
+   "matches": 5725,
+   "both_top_30": {
+    "n": 93,
+    "share": 0.016244541484716157
+   },
+   "both_top_50": {
+    "n": 322,
+    "share": 0.05624454148471616
+   },
+   "both_top_100": {
+    "n": 1339,
+    "share": 0.23388646288209608
+   },
+   "a_team_unranked": {
+    "n": 1439,
+    "share": 0.251353711790393
+   },
+   "online": {
+    "n": 3945,
+    "share": 0.6890829694323144
+   },
+   "ranked_teams": 9773,
+   "median_rank_of_ranked_teams": 106.0
+  },
+  "holdout": {
+   "matches": 1536,
+   "both_top_30": {
+    "n": 84,
+    "share": 0.0546875
+   },
+   "both_top_50": {
+    "n": 172,
+    "share": 0.11197916666666667
+   },
+   "both_top_100": {
+    "n": 427,
+    "share": 0.2779947916666667
+   },
+   "a_team_unranked": {
+    "n": 476,
+    "share": 0.3098958333333333
+   },
+   "online": {
+    "n": 1221,
+    "share": 0.794921875
+   },
+   "ranked_teams": 2507,
+   "median_rank_of_ranked_teams": 98.0
+  }
+ },
+ "team_overlap": {
+  "test": {
+   "entries": 1914,
+   "both_teams": {
+    "n": 960,
+    "share": 0.5015673981191222
+   },
+   "one_team": {
+    "n": 736,
+    "share": 0.3845350052246604
+   },
+   "neither_team": {
+    "n": 218,
+    "share": 0.11389759665621735
+   }
+  },
+  "holdout": {
+   "entries": 3182,
+   "both_teams": {
+    "n": 1395,
+    "share": 0.43840351979886866
+   },
+   "one_team": {
+    "n": 1350,
+    "share": 0.42426147077309867
+   },
+   "neither_team": {
+    "n": 437,
+    "share": 0.13733500942803267
+   }
+  }
+ },
+ "coverage": {
+  "corpus_window": {
+   "matches": {
+    "listed_matches": 6704,
+    "included": 5718,
+    "share": 0.8529236276849642,
+    "by_level": {
+     "both_top_30": {
+      "listed_matches": 455,
+      "included": 93,
+      "share": 0.2043956043956044
+     },
+     "both_top_50_not_30": {
+      "listed_matches": 327,
+      "included": 228,
+      "share": 0.6972477064220184
+     },
+     "both_top_100_not_50": {
+      "listed_matches": 1176,
+      "included": 1016,
+      "share": 0.8639455782312925
+     },
+     "both_ranked_not_both_top_100": {
+      "listed_matches": 3203,
+      "included": 2944,
+      "share": 0.9191383078364034
+     },
+     "a_team_unranked": {
+      "listed_matches": 1543,
+      "included": 1437,
+      "share": 0.931302657161374
+     }
+    }
+   },
+   "matches_by_june": {
+    "before_11_june": {
+     "listed_matches": 5175,
+     "included": 4274,
+     "share": 0.8258937198067633,
+     "by_level": {
+      "both_top_30": {
+       "listed_matches": 359,
+       "included": 4,
+       "share": 0.011142061281337047
+      },
+      "both_top_50_not_30": {
+       "listed_matches": 244,
+       "included": 148,
+       "share": 0.6065573770491803
+      },
+      "both_top_100_not_50": {
+       "listed_matches": 936,
+       "included": 787,
+       "share": 0.8408119658119658
+      },
+      "both_ranked_not_both_top_100": {
+       "listed_matches": 2597,
+       "included": 2386,
+       "share": 0.9187524066230266
+      },
+      "a_team_unranked": {
+       "listed_matches": 1039,
+       "included": 949,
+       "share": 0.9133782483156881
+      }
+     }
+    },
+    "from_11_june": {
+     "listed_matches": 1529,
+     "included": 1444,
+     "share": 0.9444081098757358,
+     "by_level": {
+      "both_top_30": {
+       "listed_matches": 96,
+       "included": 89,
+       "share": 0.9270833333333334
+      },
+      "both_top_50_not_30": {
+       "listed_matches": 83,
+       "included": 80,
+       "share": 0.963855421686747
+      },
+      "both_top_100_not_50": {
+       "listed_matches": 240,
+       "included": 229,
+       "share": 0.9541666666666667
+      },
+      "both_ranked_not_both_top_100": {
+       "listed_matches": 606,
+       "included": 558,
+       "share": 0.9207920792079208
+      },
+      "a_team_unranked": {
+       "listed_matches": 504,
+       "included": 488,
+       "share": 0.9682539682539683
+      }
+     }
+    }
+   },
+   "maps": {
+    "listed_maps": 15096,
+    "included": 12717,
+    "share": 0.8424085850556439
+   },
+   "corpus_matches_without_a_final_score_in_the_list": 7
+  },
+  "calendar_window": {
+   "matches": {
+    "listed_matches": 6732,
+    "included": 5718,
+    "share": 0.8493761140819964
+   },
+   "maps": {
+    "listed_maps": 15160,
+    "included": 12717,
+    "share": 0.8388522427440633
+   }
+  },
+  "holdout_window": {
+   "matches": {
+    "listed_matches": 1549,
+    "included": 1534,
+    "share": 0.9903163331181407,
+    "by_level": {
+     "both_top_30": {
+      "listed_matches": 85,
+      "included": 84,
+      "share": 0.9882352941176471
+     },
+     "both_top_50_not_30": {
+      "listed_matches": 89,
+      "included": 88,
+      "share": 0.9887640449438202
+     },
+     "both_top_100_not_50": {
+      "listed_matches": 258,
+      "included": 255,
+      "share": 0.9883720930232558
+     },
+     "both_ranked_not_both_top_100": {
+      "listed_matches": 639,
+      "included": 632,
+      "share": 0.9890453834115805
+     },
+     "a_team_unranked": {
+      "listed_matches": 478,
+      "included": 475,
+      "share": 0.9937238493723849
+     }
+    }
+   },
+   "maps": {
+    "listed_maps": 3207,
+    "included": 3175,
+    "share": 0.9900218272528843
+   }
+  },
+  "thin_stretches": [
+   {
+    "first_day": "2026-01-22",
+    "last_day": "2026-01-25",
+    "listed_maps": 336,
+    "included": 84,
+    "share": 0.25,
+    "without_positions": 0,
+    "no_recording": 252
+   },
+   {
+    "first_day": "2026-02-19",
+    "last_day": "2026-02-21",
+    "listed_maps": 310,
+    "included": 151,
+    "share": 0.4870967741935484,
+    "without_positions": 23,
+    "no_recording": 136
+   },
+   {
+    "first_day": "2026-07-06",
+    "last_day": "2026-07-11",
+    "listed_maps": 173,
+    "included": 2,
+    "share": 0.011560693641618497,
+    "without_positions": 0,
+    "no_recording": 171
+   }
+  ],
+  "days_with_less_than_half_of_the_known_maps": [
+   {
+    "day": "2026-01-22",
+    "listed_maps": 93,
+    "included": 9,
+    "share": 0.0967741935483871,
+    "without_positions": 0,
+    "no_recording": 84
+   },
+   {
+    "day": "2026-01-23",
+    "listed_maps": 97,
+    "included": 37,
+    "share": 0.38144329896907214,
+    "without_positions": 0,
+    "no_recording": 60
+   },
+   {
+    "day": "2026-01-24",
+    "listed_maps": 81,
+    "included": 14,
+    "share": 0.1728395061728395,
+    "without_positions": 0,
+    "no_recording": 67
+   },
+   {
+    "day": "2026-01-25",
+    "listed_maps": 65,
+    "included": 24,
+    "share": 0.36923076923076925,
+    "without_positions": 0,
+    "no_recording": 41
+   },
+   {
+    "day": "2026-01-28",
+    "listed_maps": 66,
+    "included": 2,
+    "share": 0.030303030303030304,
+    "without_positions": 64,
+    "no_recording": 0
+   },
+   {
+    "day": "2026-02-19",
+    "listed_maps": 90,
+    "included": 33,
+    "share": 0.36666666666666664,
+    "without_positions": 3,
+    "no_recording": 54
+   },
+   {
+    "day": "2026-02-21",
+    "listed_maps": 115,
+    "included": 49,
+    "share": 0.4260869565217391,
+    "without_positions": 6,
+    "no_recording": 60
+   },
+   {
+    "day": "2026-04-13",
+    "listed_maps": 37,
+    "included": 16,
+    "share": 0.43243243243243246,
+    "without_positions": 19,
+    "no_recording": 2
+   },
+   {
+    "day": "2026-07-06",
+    "listed_maps": 11,
+    "included": 0,
+    "share": 0.0,
+    "without_positions": 0,
+    "no_recording": 11
+   },
+   {
+    "day": "2026-07-07",
+    "listed_maps": 16,
+    "included": 0,
+    "share": 0.0,
+    "without_positions": 0,
+    "no_recording": 16
+   },
+   {
+    "day": "2026-07-08",
+    "listed_maps": 23,
+    "included": 0,
+    "share": 0.0,
+    "without_positions": 0,
+    "no_recording": 23
+   },
+   {
+    "day": "2026-07-09",
+    "listed_maps": 54,
+    "included": 0,
+    "share": 0.0,
+    "without_positions": 0,
+    "no_recording": 54
+   },
+   {
+    "day": "2026-07-10",
+    "listed_maps": 36,
+    "included": 0,
+    "share": 0.0,
+    "without_positions": 0,
+    "no_recording": 36
+   },
+   {
+    "day": "2026-07-11",
+    "listed_maps": 33,
+    "included": 2,
+    "share": 0.06060606060606061,
+    "without_positions": 0,
+    "no_recording": 31
+   }
+  ]
+ },
+ "holdout_recordings": {
+  "recordings": 3182,
+  "last_start_utc": "2026-09-25 18:45",
+  "listed_maps": 3207,
+  "included": 3175,
+  "share": 0.9900218272528843,
+  "recordings_of_maps_without_a_final_score_in_the_list": 7,
+  "not_included": {
+   "maps": 32,
+   "recording_added_later": 23,
+   "no_recording": 9,
+   "started_after_the_last_holdout_match": 23
+  }
+ },
+ "recordings_held": {
+  "with_positions": 15924,
+  "with_positions_included": 15924,
+  "with_positions_later": 23,
+  "without_positions": {
+   "recordings": 1310,
+   "both_top_30": 841,
+   "last_match_start_utc": "2026-06-11 08:30"
+  }
+ },
+ "overpass_and_cache": {
+  "overpass_last_listed_start_utc": "2026-07-03 19:00",
+  "cache_maps_by_month": {
+   "2026-02": 1,
+   "2026-05": 1,
+   "2026-06": 6,
+   "2026-07": 155,
+   "2026-08": 245,
+   "2026-09": 318
+  },
+  "cache_maps_in_the_corpus_window": 299,
+  "cache_maps_in_the_holdout_window": 427,
+  "all_maps_in_the_holdout_window": 3634
+ }
+}

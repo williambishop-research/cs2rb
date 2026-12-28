@@ -1,5 +1,7 @@
 # CS2RB: Aggregate and Individual-Player Models for Round-Win Prediction in Counter-Strike 2
 
+*Note of 24 December 2026: this abstract was written in September 2026 for version 1.0 of CS2RB. Its results are superseded by the current paper (CS2RB.md and CS2RB.pdf in the same folder).*
+
 ## Introduction
 
 Round-win probability models show Counter-Strike analysts how each kill, plant and rotation changes a round's outlook. Model builders can summarise each team in aggregate features or give the model every player's position, view and movement. Prior CS:GO work found aggregate models competitive. We ask how the advantage of individual-player models changes as training data grow, on a new public benchmark.

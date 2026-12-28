@@ -16,7 +16,7 @@ if not _DEFAULT_FITS.exists() and (ROOT / "analyses" / "v1_1" / "fits").exists()
     _DEFAULT_FITS = ROOT / "analyses" / "v1_1" / "fits"
 FITS = Path(os.environ.get("CS2RB_V11_FITS", _DEFAULT_FITS))          # predictions of the 504 aggregate fits
 RESULTS = ROOT / "results" / "v1_1"                                   # results_test.json, results_holdout.json
-SOURCE = ROOT / "paper" / "v1_1_source"                               # template.md, paragraphs.py
+SOURCE = ROOT / "paper" / "source"                                    # text, values and references of the paper
 _DEFAULT_CACHE = ROOT / "runs" / "v1_1_cache"
 if not _DEFAULT_CACHE.exists() and (ROOT / "analyses" / "v1_1" / "_archived_predictions_cache").exists():
     _DEFAULT_CACHE = ROOT / "analyses" / "v1_1" / "_archived_predictions_cache"
@@ -25,6 +25,6 @@ RUNS = ROOT / "runs"                                                  # the arch
 STATES = ROOT / "data" / "states"
 HOLDOUT_STATES = ROOT / "data_holdout" / "states"
 PAPER = ROOT / "paper"
-FIGURES = PAPER / "figures_v1.1"
+FIGURES = PAPER / "figures_v1.2"
 PAPER_MD = PAPER / "CS2RB.md"
 DRAFT = PAPER_MD                                                      # alias kept for script compatibility

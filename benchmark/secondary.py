@@ -1,7 +1,7 @@
 """Secondary analyses for a complete CS2RB v1.0 grid (no refitting).
 
-  python -B benchmark/v1/secondary.py --run benchmark/runs/v1_full \
-      --analysis benchmark/analyses/v1_full --data data_v1 --out results_v1
+  python benchmark/secondary.py --run runs/v1_full \
+      --analysis analyses/v1_full --data data --out analyses/secondary
 
 1. Tail-trim sensitivity. The real-time screen cannot see a defuse, so a few
    seconds after some defuses remain (0.72% of checked states). Re-score the

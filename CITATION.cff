@@ -1,20 +1,20 @@
 cff-version: 1.2.0
-message: "If you use CS2RB, please cite the paper and the data archive."
+message: "If you use CS2RB, please cite the paper and the data."
 type: dataset
-title: "CS2RB: Aggregate and Individual-Player Models for Round-Win Prediction in Counter-Strike 2"
-version: "1.1"
-date-released: "2026-12-22"
+title: "CS2RB: live round states from professional Counter-Strike 2 matches"
+version: "1.2"
+doi: 10.5281/zenodo.22970588
+date-released: "2026-12-28"
 authors:
   - family-names: Bishop
     given-names: William
+    affiliation: Independent researcher
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.22970589"
-    description: "CS2RB v1.0 data archive (state tables unchanged in v1.1)"
+    value: 10.5281/zenodo.22970588
+    description: All versions of the CS2RB archive
 repository-code: "https://github.com/williambishop-research/cs2rb"
-license:
-  - CC-BY-4.0
-  - MIT
+license: CC-BY-4.0
 keywords:
   - Counter-Strike 2
   - esports analytics
@@ -22,10 +22,21 @@ keywords:
   - set models
   - training-data scale
 abstract: >-
-  CS2RB contains 4,768,984 live in-round game states from 12,742 professional
-  Counter-Strike 2 map recordings (5,725 matches, January-August 2026, seven
-  maps) plus a 1,536-match out-of-time holdout, with frozen chronological splits.
-  Version 1.1 revises the v1.0 benchmark analysis on the unchanged dataset by
-  adding living-player height summaries (34 aggregate features), tuning both
-  aggregate families (XGBoost, MLP) at every map and training scale, and
-  combining match-bootstrap and seed-to-seed uncertainty in reported intervals.
+  CS2RB contains 4,768,984 live game states from 12,742 professional
+  Counter-Strike 2 map recordings (5,725 matches on seven maps, January to
+  August 2026) and a holdout of 1,192,077 states from 1,536 later matches, with
+  fixed chronological partitions for predicting the winner of a round.
+preferred-citation:
+  type: report
+  title: "CS2RB: Aggregate and Individual-Player Models for Round-Win Prediction in Counter-Strike 2"
+  authors:
+    - family-names: Bishop
+      given-names: William
+      affiliation: Independent researcher
+  year: 2026
+  month: 12
+  version: "1.2"
+  doi: 10.5281/zenodo.22970588
+  url: "https://doi.org/10.5281/zenodo.22970588"
+  repository-code: "https://github.com/williambishop-research/cs2rb"
+  license: CC-BY-4.0

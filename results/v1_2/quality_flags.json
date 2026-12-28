@@ -1,0 +1,3247 @@
+{
+ "note": "Post hoc: added in version 1.2 after the holdout results were known. Not part of PROTOCOL_v1.1.md. Rules in benchmark/v1_2/build_quality_flags.py.",
+ "totals": {
+  "corpus": {
+   "rounds": 273053,
+   "states": 4768984,
+   "recordings": 12742,
+   "matches": 5725,
+   "first_rounds": 12721
+  },
+  "train": {
+   "rounds": 191052,
+   "states": 3331108,
+   "recordings": 8922,
+   "matches": 4079,
+   "first_rounds": 8904
+  },
+  "validation": {
+   "rounds": 41322,
+   "states": 726225,
+   "recordings": 1906,
+   "matches": 1100,
+   "first_rounds": 1905
+  },
+  "test": {
+   "rounds": 40679,
+   "states": 711651,
+   "recordings": 1914,
+   "matches": 1048,
+   "first_rounds": 1912
+  },
+  "holdout": {
+   "rounds": 68348,
+   "states": 1192077,
+   "recordings": 3182,
+   "matches": 1536,
+   "first_rounds": 3177
+  }
+ },
+ "flags": {
+  "equipment_missing": {
+   "corpus": {
+    "rounds": 1632,
+    "share_of_rounds": 0.005976861634920693,
+    "states": 20701,
+    "share_of_states": 0.004340756857225774,
+    "recordings": 1629,
+    "first_rounds": 1607,
+    "later_rounds": 25,
+    "share_of_first_rounds": 0.12632654665513718,
+    "share_of_later_rounds": 9.603122167078961e-05
+   },
+   "train": {
+    "rounds": 1028,
+    "share_of_rounds": 0.005380734040994075,
+    "states": 13056,
+    "share_of_states": 0.003919416602523845,
+    "recordings": 1027,
+    "first_rounds": 1014,
+    "later_rounds": 14,
+    "share_of_first_rounds": 0.11388140161725067,
+    "share_of_later_rounds": 7.686057491710038e-05
+   },
+   "validation": {
+    "rounds": 308,
+    "share_of_rounds": 0.007453656647790523,
+    "states": 3808,
+    "share_of_states": 0.005243553994974009,
+    "recordings": 308,
+    "first_rounds": 304,
+    "later_rounds": 4,
+    "share_of_first_rounds": 0.15958005249343832,
+    "share_of_later_rounds": 0.00010147905725955805
+   },
+   "test": {
+    "rounds": 296,
+    "share_of_rounds": 0.007276481722756213,
+    "states": 3837,
+    "share_of_states": 0.005391687779543625,
+    "recordings": 294,
+    "first_rounds": 289,
+    "later_rounds": 7,
+    "share_of_first_rounds": 0.15115062761506276,
+    "share_of_later_rounds": 0.00018056594526272345
+   },
+   "holdout": {
+    "rounds": 409,
+    "share_of_rounds": 0.005984081465441563,
+    "states": 5027,
+    "share_of_states": 0.004217009471703589,
+    "recordings": 409,
+    "first_rounds": 408,
+    "later_rounds": 1,
+    "share_of_first_rounds": 0.12842304060434373,
+    "share_of_later_rounds": 1.5344248208559023e-05
+   }
+  },
+  "equipment_stored_as_zero": {
+   "corpus": {
+    "rounds": 4202,
+    "share_of_rounds": 0.015388953792853401,
+    "states": 73443,
+    "share_of_states": 0.015400135542497102,
+    "recordings": 198,
+    "first_rounds": 167,
+    "later_rounds": 4035,
+    "share_of_first_rounds": 0.013127898750098262,
+    "share_of_later_rounds": 0.015499439177665443
+   },
+   "train": {
+    "rounds": 2836,
+    "share_of_rounds": 0.014844126206477818,
+    "states": 49922,
+    "share_of_states": 0.014986605057536411,
+    "recordings": 129,
+    "first_rounds": 113,
+    "later_rounds": 2723,
+    "share_of_first_rounds": 0.012690925426774483,
+    "share_of_later_rounds": 0.014949381821376024
+   },
+   "validation": {
+    "rounds": 435,
+    "share_of_rounds": 0.010527080005808044,
+    "states": 7601,
+    "share_of_states": 0.010466453234190506,
+    "recordings": 21,
+    "first_rounds": 19,
+    "later_rounds": 416,
+    "share_of_first_rounds": 0.009973753280839895,
+    "share_of_later_rounds": 0.010553821954994038
+   },
+   "test": {
+    "rounds": 931,
+    "share_of_rounds": 0.022886501634750117,
+    "states": 15920,
+    "share_of_states": 0.022370515884893017,
+    "recordings": 48,
+    "first_rounds": 35,
+    "later_rounds": 896,
+    "share_of_first_rounds": 0.018305439330543932,
+    "share_of_later_rounds": 0.0231124409936286
+   },
+   "holdout": {
+    "rounds": 1137,
+    "share_of_rounds": 0.01663545385380699,
+    "states": 19604,
+    "share_of_states": 0.016445246406062694,
+    "recordings": 56,
+    "first_rounds": 46,
+    "later_rounds": 1091,
+    "share_of_first_rounds": 0.01447906830343091,
+    "share_of_later_rounds": 0.016740574795537894
+   }
+  },
+  "wrong_plant_site": {
+   "corpus": {
+    "rounds": 5305,
+    "share_of_rounds": 0.01942846260616071,
+    "states": 115712,
+    "share_of_states": 0.024263448986199157,
+    "recordings": 4160,
+    "first_rounds": 257,
+    "later_rounds": 5048,
+    "share_of_first_rounds": 0.020202814244163196,
+    "share_of_later_rounds": 0.019390624279765838
+   },
+   "train": {
+    "rounds": 3903,
+    "share_of_rounds": 0.020428993153696375,
+    "states": 85109,
+    "share_of_states": 0.025549757017785075,
+    "recordings": 3035,
+    "first_rounds": 192,
+    "later_rounds": 3711,
+    "share_of_first_rounds": 0.0215633423180593,
+    "share_of_later_rounds": 0.020373542394097107
+   },
+   "validation": {
+    "rounds": 836,
+    "share_of_rounds": 0.020231353758288564,
+    "states": 18396,
+    "share_of_states": 0.025330992461014147,
+    "recordings": 652,
+    "first_rounds": 42,
+    "later_rounds": 794,
+    "share_of_first_rounds": 0.02204724409448819,
+    "share_of_later_rounds": 0.020143592866022273
+   },
+   "test": {
+    "rounds": 566,
+    "share_of_rounds": 0.013913813023918975,
+    "states": 12207,
+    "share_of_states": 0.017153070817015646,
+    "recordings": 473,
+    "first_rounds": 23,
+    "later_rounds": 543,
+    "share_of_first_rounds": 0.01202928870292887,
+    "share_of_later_rounds": 0.014006758325379834
+   },
+   "holdout": {
+    "rounds": 0,
+    "share_of_rounds": 0.0,
+    "states": 0,
+    "share_of_states": 0.0,
+    "recordings": 0,
+    "first_rounds": 0,
+    "later_rounds": 0,
+    "share_of_first_rounds": 0.0,
+    "share_of_later_rounds": 0.0
+   }
+  },
+  "plant_flag_missing": {
+   "corpus": {
+    "rounds": 635,
+    "share_of_rounds": 0.002325555844469755,
+    "states": 8988,
+    "share_of_states": 0.0018846781620571594,
+    "recordings": 625,
+    "first_rounds": 385,
+    "later_rounds": 250,
+    "share_of_first_rounds": 0.030264916280166653,
+    "share_of_later_rounds": 0.000960312216707896
+   },
+   "train": {
+    "rounds": 411,
+    "share_of_rounds": 0.0021512467809810944,
+    "states": 5738,
+    "share_of_states": 0.0017225499743628847,
+    "recordings": 407,
+    "first_rounds": 250,
+    "later_rounds": 161,
+    "share_of_first_rounds": 0.02807726864330638,
+    "share_of_later_rounds": 0.0008838966115466544
+   },
+   "validation": {
+    "rounds": 115,
+    "share_of_rounds": 0.0027830211509607475,
+    "states": 1641,
+    "share_of_states": 0.0022596302798719406,
+    "recordings": 111,
+    "first_rounds": 67,
+    "later_rounds": 48,
+    "share_of_first_rounds": 0.03517060367454068,
+    "share_of_later_rounds": 0.0012177486871146968
+   },
+   "test": {
+    "rounds": 109,
+    "share_of_rounds": 0.0026795152289879297,
+    "states": 1609,
+    "share_of_states": 0.002260939702185481,
+    "recordings": 107,
+    "first_rounds": 68,
+    "later_rounds": 41,
+    "share_of_first_rounds": 0.03556485355648536,
+    "share_of_later_rounds": 0.0010576005365388087
+   },
+   "holdout": {
+    "rounds": 180,
+    "share_of_rounds": 0.002633581085035407,
+    "states": 2537,
+    "share_of_states": 0.0021282182275138267,
+    "recordings": 177,
+    "first_rounds": 109,
+    "later_rounds": 71,
+    "share_of_first_rounds": 0.034309096632042804,
+    "share_of_later_rounds": 0.0010894416228076906
+   }
+  },
+  "duplicate_copy": {
+   "corpus": {
+    "rounds": 188,
+    "share_of_rounds": 0.0006885110216697857,
+    "states": 3011,
+    "share_of_states": 0.000631371378054529,
+    "recordings": 8,
+    "first_rounds": 6,
+    "later_rounds": 182,
+    "share_of_first_rounds": 0.00047166103293766216,
+    "share_of_later_rounds": 0.0006991072937633483
+   },
+   "train": {
+    "rounds": 173,
+    "share_of_rounds": 0.0009055126353034776,
+    "states": 2753,
+    "share_of_states": 0.0008264517391810773,
+    "recordings": 7,
+    "first_rounds": 5,
+    "later_rounds": 168,
+    "share_of_first_rounds": 0.0005615453728661276,
+    "share_of_later_rounds": 0.0009223268990052046
+   },
+   "validation": {
+    "rounds": 0,
+    "share_of_rounds": 0.0,
+    "states": 0,
+    "share_of_states": 0.0,
+    "recordings": 0,
+    "first_rounds": 0,
+    "later_rounds": 0,
+    "share_of_first_rounds": 0.0,
+    "share_of_later_rounds": 0.0
+   },
+   "test": {
+    "rounds": 15,
+    "share_of_rounds": 0.0003687406278423757,
+    "states": 258,
+    "share_of_states": 0.00036253725491849236,
+    "recordings": 1,
+    "first_rounds": 1,
+    "later_rounds": 14,
+    "share_of_first_rounds": 0.0005230125523012552,
+    "share_of_later_rounds": 0.0003611318905254469
+   },
+   "holdout": {
+    "rounds": 61,
+    "share_of_rounds": 0.0008924913677064434,
+    "states": 937,
+    "share_of_states": 0.0007860230505244209,
+    "recordings": 3,
+    "first_rounds": 3,
+    "later_rounds": 58,
+    "share_of_first_rounds": 0.0009442870632672333,
+    "share_of_later_rounds": 0.0008899663960964233
+   }
+  },
+  "knife_round": {
+   "corpus": {
+    "rounds": 334,
+    "share_of_rounds": 0.0012232057512644066,
+    "states": 1720,
+    "share_of_states": 0.00036066382273456987,
+    "recordings": 333,
+    "first_rounds": 331,
+    "later_rounds": 3,
+    "share_of_first_rounds": 0.026019966983727695,
+    "share_of_later_rounds": 1.1523746600494754e-05
+   },
+   "train": {
+    "rounds": 254,
+    "share_of_rounds": 0.0013294809790004814,
+    "states": 1274,
+    "share_of_states": 0.00038245532717642297,
+    "recordings": 253,
+    "first_rounds": 251,
+    "later_rounds": 3,
+    "share_of_first_rounds": 0.028189577717879603,
+    "share_of_later_rounds": 1.647012319652151e-05
+   },
+   "validation": {
+    "rounds": 45,
+    "share_of_rounds": 0.0010890082764629012,
+    "states": 257,
+    "share_of_states": 0.0003538848153120589,
+    "recordings": 45,
+    "first_rounds": 45,
+    "later_rounds": 0,
+    "share_of_first_rounds": 0.023622047244094488,
+    "share_of_later_rounds": 0.0
+   },
+   "test": {
+    "rounds": 35,
+    "share_of_rounds": 0.0008603947982988765,
+    "states": 189,
+    "share_of_states": 0.0002655796169751746,
+    "recordings": 35,
+    "first_rounds": 35,
+    "later_rounds": 0,
+    "share_of_first_rounds": 0.018305439330543932,
+    "share_of_later_rounds": 0.0
+   },
+   "holdout": {
+    "rounds": 55,
+    "share_of_rounds": 0.0008047053315385966,
+    "states": 278,
+    "share_of_states": 0.00023320641200190928,
+    "recordings": 55,
+    "first_rounds": 55,
+    "later_rounds": 0,
+    "share_of_first_rounds": 0.017311929493232608,
+    "share_of_later_rounds": 0.0
+   }
+  },
+  "extra_entity": {
+   "corpus": {
+    "rounds": 164,
+    "share_of_rounds": 0.0006006159976268343,
+    "states": 2051,
+    "share_of_states": 0.00043007063978407143,
+    "recordings": 48,
+    "first_rounds": 8,
+    "later_rounds": 156,
+    "share_of_first_rounds": 0.0006288813772502162,
+    "share_of_later_rounds": 0.0005992348232257272
+   },
+   "train": {
+    "rounds": 154,
+    "share_of_rounds": 0.0008060632707325754,
+    "states": 1877,
+    "share_of_states": 0.000563476176695562,
+    "recordings": 38,
+    "first_rounds": 7,
+    "later_rounds": 147,
+    "share_of_first_rounds": 0.0007861635220125787,
+    "share_of_later_rounds": 0.000807036036629554
+   },
+   "validation": {
+    "rounds": 9,
+    "share_of_rounds": 0.00021780165529258023,
+    "states": 172,
+    "share_of_states": 0.00023684119935281765,
+    "recordings": 9,
+    "first_rounds": 1,
+    "later_rounds": 8,
+    "share_of_first_rounds": 0.0005249343832020997,
+    "share_of_later_rounds": 0.0002029581145191161
+   },
+   "test": {
+    "rounds": 1,
+    "share_of_rounds": 2.4582708522825045e-05,
+    "states": 2,
+    "share_of_states": 2.8103663171976152e-06,
+    "recordings": 1,
+    "first_rounds": 0,
+    "later_rounds": 1,
+    "share_of_first_rounds": 0.0,
+    "share_of_later_rounds": 2.579513503753192e-05
+   },
+   "holdout": {
+    "rounds": 33,
+    "share_of_rounds": 0.00048282319892315796,
+    "states": 332,
+    "share_of_states": 0.00027850549922530174,
+    "recordings": 10,
+    "first_rounds": 1,
+    "later_rounds": 32,
+    "share_of_first_rounds": 0.0003147623544224111,
+    "share_of_later_rounds": 0.0004910159426738887
+   }
+  },
+  "starts_after_freeze_end": {
+   "corpus": {
+    "rounds": 1612,
+    "share_of_rounds": 0.005903615781551567,
+    "states": 20371,
+    "share_of_states": 0.004271559728445304,
+    "recordings": 1611,
+    "first_rounds": 1609,
+    "later_rounds": 3,
+    "share_of_first_rounds": 0.12648376699944974,
+    "share_of_later_rounds": 1.1523746600494754e-05
+   },
+   "train": {
+    "rounds": 1018,
+    "share_of_rounds": 0.005328392270167284,
+    "states": 12893,
+    "share_of_states": 0.003870483935075056,
+    "recordings": 1018,
+    "first_rounds": 1016,
+    "later_rounds": 2,
+    "share_of_first_rounds": 0.11410601976639713,
+    "share_of_later_rounds": 1.098008213101434e-05
+   },
+   "validation": {
+    "rounds": 304,
+    "share_of_rounds": 0.007356855912104932,
+    "states": 3738,
+    "share_of_states": 0.005147165134772281,
+    "recordings": 304,
+    "first_rounds": 304,
+    "later_rounds": 0,
+    "share_of_first_rounds": 0.15958005249343832,
+    "share_of_later_rounds": 0.0
+   },
+   "test": {
+    "rounds": 290,
+    "share_of_rounds": 0.007128985471619263,
+    "states": 3740,
+    "share_of_states": 0.00525538501315954,
+    "recordings": 289,
+    "first_rounds": 289,
+    "later_rounds": 1,
+    "share_of_first_rounds": 0.15115062761506276,
+    "share_of_later_rounds": 2.579513503753192e-05
+   },
+   "holdout": {
+    "rounds": 412,
+    "share_of_rounds": 0.006027974483525487,
+    "states": 5055,
+    "share_of_states": 0.004240497887300904,
+    "recordings": 412,
+    "first_rounds": 411,
+    "later_rounds": 1,
+    "share_of_first_rounds": 0.12936732766761094,
+    "share_of_later_rounds": 1.5344248208559023e-05
+   }
+  },
+  "clock_starts_too_early": {
+   "corpus": {
+    "rounds": 22,
+    "share_of_rounds": 8.057043870603875e-05,
+    "states": 282,
+    "share_of_states": 5.913209186694692e-05,
+    "recordings": 22,
+    "first_rounds": 15,
+    "later_rounds": 7,
+    "share_of_first_rounds": 0.0011791525823441553,
+    "share_of_later_rounds": 2.6888742067821088e-05
+   },
+   "train": {
+    "rounds": 15,
+    "share_of_rounds": 7.851265624018591e-05,
+    "states": 196,
+    "share_of_states": 5.883928110406507e-05,
+    "recordings": 15,
+    "first_rounds": 9,
+    "later_rounds": 6,
+    "share_of_first_rounds": 0.0010107816711590297,
+    "share_of_later_rounds": 3.294024639304302e-05
+   },
+   "validation": {
+    "rounds": 5,
+    "share_of_rounds": 0.00012100091960698902,
+    "states": 57,
+    "share_of_states": 7.848807187855004e-05,
+    "recordings": 5,
+    "first_rounds": 5,
+    "later_rounds": 0,
+    "share_of_first_rounds": 0.0026246719160104987,
+    "share_of_later_rounds": 0.0
+   },
+   "test": {
+    "rounds": 2,
+    "share_of_rounds": 4.916541704565009e-05,
+    "states": 29,
+    "share_of_states": 4.075031159936542e-05,
+    "recordings": 2,
+    "first_rounds": 1,
+    "later_rounds": 1,
+    "share_of_first_rounds": 0.0005230125523012552,
+    "share_of_later_rounds": 2.579513503753192e-05
+   },
+   "holdout": {
+    "rounds": 11,
+    "share_of_rounds": 0.00016094106630771933,
+    "states": 101,
+    "share_of_states": 8.472607054745625e-05,
+    "recordings": 11,
+    "first_rounds": 9,
+    "later_rounds": 2,
+    "share_of_first_rounds": 0.0028328611898017,
+    "share_of_later_rounds": 3.0688496417118046e-05
+   }
+  },
+  "equipment_value_too_high": {
+   "corpus": {
+    "rounds": 613,
+    "share_of_rounds": 0.002244985405763716,
+    "states": 10577,
+    "share_of_states": 0.002217872821548573,
+    "recordings": 27,
+    "first_rounds": 27,
+    "later_rounds": 586,
+    "share_of_first_rounds": 0.0021224746482194795,
+    "share_of_later_rounds": 0.0022509718359633086
+   },
+   "train": {
+    "rounds": 613,
+    "share_of_rounds": 0.0032085505516822647,
+    "states": 10577,
+    "share_of_states": 0.0031752197767229403,
+    "recordings": 27,
+    "first_rounds": 27,
+    "later_rounds": 586,
+    "share_of_first_rounds": 0.003032345013477089,
+    "share_of_later_rounds": 0.0032171640643872015
+   },
+   "validation": {
+    "rounds": 0,
+    "share_of_rounds": 0.0,
+    "states": 0,
+    "share_of_states": 0.0,
+    "recordings": 0,
+    "first_rounds": 0,
+    "later_rounds": 0,
+    "share_of_first_rounds": 0.0,
+    "share_of_later_rounds": 0.0
+   },
+   "test": {
+    "rounds": 0,
+    "share_of_rounds": 0.0,
+    "states": 0,
+    "share_of_states": 0.0,
+    "recordings": 0,
+    "first_rounds": 0,
+    "later_rounds": 0,
+    "share_of_first_rounds": 0.0,
+    "share_of_later_rounds": 0.0
+   },
+   "holdout": {
+    "rounds": 632,
+    "share_of_rounds": 0.009246795809679874,
+    "states": 11203,
+    "share_of_states": 0.009397882854882696,
+    "recordings": 29,
+    "first_rounds": 29,
+    "later_rounds": 603,
+    "share_of_first_rounds": 0.00912810827824992,
+    "share_of_later_rounds": 0.00925258166976109
+   }
+  }
+ },
+ "at_least_one_flag": {
+  "corpus": {
+   "rounds": 12389,
+   "share_of_rounds": 0.04537214386950519,
+   "states": 226649,
+   "share_of_states": 0.04752563648777182,
+   "recordings": 5703,
+   "first_rounds": 2258,
+   "later_rounds": 10131,
+   "share_of_first_rounds": 0.17750176872887352,
+   "share_of_later_rounds": 0.03891569226987078
+  },
+  "train": {
+   "rounds": 8906,
+   "share_of_rounds": 0.04661558109833972,
+   "states": 163824,
+   "share_of_states": 0.04918003258975692,
+   "recordings": 4022,
+   "first_rounds": 1508,
+   "later_rounds": 7398,
+   "share_of_first_rounds": 0.1693620844564241,
+   "share_of_later_rounds": 0.04061532380262205
+  },
+  "validation": {
+   "rounds": 1655,
+   "share_of_rounds": 0.04005130438991336,
+   "states": 30532,
+   "share_of_states": 0.04204206685255947,
+   "recordings": 923,
+   "first_rounds": 398,
+   "later_rounds": 1257,
+   "share_of_first_rounds": 0.2089238845144357,
+   "share_of_later_rounds": 0.03188979374381612
+  },
+  "test": {
+   "rounds": 1828,
+   "share_of_rounds": 0.04493719117972418,
+   "states": 32293,
+   "share_of_states": 0.045377579740631294,
+   "recordings": 758,
+   "first_rounds": 352,
+   "later_rounds": 1476,
+   "share_of_first_rounds": 0.18410041841004185,
+   "share_of_later_rounds": 0.038073619315397114
+  },
+  "holdout": {
+   "rounds": 2358,
+   "share_of_rounds": 0.03449991221396383,
+   "states": 38022,
+   "share_of_states": 0.031895590637181996,
+   "recordings": 574,
+   "first_rounds": 504,
+   "later_rounds": 1854,
+   "share_of_first_rounds": 0.15864022662889518,
+   "share_of_later_rounds": 0.028448236178668426
+  }
+ },
+ "plant_site": {
+  "corpus": {
+   "planted_rounds": 135581,
+   "planted_states": 809176,
+   "checked_rounds": 135406,
+   "wrong_rounds": 5305,
+   "wrong_share_of_checked_rounds": 0.039178470673382274,
+   "wrong_recordings": 4160,
+   "planted_states_in_wrong_rounds": 30431,
+   "stored_site_unknown_rounds": 69,
+   "stored_site_unknown_states": 425,
+   "stored_site_unknown_but_readable_rounds": 69,
+   "by_map": {
+    "de_dust2": {
+     "planted_rounds": 27104,
+     "planted_states": 160305,
+     "checked_rounds": 27063,
+     "wrong_rounds": 609,
+     "wrong_share_of_checked_rounds": 0.022503048442523002,
+     "wrong_recordings": 540,
+     "planted_states_in_wrong_rounds": 3551,
+     "stored_site_unknown_rounds": 29,
+     "stored_site_unknown_states": 178,
+     "stored_site_unknown_but_readable_rounds": 29
+    },
+    "de_mirage": {
+     "planted_rounds": 22538,
+     "planted_states": 133021,
+     "checked_rounds": 22514,
+     "wrong_rounds": 871,
+     "wrong_share_of_checked_rounds": 0.038687039175624056,
+     "wrong_recordings": 709,
+     "planted_states_in_wrong_rounds": 5122,
+     "stored_site_unknown_rounds": 6,
+     "stored_site_unknown_states": 35,
+     "stored_site_unknown_but_readable_rounds": 6
+    },
+    "de_inferno": {
+     "planted_rounds": 18137,
+     "planted_states": 113592,
+     "checked_rounds": 18122,
+     "wrong_rounds": 484,
+     "wrong_share_of_checked_rounds": 0.026707868888643637,
+     "wrong_recordings": 417,
+     "planted_states_in_wrong_rounds": 2978,
+     "stored_site_unknown_rounds": 4,
+     "stored_site_unknown_states": 24,
+     "stored_site_unknown_but_readable_rounds": 4
+    },
+    "de_ancient": {
+     "planted_rounds": 23942,
+     "planted_states": 141264,
+     "checked_rounds": 23917,
+     "wrong_rounds": 1013,
+     "wrong_share_of_checked_rounds": 0.042354810385917964,
+     "wrong_recordings": 794,
+     "planted_states_in_wrong_rounds": 5756,
+     "stored_site_unknown_rounds": 6,
+     "stored_site_unknown_states": 34,
+     "stored_site_unknown_but_readable_rounds": 6
+    },
+    "de_nuke": {
+     "planted_rounds": 20609,
+     "planted_states": 122441,
+     "checked_rounds": 20584,
+     "wrong_rounds": 1419,
+     "wrong_share_of_checked_rounds": 0.06893703847648659,
+     "wrong_recordings": 991,
+     "planted_states_in_wrong_rounds": 7605,
+     "stored_site_unknown_rounds": 8,
+     "stored_site_unknown_states": 50,
+     "stored_site_unknown_but_readable_rounds": 8
+    },
+    "de_anubis": {
+     "planted_rounds": 13442,
+     "planted_states": 80930,
+     "checked_rounds": 13421,
+     "wrong_rounds": 554,
+     "wrong_share_of_checked_rounds": 0.04127859324938529,
+     "wrong_recordings": 413,
+     "planted_states_in_wrong_rounds": 3359,
+     "stored_site_unknown_rounds": 13,
+     "stored_site_unknown_states": 84,
+     "stored_site_unknown_but_readable_rounds": 13
+    },
+    "de_overpass": {
+     "planted_rounds": 9809,
+     "planted_states": 57623,
+     "checked_rounds": 9785,
+     "wrong_rounds": 355,
+     "wrong_share_of_checked_rounds": 0.036280020439448134,
+     "wrong_recordings": 296,
+     "planted_states_in_wrong_rounds": 2060,
+     "stored_site_unknown_rounds": 3,
+     "stored_site_unknown_states": 20,
+     "stored_site_unknown_but_readable_rounds": 3
+    }
+   }
+  },
+  "train": {
+   "planted_rounds": 95261,
+   "planted_states": 568165,
+   "checked_rounds": 95184,
+   "wrong_rounds": 3903,
+   "wrong_share_of_checked_rounds": 0.0410047907211296,
+   "wrong_recordings": 3035,
+   "planted_states_in_wrong_rounds": 22381,
+   "stored_site_unknown_rounds": 50,
+   "stored_site_unknown_states": 303,
+   "stored_site_unknown_but_readable_rounds": 50,
+   "by_map": {
+    "de_dust2": {
+     "planted_rounds": 19036,
+     "planted_states": 112626,
+     "checked_rounds": 19011,
+     "wrong_rounds": 447,
+     "wrong_share_of_checked_rounds": 0.02351270317184788,
+     "wrong_recordings": 394,
+     "planted_states_in_wrong_rounds": 2603,
+     "stored_site_unknown_rounds": 20,
+     "stored_site_unknown_states": 124,
+     "stored_site_unknown_but_readable_rounds": 20
+    },
+    "de_mirage": {
+     "planted_rounds": 15914,
+     "planted_states": 94152,
+     "checked_rounds": 15908,
+     "wrong_rounds": 634,
+     "wrong_share_of_checked_rounds": 0.03985416142821222,
+     "wrong_recordings": 521,
+     "planted_states_in_wrong_rounds": 3736,
+     "stored_site_unknown_rounds": 5,
+     "stored_site_unknown_states": 28,
+     "stored_site_unknown_but_readable_rounds": 5
+    },
+    "de_inferno": {
+     "planted_rounds": 12733,
+     "planted_states": 79658,
+     "checked_rounds": 12729,
+     "wrong_rounds": 377,
+     "wrong_share_of_checked_rounds": 0.029617409065912485,
+     "wrong_recordings": 318,
+     "planted_states_in_wrong_rounds": 2317,
+     "stored_site_unknown_rounds": 3,
+     "stored_site_unknown_states": 16,
+     "stored_site_unknown_but_readable_rounds": 3
+    },
+    "de_ancient": {
+     "planted_rounds": 16892,
+     "planted_states": 99647,
+     "checked_rounds": 16886,
+     "wrong_rounds": 765,
+     "wrong_share_of_checked_rounds": 0.04530380196612578,
+     "wrong_recordings": 592,
+     "planted_states_in_wrong_rounds": 4302,
+     "stored_site_unknown_rounds": 4,
+     "stored_site_unknown_states": 20,
+     "stored_site_unknown_but_readable_rounds": 4
+    },
+    "de_nuke": {
+     "planted_rounds": 14418,
+     "planted_states": 85529,
+     "checked_rounds": 14407,
+     "wrong_rounds": 1027,
+     "wrong_share_of_checked_rounds": 0.07128479211494412,
+     "wrong_recordings": 708,
+     "planted_states_in_wrong_rounds": 5519,
+     "stored_site_unknown_rounds": 6,
+     "stored_site_unknown_states": 39,
+     "stored_site_unknown_but_readable_rounds": 6
+    },
+    "de_anubis": {
+     "planted_rounds": 9362,
+     "planted_states": 56080,
+     "checked_rounds": 9350,
+     "wrong_rounds": 413,
+     "wrong_share_of_checked_rounds": 0.04417112299465241,
+     "wrong_recordings": 301,
+     "planted_states_in_wrong_rounds": 2485,
+     "stored_site_unknown_rounds": 11,
+     "stored_site_unknown_states": 68,
+     "stored_site_unknown_but_readable_rounds": 11
+    },
+    "de_overpass": {
+     "planted_rounds": 6906,
+     "planted_states": 40473,
+     "checked_rounds": 6893,
+     "wrong_rounds": 240,
+     "wrong_share_of_checked_rounds": 0.03481793123458581,
+     "wrong_recordings": 201,
+     "planted_states_in_wrong_rounds": 1419,
+     "stored_site_unknown_rounds": 1,
+     "stored_site_unknown_states": 8,
+     "stored_site_unknown_but_readable_rounds": 1
+    }
+   }
+  },
+  "validation": {
+   "planted_rounds": 20334,
+   "planted_states": 121714,
+   "checked_rounds": 20243,
+   "wrong_rounds": 836,
+   "wrong_share_of_checked_rounds": 0.041298226547448504,
+   "wrong_recordings": 652,
+   "planted_states_in_wrong_rounds": 4848,
+   "stored_site_unknown_rounds": 18,
+   "stored_site_unknown_states": 114,
+   "stored_site_unknown_but_readable_rounds": 18,
+   "by_map": {
+    "de_dust2": {
+     "planted_rounds": 4116,
+     "planted_states": 24422,
+     "checked_rounds": 4100,
+     "wrong_rounds": 92,
+     "wrong_share_of_checked_rounds": 0.0224390243902439,
+     "wrong_recordings": 80,
+     "planted_states_in_wrong_rounds": 546,
+     "stored_site_unknown_rounds": 9,
+     "stored_site_unknown_states": 54,
+     "stored_site_unknown_but_readable_rounds": 9
+    },
+    "de_mirage": {
+     "planted_rounds": 3297,
+     "planted_states": 19426,
+     "checked_rounds": 3279,
+     "wrong_rounds": 145,
+     "wrong_share_of_checked_rounds": 0.04422079902409271,
+     "wrong_recordings": 114,
+     "planted_states_in_wrong_rounds": 856,
+     "stored_site_unknown_rounds": 1,
+     "stored_site_unknown_states": 7,
+     "stored_site_unknown_but_readable_rounds": 1
+    },
+    "de_inferno": {
+     "planted_rounds": 2649,
+     "planted_states": 16627,
+     "checked_rounds": 2638,
+     "wrong_rounds": 65,
+     "wrong_share_of_checked_rounds": 0.024639878695981804,
+     "wrong_recordings": 59,
+     "planted_states_in_wrong_rounds": 423,
+     "stored_site_unknown_rounds": 1,
+     "stored_site_unknown_states": 8,
+     "stored_site_unknown_but_readable_rounds": 1
+    },
+    "de_ancient": {
+     "planted_rounds": 3635,
+     "planted_states": 21330,
+     "checked_rounds": 3616,
+     "wrong_rounds": 162,
+     "wrong_share_of_checked_rounds": 0.04480088495575221,
+     "wrong_recordings": 126,
+     "planted_states_in_wrong_rounds": 940,
+     "stored_site_unknown_rounds": 2,
+     "stored_site_unknown_states": 14,
+     "stored_site_unknown_but_readable_rounds": 2
+    },
+    "de_nuke": {
+     "planted_rounds": 3128,
+     "planted_states": 18613,
+     "checked_rounds": 3115,
+     "wrong_rounds": 213,
+     "wrong_share_of_checked_rounds": 0.06837881219903692,
+     "wrong_recordings": 153,
+     "planted_states_in_wrong_rounds": 1110,
+     "stored_site_unknown_rounds": 2,
+     "stored_site_unknown_states": 11,
+     "stored_site_unknown_but_readable_rounds": 2
+    },
+    "de_anubis": {
+     "planted_rounds": 2070,
+     "planted_states": 12664,
+     "checked_rounds": 2061,
+     "wrong_rounds": 94,
+     "wrong_share_of_checked_rounds": 0.045608927704997575,
+     "wrong_recordings": 71,
+     "planted_states_in_wrong_rounds": 607,
+     "stored_site_unknown_rounds": 2,
+     "stored_site_unknown_states": 16,
+     "stored_site_unknown_but_readable_rounds": 2
+    },
+    "de_overpass": {
+     "planted_rounds": 1439,
+     "planted_states": 8632,
+     "checked_rounds": 1434,
+     "wrong_rounds": 65,
+     "wrong_share_of_checked_rounds": 0.045327754532775454,
+     "wrong_recordings": 49,
+     "planted_states_in_wrong_rounds": 366,
+     "stored_site_unknown_rounds": 1,
+     "stored_site_unknown_states": 4,
+     "stored_site_unknown_but_readable_rounds": 1
+    }
+   }
+  },
+  "test": {
+   "planted_rounds": 19986,
+   "planted_states": 119297,
+   "checked_rounds": 19979,
+   "wrong_rounds": 566,
+   "wrong_share_of_checked_rounds": 0.02832974623354522,
+   "wrong_recordings": 473,
+   "planted_states_in_wrong_rounds": 3202,
+   "stored_site_unknown_rounds": 1,
+   "stored_site_unknown_states": 8,
+   "stored_site_unknown_but_readable_rounds": 1,
+   "by_map": {
+    "de_dust2": {
+     "planted_rounds": 3952,
+     "planted_states": 23257,
+     "checked_rounds": 3952,
+     "wrong_rounds": 70,
+     "wrong_share_of_checked_rounds": 0.01771255060728745,
+     "wrong_recordings": 66,
+     "planted_states_in_wrong_rounds": 402,
+     "stored_site_unknown_rounds": 0,
+     "stored_site_unknown_states": 0,
+     "stored_site_unknown_but_readable_rounds": 0
+    },
+    "de_mirage": {
+     "planted_rounds": 3327,
+     "planted_states": 19443,
+     "checked_rounds": 3327,
+     "wrong_rounds": 92,
+     "wrong_share_of_checked_rounds": 0.02765253982566877,
+     "wrong_recordings": 74,
+     "planted_states_in_wrong_rounds": 530,
+     "stored_site_unknown_rounds": 0,
+     "stored_site_unknown_states": 0,
+     "stored_site_unknown_but_readable_rounds": 0
+    },
+    "de_inferno": {
+     "planted_rounds": 2755,
+     "planted_states": 17307,
+     "checked_rounds": 2755,
+     "wrong_rounds": 42,
+     "wrong_share_of_checked_rounds": 0.015245009074410164,
+     "wrong_recordings": 40,
+     "planted_states_in_wrong_rounds": 238,
+     "stored_site_unknown_rounds": 0,
+     "stored_site_unknown_states": 0,
+     "stored_site_unknown_but_readable_rounds": 0
+    },
+    "de_ancient": {
+     "planted_rounds": 3415,
+     "planted_states": 20287,
+     "checked_rounds": 3415,
+     "wrong_rounds": 86,
+     "wrong_share_of_checked_rounds": 0.025183016105417278,
+     "wrong_recordings": 76,
+     "planted_states_in_wrong_rounds": 514,
+     "stored_site_unknown_rounds": 0,
+     "stored_site_unknown_states": 0,
+     "stored_site_unknown_but_readable_rounds": 0
+    },
+    "de_nuke": {
+     "planted_rounds": 3063,
+     "planted_states": 18299,
+     "checked_rounds": 3062,
+     "wrong_rounds": 179,
+     "wrong_share_of_checked_rounds": 0.05845852384062704,
+     "wrong_recordings": 130,
+     "planted_states_in_wrong_rounds": 976,
+     "stored_site_unknown_rounds": 0,
+     "stored_site_unknown_states": 0,
+     "stored_site_unknown_but_readable_rounds": 0
+    },
+    "de_anubis": {
+     "planted_rounds": 2010,
+     "planted_states": 12186,
+     "checked_rounds": 2010,
+     "wrong_rounds": 47,
+     "wrong_share_of_checked_rounds": 0.023383084577114428,
+     "wrong_recordings": 41,
+     "planted_states_in_wrong_rounds": 267,
+     "stored_site_unknown_rounds": 0,
+     "stored_site_unknown_states": 0,
+     "stored_site_unknown_but_readable_rounds": 0
+    },
+    "de_overpass": {
+     "planted_rounds": 1464,
+     "planted_states": 8518,
+     "checked_rounds": 1458,
+     "wrong_rounds": 50,
+     "wrong_share_of_checked_rounds": 0.03429355281207133,
+     "wrong_recordings": 46,
+     "planted_states_in_wrong_rounds": 275,
+     "stored_site_unknown_rounds": 1,
+     "stored_site_unknown_states": 8,
+     "stored_site_unknown_but_readable_rounds": 1
+    }
+   }
+  },
+  "holdout": {
+   "planted_rounds": 34152,
+   "planted_states": 203844,
+   "checked_rounds": 34149,
+   "wrong_rounds": 0,
+   "wrong_share_of_checked_rounds": 0.0,
+   "wrong_recordings": 0,
+   "planted_states_in_wrong_rounds": 0,
+   "stored_site_unknown_rounds": 0,
+   "stored_site_unknown_states": 0,
+   "stored_site_unknown_but_readable_rounds": 0,
+   "by_map": {
+    "de_dust2": {
+     "planted_rounds": 7233,
+     "planted_states": 42935,
+     "checked_rounds": 7232,
+     "wrong_rounds": 0,
+     "wrong_share_of_checked_rounds": 0.0,
+     "wrong_recordings": 0,
+     "planted_states_in_wrong_rounds": 0,
+     "stored_site_unknown_rounds": 0,
+     "stored_site_unknown_states": 0,
+     "stored_site_unknown_but_readable_rounds": 0
+    },
+    "de_mirage": {
+     "planted_rounds": 6244,
+     "planted_states": 36510,
+     "checked_rounds": 6244,
+     "wrong_rounds": 0,
+     "wrong_share_of_checked_rounds": 0.0,
+     "wrong_recordings": 0,
+     "planted_states_in_wrong_rounds": 0,
+     "stored_site_unknown_rounds": 0,
+     "stored_site_unknown_states": 0,
+     "stored_site_unknown_but_readable_rounds": 0
+    },
+    "de_inferno": {
+     "planted_rounds": 5251,
+     "planted_states": 32752,
+     "checked_rounds": 5250,
+     "wrong_rounds": 0,
+     "wrong_share_of_checked_rounds": 0.0,
+     "wrong_recordings": 0,
+     "planted_states_in_wrong_rounds": 0,
+     "stored_site_unknown_rounds": 0,
+     "stored_site_unknown_states": 0,
+     "stored_site_unknown_but_readable_rounds": 0
+    },
+    "de_ancient": {
+     "planted_rounds": 6471,
+     "planted_states": 38067,
+     "checked_rounds": 6470,
+     "wrong_rounds": 0,
+     "wrong_share_of_checked_rounds": 0.0,
+     "wrong_recordings": 0,
+     "planted_states_in_wrong_rounds": 0,
+     "stored_site_unknown_rounds": 0,
+     "stored_site_unknown_states": 0,
+     "stored_site_unknown_but_readable_rounds": 0
+    },
+    "de_nuke": {
+     "planted_rounds": 4863,
+     "planted_states": 28928,
+     "checked_rounds": 4863,
+     "wrong_rounds": 0,
+     "wrong_share_of_checked_rounds": 0.0,
+     "wrong_recordings": 0,
+     "planted_states_in_wrong_rounds": 0,
+     "stored_site_unknown_rounds": 0,
+     "stored_site_unknown_states": 0,
+     "stored_site_unknown_but_readable_rounds": 0
+    },
+    "de_anubis": {
+     "planted_rounds": 4090,
+     "planted_states": 24652,
+     "checked_rounds": 4090,
+     "wrong_rounds": 0,
+     "wrong_share_of_checked_rounds": 0.0,
+     "wrong_recordings": 0,
+     "planted_states_in_wrong_rounds": 0,
+     "stored_site_unknown_rounds": 0,
+     "stored_site_unknown_states": 0,
+     "stored_site_unknown_but_readable_rounds": 0
+    }
+   }
+  }
+ },
+ "plant_flag_missing_split": {
+  "corpus": {
+   "all_rounds": {
+    "bomb_ended_rounds": 81660,
+    "plant_flag_missing": 635,
+    "share": 0.007776144991427872,
+    "of_which_starts_after_freeze_end": 382,
+    "of_which_equipment_missing": 387
+   },
+   "first_rounds": {
+    "bomb_ended_rounds": 3266,
+    "plant_flag_missing": 385,
+    "share": 0.11788120024494794,
+    "of_which_starts_after_freeze_end": 381,
+    "of_which_equipment_missing": 380
+   },
+   "later_rounds": {
+    "bomb_ended_rounds": 78394,
+    "plant_flag_missing": 250,
+    "share": 0.003189019567824068,
+    "of_which_starts_after_freeze_end": 1,
+    "of_which_equipment_missing": 7
+   }
+  },
+  "train": {
+   "all_rounds": {
+    "bomb_ended_rounds": 57157,
+    "plant_flag_missing": 411,
+    "share": 0.00719072029672656,
+    "of_which_starts_after_freeze_end": 247,
+    "of_which_equipment_missing": 251
+   },
+   "first_rounds": {
+    "bomb_ended_rounds": 2289,
+    "plant_flag_missing": 250,
+    "share": 0.109217999126256,
+    "of_which_starts_after_freeze_end": 246,
+    "of_which_equipment_missing": 245
+   },
+   "later_rounds": {
+    "bomb_ended_rounds": 54868,
+    "plant_flag_missing": 161,
+    "share": 0.0029343150834730625,
+    "of_which_starts_after_freeze_end": 1,
+    "of_which_equipment_missing": 6
+   }
+  },
+  "validation": {
+   "all_rounds": {
+    "bomb_ended_rounds": 12363,
+    "plant_flag_missing": 115,
+    "share": 0.009301949365040847,
+    "of_which_starts_after_freeze_end": 67,
+    "of_which_equipment_missing": 68
+   },
+   "first_rounds": {
+    "bomb_ended_rounds": 471,
+    "plant_flag_missing": 67,
+    "share": 0.14225053078556263,
+    "of_which_starts_after_freeze_end": 67,
+    "of_which_equipment_missing": 67
+   },
+   "later_rounds": {
+    "bomb_ended_rounds": 11892,
+    "plant_flag_missing": 48,
+    "share": 0.004036326942482341,
+    "of_which_starts_after_freeze_end": 0,
+    "of_which_equipment_missing": 1
+   }
+  },
+  "test": {
+   "all_rounds": {
+    "bomb_ended_rounds": 12140,
+    "plant_flag_missing": 109,
+    "share": 0.008978583196046129,
+    "of_which_starts_after_freeze_end": 68,
+    "of_which_equipment_missing": 68
+   },
+   "first_rounds": {
+    "bomb_ended_rounds": 506,
+    "plant_flag_missing": 68,
+    "share": 0.13438735177865613,
+    "of_which_starts_after_freeze_end": 68,
+    "of_which_equipment_missing": 68
+   },
+   "later_rounds": {
+    "bomb_ended_rounds": 11634,
+    "plant_flag_missing": 41,
+    "share": 0.0035241533436479286,
+    "of_which_starts_after_freeze_end": 0,
+    "of_which_equipment_missing": 0
+   }
+  },
+  "holdout": {
+   "all_rounds": {
+    "bomb_ended_rounds": 20715,
+    "plant_flag_missing": 180,
+    "share": 0.008689355539464157,
+    "of_which_starts_after_freeze_end": 106,
+    "of_which_equipment_missing": 106
+   },
+   "first_rounds": {
+    "bomb_ended_rounds": 871,
+    "plant_flag_missing": 109,
+    "share": 0.1251435132032147,
+    "of_which_starts_after_freeze_end": 105,
+    "of_which_equipment_missing": 105
+   },
+   "later_rounds": {
+    "bomb_ended_rounds": 19844,
+    "plant_flag_missing": 71,
+    "share": 0.003577907679903245,
+    "of_which_starts_after_freeze_end": 1,
+    "of_which_equipment_missing": 1
+   }
+  }
+ },
+ "plant_flag_by_ending": {
+  "corpus": {
+   "explosion_or_defusal": {
+    "late_start_or_no_equipment_record": {
+     "rounds": 389,
+     "rounds_with_plant_flag": 1,
+     "share": 0.002570694087403599
+    },
+    "other_rounds": {
+     "rounds": 81271,
+     "rounds_with_plant_flag": 81024,
+     "share": 0.9969607855200502
+    }
+   },
+   "t_side_won_by_elimination": {
+    "late_start_or_no_equipment_record": {
+     "rounds": 696,
+     "rounds_with_plant_flag": 0,
+     "share": 0.0
+    },
+    "other_rounds": {
+     "rounds": 82754,
+     "rounds_with_plant_flag": 54408,
+     "share": 0.6574667085578945
+    }
+   }
+  },
+  "train": {
+   "explosion_or_defusal": {
+    "late_start_or_no_equipment_record": {
+     "rounds": 253,
+     "rounds_with_plant_flag": 1,
+     "share": 0.003952569169960474
+    },
+    "other_rounds": {
+     "rounds": 56904,
+     "rounds_with_plant_flag": 56745,
+     "share": 0.9972058203289751
+    }
+   },
+   "t_side_won_by_elimination": {
+    "late_start_or_no_equipment_record": {
+     "rounds": 442,
+     "rounds_with_plant_flag": 0,
+     "share": 0.0
+    },
+    "other_rounds": {
+     "rounds": 58675,
+     "rounds_with_plant_flag": 38403,
+     "share": 0.6545036216446527
+    }
+   }
+  },
+  "validation": {
+   "explosion_or_defusal": {
+    "late_start_or_no_equipment_record": {
+     "rounds": 68,
+     "rounds_with_plant_flag": 0,
+     "share": 0.0
+    },
+    "other_rounds": {
+     "rounds": 12295,
+     "rounds_with_plant_flag": 12248,
+     "share": 0.9961773078487189
+    }
+   },
+   "t_side_won_by_elimination": {
+    "late_start_or_no_equipment_record": {
+     "rounds": 133,
+     "rounds_with_plant_flag": 0,
+     "share": 0.0
+    },
+    "other_rounds": {
+     "rounds": 12094,
+     "rounds_with_plant_flag": 8071,
+     "share": 0.6673557135769803
+    }
+   }
+  },
+  "test": {
+   "explosion_or_defusal": {
+    "late_start_or_no_equipment_record": {
+     "rounds": 68,
+     "rounds_with_plant_flag": 0,
+     "share": 0.0
+    },
+    "other_rounds": {
+     "rounds": 12072,
+     "rounds_with_plant_flag": 12031,
+     "share": 0.9966037110669318
+    }
+   },
+   "t_side_won_by_elimination": {
+    "late_start_or_no_equipment_record": {
+     "rounds": 121,
+     "rounds_with_plant_flag": 0,
+     "share": 0.0
+    },
+    "other_rounds": {
+     "rounds": 11985,
+     "rounds_with_plant_flag": 7934,
+     "share": 0.661994159365874
+    }
+   }
+  },
+  "holdout": {
+   "explosion_or_defusal": {
+    "late_start_or_no_equipment_record": {
+     "rounds": 108,
+     "rounds_with_plant_flag": 2,
+     "share": 0.018518518518518517
+    },
+    "other_rounds": {
+     "rounds": 20607,
+     "rounds_with_plant_flag": 20533,
+     "share": 0.9964089872373465
+    }
+   },
+   "t_side_won_by_elimination": {
+    "late_start_or_no_equipment_record": {
+     "rounds": 149,
+     "rounds_with_plant_flag": 0,
+     "share": 0.0
+    },
+    "other_rounds": {
+     "rounds": 20461,
+     "rounds_with_plant_flag": 13583,
+     "share": 0.6638482967596891
+    }
+   }
+  }
+ },
+ "late_start_and_equipment_record": {
+  "corpus": {
+   "starts_after_freeze_end": {
+    "rounds": 1612,
+    "states": 20371
+   },
+   "of_which_equipment_missing": {
+    "rounds": 1608,
+    "states": 20356
+   },
+   "of_which_with_equipment_record": {
+    "rounds": 4,
+    "states": 15
+   },
+   "equipment_missing_without_late_start": {
+    "rounds": 24,
+    "states": 345
+   }
+  },
+  "train": {
+   "starts_after_freeze_end": {
+    "rounds": 1018,
+    "states": 12893
+   },
+   "of_which_equipment_missing": {
+    "rounds": 1014,
+    "states": 12878
+   },
+   "of_which_with_equipment_record": {
+    "rounds": 4,
+    "states": 15
+   },
+   "equipment_missing_without_late_start": {
+    "rounds": 14,
+    "states": 178
+   }
+  },
+  "validation": {
+   "starts_after_freeze_end": {
+    "rounds": 304,
+    "states": 3738
+   },
+   "of_which_equipment_missing": {
+    "rounds": 304,
+    "states": 3738
+   },
+   "of_which_with_equipment_record": {
+    "rounds": 0,
+    "states": 0
+   },
+   "equipment_missing_without_late_start": {
+    "rounds": 4,
+    "states": 70
+   }
+  },
+  "test": {
+   "starts_after_freeze_end": {
+    "rounds": 290,
+    "states": 3740
+   },
+   "of_which_equipment_missing": {
+    "rounds": 290,
+    "states": 3740
+   },
+   "of_which_with_equipment_record": {
+    "rounds": 0,
+    "states": 0
+   },
+   "equipment_missing_without_late_start": {
+    "rounds": 6,
+    "states": 97
+   }
+  },
+  "holdout": {
+   "starts_after_freeze_end": {
+    "rounds": 412,
+    "states": 5055
+   },
+   "of_which_equipment_missing": {
+    "rounds": 409,
+    "states": 5027
+   },
+   "of_which_with_equipment_record": {
+    "rounds": 3,
+    "states": 28
+   },
+   "equipment_missing_without_late_start": {
+    "rounds": 0,
+    "states": 0
+   }
+  },
+  "late_starts_with_equipment_record": [
+   {
+    "split": "corpus",
+    "partition": "train",
+    "demo_id": 10815,
+    "round_num": 3,
+    "states": 6,
+    "knife_round": false,
+    "clock_starts_too_early": true
+   },
+   {
+    "split": "corpus",
+    "partition": "train",
+    "demo_id": 16822,
+    "round_num": 1,
+    "states": 5,
+    "knife_round": true,
+    "clock_starts_too_early": false
+   },
+   {
+    "split": "corpus",
+    "partition": "train",
+    "demo_id": 18181,
+    "round_num": 1,
+    "states": 1,
+    "knife_round": false,
+    "clock_starts_too_early": true
+   },
+   {
+    "split": "corpus",
+    "partition": "train",
+    "demo_id": 18533,
+    "round_num": 1,
+    "states": 3,
+    "knife_round": true,
+    "clock_starts_too_early": false
+   },
+   {
+    "split": "holdout",
+    "partition": "holdout",
+    "demo_id": 23072,
+    "round_num": 1,
+    "states": 13,
+    "knife_round": false,
+    "clock_starts_too_early": true
+   },
+   {
+    "split": "holdout",
+    "partition": "holdout",
+    "demo_id": 23660,
+    "round_num": 1,
+    "states": 13,
+    "knife_round": false,
+    "clock_starts_too_early": true
+   },
+   {
+    "split": "holdout",
+    "partition": "holdout",
+    "demo_id": 25557,
+    "round_num": 1,
+    "states": 2,
+    "knife_round": false,
+    "clock_starts_too_early": true
+   }
+  ]
+ },
+ "duplicates": {
+  "pairs": [
+   {
+    "map_name": "de_mirage",
+    "rounds": 20,
+    "states": 254,
+    "first_match_id": 6810,
+    "first_partition": "train",
+    "second_match_id": 6790,
+    "second_partition": "train",
+    "first_demo_id": 15161,
+    "second_demo_id": 15165
+   },
+   {
+    "map_name": "de_nuke",
+    "rounds": 29,
+    "states": 426,
+    "first_match_id": 6810,
+    "first_partition": "train",
+    "second_match_id": 6790,
+    "second_partition": "train",
+    "first_demo_id": 15162,
+    "second_demo_id": 15166
+   },
+   {
+    "map_name": "de_dust2",
+    "rounds": 30,
+    "states": 461,
+    "first_match_id": 6810,
+    "first_partition": "train",
+    "second_match_id": 6790,
+    "second_partition": "train",
+    "first_demo_id": 15163,
+    "second_demo_id": 15167
+   },
+   {
+    "map_name": "de_dust2",
+    "rounds": 25,
+    "states": 447,
+    "first_match_id": 7588,
+    "first_partition": "train",
+    "second_match_id": 7547,
+    "second_partition": "train",
+    "first_demo_id": 16587,
+    "second_demo_id": 16606
+   },
+   {
+    "map_name": "de_ancient",
+    "rounds": 22,
+    "states": 310,
+    "first_match_id": 8340,
+    "first_partition": "train",
+    "second_match_id": 8341,
+    "second_partition": "train",
+    "first_demo_id": 17902,
+    "second_demo_id": 17934
+   },
+   {
+    "map_name": "de_inferno",
+    "rounds": 15,
+    "states": 258,
+    "first_match_id": 12453,
+    "first_partition": "test",
+    "second_match_id": 12454,
+    "second_partition": "test",
+    "first_demo_id": 21998,
+    "second_demo_id": 22001
+   },
+   {
+    "map_name": "de_ancient",
+    "rounds": 20,
+    "states": 305,
+    "first_match_id": 12679,
+    "first_partition": "test",
+    "second_match_id": 12709,
+    "second_partition": "holdout",
+    "first_demo_id": 22499,
+    "second_demo_id": 22568
+   },
+   {
+    "map_name": "de_nuke",
+    "rounds": 20,
+    "states": 367,
+    "first_match_id": 12679,
+    "first_partition": "test",
+    "second_match_id": 12709,
+    "second_partition": "holdout",
+    "first_demo_id": 22500,
+    "second_demo_id": 22569
+   },
+   {
+    "map_name": "de_mirage",
+    "rounds": 21,
+    "states": 265,
+    "first_match_id": 13991,
+    "first_partition": "holdout",
+    "second_match_id": 14087,
+    "second_partition": "holdout",
+    "first_demo_id": 25327,
+    "second_demo_id": 25521
+   }
+  ],
+  "repeated_rounds_within_a_recording": [
+   {
+    "demo_id": 16252,
+    "map_name": "de_nuke",
+    "partition": "train",
+    "rounds_in_recording": 60,
+    "copied_rounds": [
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60
+    ],
+    "first_rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "states": 517
+   },
+   {
+    "demo_id": 19367,
+    "map_name": "de_overpass",
+    "partition": "train",
+    "rounds_in_recording": 34,
+    "copied_rounds": [
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34
+    ],
+    "first_rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "states": 338
+   }
+  ],
+  "columns_compared": 132,
+  "corpus": {
+   "recordings": 12742,
+   "recordings_without_second_copies": 12736,
+   "matches": 5725,
+   "matches_without_second_copies": 5723,
+   "distinct_matches": 5722,
+   "second_copies": 6
+  },
+  "holdout": {
+   "recordings": 3182,
+   "recordings_without_second_copies": 3179,
+   "matches": 1536,
+   "matches_without_second_copies": 1535,
+   "distinct_matches": 1535,
+   "second_copies": 3
+  }
+ },
+ "pistol_flag": {
+  "corpus": {
+   "flagged": {
+    "rounds": 25430,
+    "states": 353853
+   },
+   "not_a_pistol_round": {
+    "rounds": 865,
+    "states": 10517,
+    "share_of_rounds": 0.03401494298073142,
+    "share_of_states": 0.029721381477619237
+   },
+   "knife_round": {
+    "rounds": 331,
+    "states": 1709
+   },
+   "extra_opening_round": {
+    "rounds": 352,
+    "states": 1981,
+    "of_which_knife_round": {
+     "rounds": 318,
+     "states": 1660
+    },
+    "of_which_without_pistol_buy": {
+     "rounds": 329,
+     "states": 1715
+    }
+   },
+   "recordings_with_a_pistol_buy_in_round_2": 366,
+   "equipment_above_15000": {
+    "rounds": 516,
+    "states": 8717
+   },
+   "recordings_with_round_13": 12709,
+   "recordings_with_round_13_above_15000": 500
+  },
+  "train": {
+   "flagged": {
+    "rounds": 17802,
+    "states": 247781
+   },
+   "not_a_pistol_round": {
+    "rounds": 625,
+    "states": 7592,
+    "share_of_rounds": 0.035108414784855636,
+    "share_of_states": 0.030639960287511956
+   },
+   "knife_round": {
+    "rounds": 251,
+    "states": 1263
+   },
+   "extra_opening_round": {
+    "rounds": 249,
+    "states": 1356,
+    "of_which_knife_round": {
+     "rounds": 239,
+     "states": 1217
+    },
+    "of_which_without_pistol_buy": {
+     "rounds": 232,
+     "states": 1181
+    }
+   },
+   "recordings_with_a_pistol_buy_in_round_2": 261,
+   "equipment_above_15000": {
+    "rounds": 374,
+    "states": 6329
+   },
+   "recordings_with_round_13": 8898,
+   "recordings_with_round_13_above_15000": 363
+  },
+  "validation": {
+   "flagged": {
+    "rounds": 3806,
+    "states": 52801
+   },
+   "not_a_pistol_round": {
+    "rounds": 143,
+    "states": 1755,
+    "share_of_rounds": 0.03757225433526012,
+    "share_of_states": 0.03323800685593076
+   },
+   "knife_round": {
+    "rounds": 45,
+    "states": 257
+   },
+   "extra_opening_round": {
+    "rounds": 66,
+    "states": 391,
+    "of_which_knife_round": {
+     "rounds": 45,
+     "states": 257
+    },
+    "of_which_without_pistol_buy": {
+     "rounds": 63,
+     "states": 348
+    }
+   },
+   "recordings_with_a_pistol_buy_in_round_2": 66,
+   "equipment_above_15000": {
+    "rounds": 80,
+    "states": 1407
+   },
+   "recordings_with_round_13": 1901,
+   "recordings_with_round_13_above_15000": 78
+  },
+  "test": {
+   "flagged": {
+    "rounds": 3822,
+    "states": 53271
+   },
+   "not_a_pistol_round": {
+    "rounds": 97,
+    "states": 1170,
+    "share_of_rounds": 0.025379382522239664,
+    "share_of_states": 0.021963169454299714
+   },
+   "knife_round": {
+    "rounds": 35,
+    "states": 189
+   },
+   "extra_opening_round": {
+    "rounds": 37,
+    "states": 234,
+    "of_which_knife_round": {
+     "rounds": 34,
+     "states": 186
+    },
+    "of_which_without_pistol_buy": {
+     "rounds": 34,
+     "states": 186
+    }
+   },
+   "recordings_with_a_pistol_buy_in_round_2": 39,
+   "equipment_above_15000": {
+    "rounds": 62,
+    "states": 981
+   },
+   "recordings_with_round_13": 1910,
+   "recordings_with_round_13_above_15000": 59
+  },
+  "holdout": {
+   "flagged": {
+    "rounds": 6352,
+    "states": 88544
+   },
+   "not_a_pistol_round": {
+    "rounds": 147,
+    "states": 1873,
+    "share_of_rounds": 0.023142317380352644,
+    "share_of_states": 0.021153324900614383
+   },
+   "knife_round": {
+    "rounds": 55,
+    "states": 278
+   },
+   "extra_opening_round": {
+    "rounds": 55,
+    "states": 314,
+    "of_which_knife_round": {
+     "rounds": 53,
+     "states": 266
+    },
+    "of_which_without_pistol_buy": {
+     "rounds": 53,
+     "states": 266
+    }
+   },
+   "recordings_with_a_pistol_buy_in_round_2": 60,
+   "equipment_above_15000": {
+    "rounds": 92,
+    "states": 1595
+   },
+   "recordings_with_round_13": 3175,
+   "recordings_with_round_13_above_15000": 90
+  }
+ },
+ "equipment_value_too_high": {
+  "corpus": {
+   "rounds_found": 54,
+   "recordings": 27,
+   "rounds_in_these_recordings": 613,
+   "states_in_these_recordings": 10577,
+   "share_of_states": 0.002217872821548573,
+   "demo_ids": [
+    19205,
+    19232,
+    19233,
+    19246,
+    19254,
+    19268,
+    19280,
+    19281,
+    19284,
+    19286,
+    19287,
+    19304,
+    19305,
+    19326,
+    19331,
+    19332,
+    19340,
+    19353,
+    19354,
+    19355,
+    19365,
+    19371,
+    19388,
+    19389,
+    19401,
+    20165,
+    20167
+   ]
+  },
+  "train": {
+   "rounds_found": 54,
+   "recordings": 27,
+   "rounds_in_these_recordings": 613,
+   "states_in_these_recordings": 10577,
+   "share_of_states": 0.0031752197767229403,
+   "demo_ids": [
+    19205,
+    19232,
+    19233,
+    19246,
+    19254,
+    19268,
+    19280,
+    19281,
+    19284,
+    19286,
+    19287,
+    19304,
+    19305,
+    19326,
+    19331,
+    19332,
+    19340,
+    19353,
+    19354,
+    19355,
+    19365,
+    19371,
+    19388,
+    19389,
+    19401,
+    20165,
+    20167
+   ]
+  },
+  "validation": {
+   "rounds_found": 0,
+   "recordings": 0,
+   "rounds_in_these_recordings": 0,
+   "states_in_these_recordings": 0,
+   "share_of_states": 0.0,
+   "demo_ids": []
+  },
+  "test": {
+   "rounds_found": 0,
+   "recordings": 0,
+   "rounds_in_these_recordings": 0,
+   "states_in_these_recordings": 0,
+   "share_of_states": 0.0,
+   "demo_ids": []
+  },
+  "holdout": {
+   "rounds_found": 57,
+   "recordings": 29,
+   "rounds_in_these_recordings": 632,
+   "states_in_these_recordings": 11203,
+   "share_of_states": 0.009397882854882696,
+   "demo_ids": [
+    23673,
+    23674,
+    23687,
+    23689,
+    23693,
+    23696,
+    23707,
+    23708,
+    23711,
+    23712,
+    23713,
+    23717,
+    23730,
+    23734,
+    23743,
+    23780,
+    23786,
+    23797,
+    23799,
+    23801,
+    23816,
+    23831,
+    23836,
+    23857,
+    23859,
+    23867,
+    23868,
+    24149,
+    24150
+   ]
+  }
+ },
+ "equipment_value_too_high_in_other_rounds": {
+  "recordings_with_the_sign_in_rounds_1_and_13": 55,
+  "of_which_on_the_same_sides": 55,
+  "both_periods": {
+   "sides_with_the_sign": {
+    "recording_sides": 64,
+    "values": 1292,
+    "lowest_value": 3900,
+    "values_below_5000": 15,
+    "expected_below_5000": 82.3584664253811
+   },
+   "other_sides": {
+    "recording_sides": 48,
+    "values": 974,
+    "lowest_value": 1000,
+    "values_below_5000": 56,
+    "expected_below_5000": 61.362132665136016
+   }
+  },
+  "corpus": {
+   "sides_with_the_sign": {
+    "recording_sides": 30,
+    "values": 615,
+    "lowest_value": 3900,
+    "values_below_5000": 11,
+    "expected_below_5000": 37.4179908303724
+   },
+   "other_sides": {
+    "recording_sides": 24,
+    "values": 503,
+    "lowest_value": 1000,
+    "values_below_5000": 32,
+    "expected_below_5000": 31.517833248202702
+   }
+  },
+  "holdout": {
+   "sides_with_the_sign": {
+    "recording_sides": 34,
+    "values": 677,
+    "lowest_value": 4100,
+    "values_below_5000": 4,
+    "expected_below_5000": 44.94047559500869
+   },
+   "other_sides": {
+    "recording_sides": 24,
+    "values": 471,
+    "lowest_value": 1000,
+    "values_below_5000": 24,
+    "expected_below_5000": 29.844299416933318
+   }
+  },
+  "unmarked_recordings": {
+   "recording_sides": 31240,
+   "values": 607169,
+   "lowest_value": 1000,
+   "values_below_5000": 40034
+  }
+ },
+ "buy_class_disagrees": {
+  "corpus": {
+   "rounds": 260,
+   "states": 4237,
+   "share_of_states": 0.0008884491958874259,
+   "recordings": 117
+  },
+  "train": {
+   "rounds": 195,
+   "states": 3069,
+   "share_of_states": 0.0009213150699406924,
+   "recordings": 89
+  },
+  "validation": {
+   "rounds": 44,
+   "states": 770,
+   "share_of_states": 0.0010602774622190093,
+   "recordings": 20
+  },
+  "test": {
+   "rounds": 21,
+   "states": 398,
+   "share_of_states": 0.0005592628971223254,
+   "recordings": 8
+  },
+  "holdout": {
+   "rounds": 72,
+   "states": 1270,
+   "share_of_states": 0.0010653674217353409,
+   "recordings": 33
+  }
+ },
+ "plant_completed_after_time_ran_out": {
+  "corpus": {
+   "rounds": 148,
+   "states": 163
+  },
+  "train": {
+   "rounds": 112,
+   "states": 127
+  },
+  "validation": {
+   "rounds": 15,
+   "states": 15
+  },
+  "test": {
+   "rounds": 21,
+   "states": 21
+  },
+  "holdout": {
+   "rounds": 34,
+   "states": 38
+  }
+ },
+ "position_files": {
+  "plant_site_readings": {
+   "corpus": {
+    "planted_rounds": 135581,
+    "read_from_the_carrier": 130445,
+    "read_from_the_only_occupied_site": 5030,
+    "not_readable": 106,
+    "both_readings_possible": 128652,
+    "both_readings_differ": 0,
+    "carrier_reading_differs_from_the_stored_site": 5109,
+    "only_occupied_site_differs_from_the_stored_site": 4823
+   },
+   "holdout": {
+    "planted_rounds": 34152,
+    "read_from_the_carrier": 34146,
+    "read_from_the_only_occupied_site": 3,
+    "not_readable": 3,
+    "both_readings_possible": 33722,
+    "both_readings_differ": 0,
+    "carrier_reading_differs_from_the_stored_site": 0,
+    "only_occupied_site_differs_from_the_stored_site": 0
+   }
+  },
+  "recordings_without_weapon_field": {
+   "corpus": 463,
+   "holdout": 0
+  },
+  "knife_round_readings": {
+   "corpus": {
+    "by_weapon": 330,
+    "by_equipment_value_only": 4,
+    "rounds_with_3250_on_both_sides_and_weapon_field": 164,
+    "of_which_knife_round_by_weapon": 164
+   },
+   "holdout": {
+    "by_weapon": 55,
+    "by_equipment_value_only": 0,
+    "rounds_with_3250_on_both_sides_and_weapon_field": 6,
+    "of_which_knife_round_by_weapon": 6
+   }
+  },
+  "weapons_in_stored_rounds_1_and_13": {
+   "corpus": {
+    "no_equipment_value": {
+     "rounds": 1859,
+     "states": 24135,
+     "with_a_primary_weapon": {
+      "rounds": 14,
+      "states": 264
+     }
+    },
+    "up_to_6500": {
+     "rounds": 22103,
+     "states": 308210,
+     "with_a_primary_weapon": {
+      "rounds": 0,
+      "states": 0
+     }
+    },
+    "6500_to_15000": {
+     "rounds": 54,
+     "states": 740,
+     "with_a_primary_weapon": {
+      "rounds": 0,
+      "states": 0
+     }
+    },
+    "above_15000": {
+     "rounds": 489,
+     "states": 8225,
+     "with_a_primary_weapon": {
+      "rounds": 489,
+      "states": 8225
+     }
+    }
+   },
+   "holdout": {
+    "no_equipment_value": {
+     "rounds": 508,
+     "states": 6449,
+     "with_a_primary_weapon": {
+      "rounds": 2,
+      "states": 28
+     }
+    },
+    "up_to_6500": {
+     "rounds": 5695,
+     "states": 79706,
+     "with_a_primary_weapon": {
+      "rounds": 1,
+      "states": 23
+     }
+    },
+    "6500_to_15000": {
+     "rounds": 57,
+     "states": 794,
+     "with_a_primary_weapon": {
+      "rounds": 0,
+      "states": 0
+     }
+    },
+    "above_15000": {
+     "rounds": 92,
+     "states": 1595,
+     "with_a_primary_weapon": {
+      "rounds": 92,
+      "states": 1595
+     }
+    }
+   }
+  },
+  "clock_starts_too_early": {
+   "rule": "exactly one entity moves at the estimated freeze end, and nobody moves in the next 5 s",
+   "corpus": {
+    "rounds": 22,
+    "states": 282,
+    "of_which_starts_after_freeze_end": {
+     "rounds": 2,
+     "states": 7
+    },
+    "states_before_next_movement": 79,
+    "rounds_with_planted_states": 19,
+    "planted_states": 114,
+    "rounds_with_planted_states_and_weapon_field": 18,
+    "rounds_planted_with_c4_in_hand_later": 17,
+    "planted_states_with_c4_in_hand_later": 70
+   },
+   "train": {
+    "rounds": 15,
+    "states": 196,
+    "of_which_starts_after_freeze_end": {
+     "rounds": 2,
+     "states": 7
+    },
+    "states_before_next_movement": 53,
+    "rounds_with_planted_states": 13,
+    "planted_states": 71,
+    "rounds_with_planted_states_and_weapon_field": 13,
+    "rounds_planted_with_c4_in_hand_later": 12,
+    "planted_states_with_c4_in_hand_later": 46
+   },
+   "validation": {
+    "rounds": 5,
+    "states": 57,
+    "of_which_starts_after_freeze_end": {
+     "rounds": 0,
+     "states": 0
+    },
+    "states_before_next_movement": 20,
+    "rounds_with_planted_states": 4,
+    "planted_states": 27,
+    "rounds_with_planted_states_and_weapon_field": 3,
+    "rounds_planted_with_c4_in_hand_later": 3,
+    "planted_states_with_c4_in_hand_later": 17
+   },
+   "test": {
+    "rounds": 2,
+    "states": 29,
+    "of_which_starts_after_freeze_end": {
+     "rounds": 0,
+     "states": 0
+    },
+    "states_before_next_movement": 6,
+    "rounds_with_planted_states": 2,
+    "planted_states": 16,
+    "rounds_with_planted_states_and_weapon_field": 2,
+    "rounds_planted_with_c4_in_hand_later": 2,
+    "planted_states_with_c4_in_hand_later": 7
+   },
+   "holdout": {
+    "rounds": 11,
+    "states": 101,
+    "of_which_starts_after_freeze_end": {
+     "rounds": 3,
+     "states": 28
+    },
+    "states_before_next_movement": 13,
+    "rounds_with_planted_states": 4,
+    "planted_states": 24,
+    "rounds_with_planted_states_and_weapon_field": 4,
+    "rounds_planted_with_c4_in_hand_later": 4,
+    "planted_states_with_c4_in_hand_later": 11
+   },
+   "list": [
+    {
+     "split": "corpus",
+     "demo_id": 9513,
+     "round_num": 1,
+     "states": 17,
+     "next_movement_s": 20.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 4,
+     "planted_states": 8,
+     "planted_states_with_c4_in_hand_later": 0
+    },
+    {
+     "split": "corpus",
+     "demo_id": 14567,
+     "round_num": 21,
+     "states": 21,
+     "next_movement_s": 15.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 3,
+     "planted_states": 4,
+     "planted_states_with_c4_in_hand_later": 3
+    },
+    {
+     "split": "corpus",
+     "demo_id": 14694,
+     "round_num": 12,
+     "states": 14,
+     "next_movement_s": 6.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 2,
+     "planted_states": 4,
+     "planted_states_with_c4_in_hand_later": 1
+    },
+    {
+     "split": "corpus",
+     "demo_id": 15699,
+     "round_num": 1,
+     "states": 18,
+     "next_movement_s": 18.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 4,
+     "planted_states": 8,
+     "planted_states_with_c4_in_hand_later": 4
+    },
+    {
+     "split": "corpus",
+     "demo_id": 17253,
+     "round_num": 5,
+     "states": 8,
+     "next_movement_s": 100.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 4,
+     "planted_states": 8,
+     "planted_states_with_c4_in_hand_later": 8
+    },
+    {
+     "split": "corpus",
+     "demo_id": 17391,
+     "round_num": 1,
+     "states": 22,
+     "next_movement_s": 20.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 4,
+     "planted_states": 3,
+     "planted_states_with_c4_in_hand_later": 3
+    },
+    {
+     "split": "corpus",
+     "demo_id": 17455,
+     "round_num": 13,
+     "states": 17,
+     "next_movement_s": 55.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 5,
+     "planted_states": 0,
+     "planted_states_with_c4_in_hand_later": 0
+    },
+    {
+     "split": "corpus",
+     "demo_id": 13461,
+     "round_num": 1,
+     "states": 15,
+     "next_movement_s": 20.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 4,
+     "planted_states": 8,
+     "planted_states_with_c4_in_hand_later": 3
+    },
+    {
+     "split": "corpus",
+     "demo_id": 17287,
+     "round_num": 1,
+     "states": 7,
+     "next_movement_s": 5.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 1,
+     "planted_states": 1,
+     "planted_states_with_c4_in_hand_later": 0
+    },
+    {
+     "split": "corpus",
+     "demo_id": 20248,
+     "round_num": 1,
+     "states": 9,
+     "next_movement_s": 31.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 1,
+     "planted_states": 8,
+     "planted_states_with_c4_in_hand_later": 8
+    },
+    {
+     "split": "corpus",
+     "demo_id": 10892,
+     "round_num": 1,
+     "states": 15,
+     "next_movement_s": 20.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 4,
+     "planted_states": 6,
+     "planted_states_with_c4_in_hand_later": 4
+    },
+    {
+     "split": "corpus",
+     "demo_id": 20317,
+     "round_num": 1,
+     "states": 11,
+     "next_movement_s": 117.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 11,
+     "planted_states": 0,
+     "planted_states_with_c4_in_hand_later": 0
+    },
+    {
+     "split": "corpus",
+     "demo_id": 10230,
+     "round_num": 1,
+     "states": 5,
+     "next_movement_s": 54.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 0,
+     "planted_states": 5,
+     "planted_states_with_c4_in_hand_later": 5
+    },
+    {
+     "split": "corpus",
+     "demo_id": 15706,
+     "round_num": 1,
+     "states": 13,
+     "next_movement_s": 18.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 4,
+     "planted_states": 7,
+     "planted_states_with_c4_in_hand_later": 3
+    },
+    {
+     "split": "corpus",
+     "demo_id": 16178,
+     "round_num": 1,
+     "states": 18,
+     "next_movement_s": 25.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 5,
+     "planted_states": 8,
+     "planted_states_with_c4_in_hand_later": 4
+    },
+    {
+     "split": "corpus",
+     "demo_id": 13567,
+     "round_num": 1,
+     "states": 16,
+     "next_movement_s": 20.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 4,
+     "planted_states": 6,
+     "planted_states_with_c4_in_hand_later": 3
+    },
+    {
+     "split": "corpus",
+     "demo_id": 15707,
+     "round_num": 1,
+     "states": 14,
+     "next_movement_s": 17.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 4,
+     "planted_states": 2,
+     "planted_states_with_c4_in_hand_later": 2
+    },
+    {
+     "split": "corpus",
+     "demo_id": 19218,
+     "round_num": 3,
+     "states": 6,
+     "next_movement_s": 66.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 4,
+     "planted_states": 6,
+     "planted_states_with_c4_in_hand_later": 6
+    },
+    {
+     "split": "corpus",
+     "demo_id": 21107,
+     "round_num": 10,
+     "states": 12,
+     "next_movement_s": 32.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 4,
+     "planted_states": 8,
+     "planted_states_with_c4_in_hand_later": 6
+    },
+    {
+     "split": "corpus",
+     "demo_id": 10815,
+     "round_num": 3,
+     "states": 6,
+     "next_movement_s": 98.0,
+     "starts_after_freeze_end": true,
+     "states_before_next_movement": 4,
+     "planted_states": 6,
+     "planted_states_with_c4_in_hand_later": 6
+    },
+    {
+     "split": "corpus",
+     "demo_id": 18181,
+     "round_num": 1,
+     "states": 1,
+     "next_movement_s": 101.0,
+     "starts_after_freeze_end": true,
+     "states_before_next_movement": 1,
+     "planted_states": 0,
+     "planted_states_with_c4_in_hand_later": 0
+    },
+    {
+     "split": "corpus",
+     "demo_id": 11001,
+     "round_num": 1,
+     "states": 17,
+     "next_movement_s": 8.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 2,
+     "planted_states": 8,
+     "planted_states_with_c4_in_hand_later": 1
+    },
+    {
+     "split": "holdout",
+     "demo_id": 22762,
+     "round_num": 1,
+     "states": 1,
+     "next_movement_s": 96.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 0,
+     "planted_states": 1,
+     "planted_states_with_c4_in_hand_later": 1
+    },
+    {
+     "split": "holdout",
+     "demo_id": 24675,
+     "round_num": 1,
+     "states": 21,
+     "next_movement_s": 14.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 0,
+     "planted_states": 7,
+     "planted_states_with_c4_in_hand_later": 2
+    },
+    {
+     "split": "holdout",
+     "demo_id": 23949,
+     "round_num": 1,
+     "states": 11,
+     "next_movement_s": 13.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 0,
+     "planted_states": 0,
+     "planted_states_with_c4_in_hand_later": 0
+    },
+    {
+     "split": "holdout",
+     "demo_id": 23399,
+     "round_num": 5,
+     "states": 12,
+     "next_movement_s": 52.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 0,
+     "planted_states": 0,
+     "planted_states_with_c4_in_hand_later": 0
+    },
+    {
+     "split": "holdout",
+     "demo_id": 23660,
+     "round_num": 1,
+     "states": 13,
+     "next_movement_s": 19.0,
+     "starts_after_freeze_end": true,
+     "states_before_next_movement": 0,
+     "planted_states": 8,
+     "planted_states_with_c4_in_hand_later": 3
+    },
+    {
+     "split": "holdout",
+     "demo_id": 25043,
+     "round_num": 1,
+     "states": 13,
+     "next_movement_s": 17.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 4,
+     "planted_states": 0,
+     "planted_states_with_c4_in_hand_later": 0
+    },
+    {
+     "split": "holdout",
+     "demo_id": 23072,
+     "round_num": 1,
+     "states": 13,
+     "next_movement_s": 26.0,
+     "starts_after_freeze_end": true,
+     "states_before_next_movement": 6,
+     "planted_states": 8,
+     "planted_states_with_c4_in_hand_later": 5
+    },
+    {
+     "split": "holdout",
+     "demo_id": 25557,
+     "round_num": 1,
+     "states": 2,
+     "next_movement_s": 1705.0,
+     "starts_after_freeze_end": true,
+     "states_before_next_movement": 2,
+     "planted_states": 0,
+     "planted_states_with_c4_in_hand_later": 0
+    },
+    {
+     "split": "holdout",
+     "demo_id": 26137,
+     "round_num": 3,
+     "states": 1,
+     "next_movement_s": 130.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 1,
+     "planted_states": 0,
+     "planted_states_with_c4_in_hand_later": 0
+    },
+    {
+     "split": "holdout",
+     "demo_id": 25812,
+     "round_num": 1,
+     "states": 10,
+     "next_movement_s": 65.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 0,
+     "planted_states": 0,
+     "planted_states_with_c4_in_hand_later": 0
+    },
+    {
+     "split": "holdout",
+     "demo_id": 26000,
+     "round_num": 1,
+     "states": 4,
+     "next_movement_s": 25.0,
+     "starts_after_freeze_end": false,
+     "states_before_next_movement": 0,
+     "planted_states": 0,
+     "planted_states_with_c4_in_hand_later": 0
+    }
+   ]
+  },
+  "plants_seen": {
+   "rule": "the last player who holds the C4 stands still with it on a bombsite for at least 3 samples and is alive without it in the next sample, and at least one released state follows that sample",
+   "corpus": {
+    "explosion_or_defusal": {
+     "late_start_or_no_equipment_record": {
+      "with_plant_flag": {
+       "rounds": 1,
+       "rounds_with_a_plant_seen": 0,
+       "recordings_with_a_plant_seen": 0,
+       "states_after_these_plants": 0
+      },
+      "without_plant_flag": {
+       "rounds": 365,
+       "rounds_with_a_plant_seen": 347,
+       "recordings_with_a_plant_seen": 347,
+       "states_after_these_plants": 1848
+      }
+     },
+     "other_rounds": {
+      "with_plant_flag": {
+       "rounds": 78010,
+       "rounds_with_a_plant_seen": 76904,
+       "recordings_with_a_plant_seen": 12192,
+       "states_after_these_plants": 551626
+      },
+      "without_plant_flag": {
+       "rounds": 236,
+       "rounds_with_a_plant_seen": 11,
+       "recordings_with_a_plant_seen": 11,
+       "states_after_these_plants": 62
+      }
+     }
+    },
+    "t_side_won_by_elimination": {
+     "late_start_or_no_equipment_record": {
+      "with_plant_flag": {
+       "rounds": 0,
+       "rounds_with_a_plant_seen": 0,
+       "recordings_with_a_plant_seen": 0,
+       "states_after_these_plants": 0
+      },
+      "without_plant_flag": {
+       "rounds": 647,
+       "rounds_with_a_plant_seen": 417,
+       "recordings_with_a_plant_seen": 417,
+       "states_after_these_plants": 1653
+      }
+     },
+     "other_rounds": {
+      "with_plant_flag": {
+       "rounds": 52366,
+       "rounds_with_a_plant_seen": 51452,
+       "recordings_with_a_plant_seen": 12112,
+       "states_after_these_plants": 207843
+      },
+      "without_plant_flag": {
+       "rounds": 27410,
+       "rounds_with_a_plant_seen": 26,
+       "recordings_with_a_plant_seen": 26,
+       "states_after_these_plants": 74
+      }
+     }
+    }
+   },
+   "train": {
+    "explosion_or_defusal": {
+     "late_start_or_no_equipment_record": {
+      "with_plant_flag": {
+       "rounds": 1,
+       "rounds_with_a_plant_seen": 0,
+       "recordings_with_a_plant_seen": 0,
+       "states_after_these_plants": 0
+      },
+      "without_plant_flag": {
+       "rounds": 252,
+       "rounds_with_a_plant_seen": 239,
+       "recordings_with_a_plant_seen": 239,
+       "states_after_these_plants": 1228
+      }
+     },
+     "other_rounds": {
+      "with_plant_flag": {
+       "rounds": 56745,
+       "rounds_with_a_plant_seen": 55963,
+       "recordings_with_a_plant_seen": 8855,
+       "states_after_these_plants": 401505
+      },
+      "without_plant_flag": {
+       "rounds": 159,
+       "rounds_with_a_plant_seen": 6,
+       "recordings_with_a_plant_seen": 6,
+       "states_after_these_plants": 42
+      }
+     }
+    },
+    "t_side_won_by_elimination": {
+     "late_start_or_no_equipment_record": {
+      "with_plant_flag": {
+       "rounds": 0,
+       "rounds_with_a_plant_seen": 0,
+       "recordings_with_a_plant_seen": 0,
+       "states_after_these_plants": 0
+      },
+      "without_plant_flag": {
+       "rounds": 442,
+       "rounds_with_a_plant_seen": 283,
+       "recordings_with_a_plant_seen": 283,
+       "states_after_these_plants": 1127
+      }
+     },
+     "other_rounds": {
+      "with_plant_flag": {
+       "rounds": 38403,
+       "rounds_with_a_plant_seen": 37751,
+       "recordings_with_a_plant_seen": 8797,
+       "states_after_these_plants": 152706
+      },
+      "without_plant_flag": {
+       "rounds": 20272,
+       "rounds_with_a_plant_seen": 18,
+       "recordings_with_a_plant_seen": 18,
+       "states_after_these_plants": 40
+      }
+     }
+    }
+   },
+   "validation": {
+    "explosion_or_defusal": {
+     "late_start_or_no_equipment_record": {
+      "with_plant_flag": {
+       "rounds": 0,
+       "rounds_with_a_plant_seen": 0,
+       "recordings_with_a_plant_seen": 0,
+       "states_after_these_plants": 0
+      },
+      "without_plant_flag": {
+       "rounds": 46,
+       "rounds_with_a_plant_seen": 43,
+       "recordings_with_a_plant_seen": 43,
+       "states_after_these_plants": 230
+      }
+     },
+     "other_rounds": {
+      "with_plant_flag": {
+       "rounds": 9367,
+       "rounds_with_a_plant_seen": 9208,
+       "recordings_with_a_plant_seen": 1458,
+       "states_after_these_plants": 65809
+      },
+      "without_plant_flag": {
+       "rounds": 36,
+       "rounds_with_a_plant_seen": 2,
+       "recordings_with_a_plant_seen": 2,
+       "states_after_these_plants": 4
+      }
+     }
+    },
+    "t_side_won_by_elimination": {
+     "late_start_or_no_equipment_record": {
+      "with_plant_flag": {
+       "rounds": 0,
+       "rounds_with_a_plant_seen": 0,
+       "recordings_with_a_plant_seen": 0,
+       "states_after_these_plants": 0
+      },
+      "without_plant_flag": {
+       "rounds": 85,
+       "rounds_with_a_plant_seen": 51,
+       "recordings_with_a_plant_seen": 51,
+       "states_after_these_plants": 221
+      }
+     },
+     "other_rounds": {
+      "with_plant_flag": {
+       "rounds": 6104,
+       "rounds_with_a_plant_seen": 6006,
+       "recordings_with_a_plant_seen": 1449,
+       "states_after_these_plants": 24429
+      },
+      "without_plant_flag": {
+       "rounds": 3123,
+       "rounds_with_a_plant_seen": 4,
+       "recordings_with_a_plant_seen": 4,
+       "states_after_these_plants": 16
+      }
+     }
+    }
+   },
+   "test": {
+    "explosion_or_defusal": {
+     "late_start_or_no_equipment_record": {
+      "with_plant_flag": {
+       "rounds": 0,
+       "rounds_with_a_plant_seen": 0,
+       "recordings_with_a_plant_seen": 0,
+       "states_after_these_plants": 0
+      },
+      "without_plant_flag": {
+       "rounds": 67,
+       "rounds_with_a_plant_seen": 65,
+       "recordings_with_a_plant_seen": 65,
+       "states_after_these_plants": 390
+      }
+     },
+     "other_rounds": {
+      "with_plant_flag": {
+       "rounds": 11898,
+       "rounds_with_a_plant_seen": 11733,
+       "recordings_with_a_plant_seen": 1879,
+       "states_after_these_plants": 84312
+      },
+      "without_plant_flag": {
+       "rounds": 41,
+       "rounds_with_a_plant_seen": 3,
+       "recordings_with_a_plant_seen": 3,
+       "states_after_these_plants": 16
+      }
+     }
+    },
+    "t_side_won_by_elimination": {
+     "late_start_or_no_equipment_record": {
+      "with_plant_flag": {
+       "rounds": 0,
+       "rounds_with_a_plant_seen": 0,
+       "recordings_with_a_plant_seen": 0,
+       "states_after_these_plants": 0
+      },
+      "without_plant_flag": {
+       "rounds": 120,
+       "rounds_with_a_plant_seen": 83,
+       "recordings_with_a_plant_seen": 83,
+       "states_after_these_plants": 305
+      }
+     },
+     "other_rounds": {
+      "with_plant_flag": {
+       "rounds": 7859,
+       "rounds_with_a_plant_seen": 7695,
+       "recordings_with_a_plant_seen": 1866,
+       "states_after_these_plants": 30708
+      },
+      "without_plant_flag": {
+       "rounds": 4015,
+       "rounds_with_a_plant_seen": 4,
+       "recordings_with_a_plant_seen": 4,
+       "states_after_these_plants": 18
+      }
+     }
+    }
+   },
+   "holdout": {
+    "explosion_or_defusal": {
+     "late_start_or_no_equipment_record": {
+      "with_plant_flag": {
+       "rounds": 2,
+       "rounds_with_a_plant_seen": 2,
+       "recordings_with_a_plant_seen": 2,
+       "states_after_these_plants": 6
+      },
+      "without_plant_flag": {
+       "rounds": 106,
+       "rounds_with_a_plant_seen": 99,
+       "recordings_with_a_plant_seen": 99,
+       "states_after_these_plants": 540
+      }
+     },
+     "other_rounds": {
+      "with_plant_flag": {
+       "rounds": 20533,
+       "rounds_with_a_plant_seen": 20274,
+       "recordings_with_a_plant_seen": 3171,
+       "states_after_these_plants": 145759
+      },
+      "without_plant_flag": {
+       "rounds": 74,
+       "rounds_with_a_plant_seen": 4,
+       "recordings_with_a_plant_seen": 4,
+       "states_after_these_plants": 32
+      }
+     }
+    },
+    "t_side_won_by_elimination": {
+     "late_start_or_no_equipment_record": {
+      "with_plant_flag": {
+       "rounds": 0,
+       "rounds_with_a_plant_seen": 0,
+       "recordings_with_a_plant_seen": 0,
+       "states_after_these_plants": 0
+      },
+      "without_plant_flag": {
+       "rounds": 149,
+       "rounds_with_a_plant_seen": 90,
+       "recordings_with_a_plant_seen": 90,
+       "states_after_these_plants": 357
+      }
+     },
+     "other_rounds": {
+      "with_plant_flag": {
+       "rounds": 13583,
+       "rounds_with_a_plant_seen": 13354,
+       "recordings_with_a_plant_seen": 3124,
+       "states_after_these_plants": 53162
+      },
+      "without_plant_flag": {
+       "rounds": 6878,
+       "rounds_with_a_plant_seen": 2,
+       "recordings_with_a_plant_seen": 2,
+       "states_after_these_plants": 4
+      }
+     }
+    }
+   }
+  },
+  "extra_entity_rules": {
+   "used": {
+    "rule": "path below 1 unit, at least 2 samples, more than five living entities on the side",
+    "corpus": {
+     "states": 1721,
+     "rounds": 164,
+     "recordings": 48,
+     "states_with_two_extra_entities_on_a_side": 75,
+     "states_with_no_other_living_entity_on_that_side": 121,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    },
+    "train": {
+     "states": 1632,
+     "rounds": 154,
+     "recordings": 38,
+     "states_with_two_extra_entities_on_a_side": 75,
+     "states_with_no_other_living_entity_on_that_side": 111,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    },
+    "validation": {
+     "states": 88,
+     "rounds": 9,
+     "recordings": 9,
+     "states_with_two_extra_entities_on_a_side": 0,
+     "states_with_no_other_living_entity_on_that_side": 10,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    },
+    "test": {
+     "states": 1,
+     "rounds": 1,
+     "recordings": 1,
+     "states_with_two_extra_entities_on_a_side": 0,
+     "states_with_no_other_living_entity_on_that_side": 0,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    },
+    "holdout": {
+     "states": 283,
+     "rounds": 33,
+     "recordings": 10,
+     "states_with_two_extra_entities_on_a_side": 0,
+     "states_with_no_other_living_entity_on_that_side": 15,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    }
+   },
+   "stricter": {
+    "rule": "path below 1 unit, at least 30 samples, more than five living entities on the side",
+    "corpus": {
+     "states": 1680,
+     "rounds": 151,
+     "recordings": 38,
+     "states_with_two_extra_entities_on_a_side": 75,
+     "states_with_no_other_living_entity_on_that_side": 109,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    },
+    "train": {
+     "states": 1604,
+     "rounds": 144,
+     "recordings": 31,
+     "states_with_two_extra_entities_on_a_side": 75,
+     "states_with_no_other_living_entity_on_that_side": 103,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    },
+    "validation": {
+     "states": 75,
+     "rounds": 6,
+     "recordings": 6,
+     "states_with_two_extra_entities_on_a_side": 0,
+     "states_with_no_other_living_entity_on_that_side": 6,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    },
+    "test": {
+     "states": 1,
+     "rounds": 1,
+     "recordings": 1,
+     "states_with_two_extra_entities_on_a_side": 0,
+     "states_with_no_other_living_entity_on_that_side": 0,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    },
+    "holdout": {
+     "states": 277,
+     "rounds": 31,
+     "recordings": 8,
+     "states_with_two_extra_entities_on_a_side": 0,
+     "states_with_no_other_living_entity_on_that_side": 13,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    }
+   },
+   "looser_movement": {
+    "rule": "extent below 100 units, at least 2 samples, more than five living entities on the side",
+    "corpus": {
+     "states": 1721,
+     "rounds": 164,
+     "recordings": 48,
+     "states_with_two_extra_entities_on_a_side": 75,
+     "states_with_no_other_living_entity_on_that_side": 121,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    },
+    "train": {
+     "states": 1632,
+     "rounds": 154,
+     "recordings": 38,
+     "states_with_two_extra_entities_on_a_side": 75,
+     "states_with_no_other_living_entity_on_that_side": 111,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    },
+    "validation": {
+     "states": 88,
+     "rounds": 9,
+     "recordings": 9,
+     "states_with_two_extra_entities_on_a_side": 0,
+     "states_with_no_other_living_entity_on_that_side": 10,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    },
+    "test": {
+     "states": 1,
+     "rounds": 1,
+     "recordings": 1,
+     "states_with_two_extra_entities_on_a_side": 0,
+     "states_with_no_other_living_entity_on_that_side": 0,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    },
+    "holdout": {
+     "states": 283,
+     "rounds": 33,
+     "recordings": 10,
+     "states_with_two_extra_entities_on_a_side": 0,
+     "states_with_no_other_living_entity_on_that_side": 15,
+     "states_in_which_the_entity_moves_in_another_round": 0
+    }
+   },
+   "looser_side": {
+    "rule": "path below 1 unit, at least 2 samples, any number of living entities on the side",
+    "corpus": {
+     "states": 2076,
+     "rounds": 231,
+     "recordings": 107,
+     "states_with_two_extra_entities_on_a_side": 177,
+     "states_with_no_other_living_entity_on_that_side": 124,
+     "states_in_which_the_entity_moves_in_another_round": 355
+    },
+    "train": {
+     "states": 1892,
+     "rounds": 209,
+     "recordings": 85,
+     "states_with_two_extra_entities_on_a_side": 136,
+     "states_with_no_other_living_entity_on_that_side": 114,
+     "states_in_which_the_entity_moves_in_another_round": 260
+    },
+    "validation": {
+     "states": 110,
+     "rounds": 15,
+     "recordings": 15,
+     "states_with_two_extra_entities_on_a_side": 3,
+     "states_with_no_other_living_entity_on_that_side": 10,
+     "states_in_which_the_entity_moves_in_another_round": 22
+    },
+    "test": {
+     "states": 74,
+     "rounds": 7,
+     "recordings": 7,
+     "states_with_two_extra_entities_on_a_side": 38,
+     "states_with_no_other_living_entity_on_that_side": 0,
+     "states_in_which_the_entity_moves_in_another_round": 73
+    },
+    "holdout": {
+     "states": 339,
+     "rounds": 40,
+     "recordings": 16,
+     "states_with_two_extra_entities_on_a_side": 0,
+     "states_with_no_other_living_entity_on_that_side": 15,
+     "states_in_which_the_entity_moves_in_another_round": 56
+    }
+   }
+  }
+ }
+}

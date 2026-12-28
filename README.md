@@ -1,109 +1,302 @@
 # CS2RB: the Counter-Strike 2 Round Benchmark
 
-CS2RB asks how the predictive advantage of individual-player models over aggregate models changes as training data grow. The task is round-win prediction in professional Counter-Strike 2.
+CS2RB is a public dataset and benchmark for predicting who wins a round of professional Counter-Strike 2. It holds
+4,768,984 live game states from 12,742 map recordings (5,725 matches on seven maps, January to August 2026) and a
+holdout of 1,192,077 states from 1,536 later matches. The benchmark compares two aggregate models (XGBoost and a
+multilayer perceptron, MLP), which see each team as a summary, with two set models (Deep Sets and a Set Transformer),
+which also see every player's position, view direction and velocity. It asks how the difference between them changes as
+the training data grow.
 
-- **Paper (v1.1, December 2026):** [paper/CS2RB.pdf](paper/CS2RB.pdf) ([Markdown source](paper/CS2RB.md)). It revises the analysis of v1.0 ([archived v1.0 paper](paper/CS2RB_v1.0.pdf)) on the same dataset, and [CHANGELOG.md](CHANGELOG.md) lists the changes.
-- **Data (unchanged from v1.0):** https://doi.org/10.5281/zenodo.22970589. 4,768,984 live round states from 12,742 map recordings (5,725 matches, January–August 2026, seven maps). See the [dataset card](DATASET_CARD.md).
-- **Results:** v1.1 protocol, search logs, per-fit records and result tables are in [benchmark/v1_1/](benchmark/v1_1/) and [results/v1_1/](results/v1_1/). Every v1.0 per-fit metric, trace and analysis output remains intact in [results/](results/).
+- **Paper:** [paper/CS2RB.pdf](paper/CS2RB.pdf), version 1.2 ([text](paper/CS2RB.md))
+- **Data:** https://doi.org/10.5281/zenodo.22970588, described in the [dataset card](DATASET_CARD.md)
+- **Changes between versions:** [CHANGELOG.md](CHANGELOG.md)
 
-## Headline result (v1.1)
+## Main result
 
-Version 1.0 reported a full-scale set-model advantage of `1.74 × 10⁻³` in test log loss (`1.73 × 10⁻³` on the later holdout). Version 1.1 corrects two weaknesses in the aggregate models. It adds six living-player height summaries derived from the released token columns (34 aggregate features, resolving horizontal-only site distances on vertically stacked Nuke), and it tunes both XGBoost and the MLP on validation loss at every map and training scale (20%, 50%, 100%). It also combines match-bootstrap sampling with four-seed training variation in all reported intervals.
+At the full amount of training data, the selected set model has a lower log loss, a measure of the error of predicted
+probabilities, than the selected aggregate model by 0.98 (95% interval 0.11 to 1.86) × 10⁻³ on the test period, which
+is about 0.2% of the loss, and by 0.61 (0.03 to 1.18) × 10⁻³ on the later matches. Three refits of the aggregate models
+on a second system leave the size of this advantage almost unchanged (0.92 to 0.98 and 0.56 to 0.62), but the interval
+then includes zero in one of the three on the test period and in two on the later matches, so the evidence that the
+advantage differs from zero is marginal. No change of the advantage between 20% and 100% of the training matches is
+detected, and whether it narrows is undecided. The set models are small and were not tuned, unlike the aggregate
+models, and the two kinds of model also differ in architecture. The result therefore sets no limit on what describing
+every player can add, and the advantage cannot be credited to player positions alone.
 
-| Set model minus aggregate model (× 10⁻³ log loss, 95% interval including seed variation) | 20% of matches | 100% of matches | Change, 20% → 100% |
+Version 1.0 overstated this advantage, at 1.74 × 10⁻³ on the test period and 1.73 × 10⁻³ on the later matches. Its
+aggregate models had no feature that says how high the players of a team stand, which matters on the map Nuke, where
+one bombsite lies above the other, and they were not tuned for each amount of training data. Appendix D of the
+[paper](paper/CS2RB.md) compares the versions.
+
+| Set model minus aggregate model, log loss × 10⁻³ [95% interval] | 20% of the matches | 100% of the matches | Change |
 |---|---:|---:|---:|
-| **Validation-selected pair (v1.1, seven maps, test)** | −1.44 [−2.39, −0.48] | −0.98 [−1.86, −0.11] | +0.45 [−0.82, +1.72] |
-| Deep Sets − tuned XGBoost (test) | −1.93 [−3.10, −0.75] | −0.61 [−1.42, +0.20] | +1.32 [+0.34, +2.29] |
-| Set Transformer − tuned XGBoost (test) | −2.37 [−3.54, −1.20] | −0.97 [−1.73, −0.20] | +1.40 [+0.43, +2.37] |
-| Set Transformer − tuned MLP (test) | −2.21 [−3.18, −1.24] | −1.98 [−2.52, −1.44] | +0.23 [−1.12, +1.58] |
-| *Validation-selected pair (v1.0 refitted aggregates, test)* | −2.35 [−3.25, −1.44] | −1.75 [−2.67, −0.84] | +0.59 [−0.83, +2.01] |
+| Test period, seven maps | −1.44 [−2.39, −0.48] | −0.98 [−1.86, −0.11] | +0.45 [−0.82, +1.72] |
+| Later matches, six maps | −1.43 [−2.08, −0.78] | −0.61 [−1.18, −0.03] | +0.82 [−0.01, +1.66] |
 
-**Confirmed on 1,536 later matches.** Because the two aggregate corrections were chosen after reviewing v1.0 test results, a protocol note ([benchmark/v1_1/PROTOCOL_v1.1.md](benchmark/v1_1/PROTOCOL_v1.1.md)) fixed the features, grids, selection rule, interval method and four checks before scoring any v1.1 model on the out-of-time holdout (19 August – 25 September 2026, 1,192,077 live states, six maps). All three rule-bearing checks were confirmed:
+In the first two columns, negative values favour the set model. The change is the second column minus the first, taken
+before rounding, so a positive change means that the advantage became smaller. Both models of a pair are chosen on
+validation data, map by map. The intervals cover the sampling of matches and the variation between four training runs.
 
-- **C1 (primary holdout gap at 100%):** **−0.61 [−1.18, −0.03] × 10⁻³** (against −0.86 on the same six maps' test period, and −1.71 with refitted v1.0 aggregates).
-- **C3 (Nuke height features on XGBoost at 100%):** **−2.70 [−3.35, −2.04] × 10⁻³** (Nuke's full-scale selected gap falls from −4.63 [−4.73 published] to −1.56 on test, and from −4.38 to −1.10 on holdout).
-- **C4 (XGBoost tuning at 20%, six maps):** **−2.47 [−2.96, −1.99] × 10⁻³**.
-- **Practical size:** At full scale, set models without player positions are level with the corrected aggregate models (`+0.25` and `−0.14`), forecasts differ by ≥10 percentage points in 3.4% of states, and an eight-fit `XGBoost + MLP` aggregate ensemble comes within `0.51 × 10⁻³` of the Set Transformer ensemble on test and is level on the holdout (`−0.18 [−0.50, +0.15]`).
+## Find the right command
 
-All per-map results, ablations, situation breakdowns and sensitivity checks are in [paper/CS2RB.pdf](paper/CS2RB.pdf), [results/v1_1/](results/v1_1/) and [results/](results/).
+| To | Go to | Needs | Time |
+|---|---|---|---|
+| check the main result from the recorded losses | [Check the main result](#check-the-main-result) | this repository | seconds |
+| recompute it from the predictions | the first two steps of [Rerun the analyses](#rerun-the-analyses) | four archives, 2.5 GB | under a minute |
+| train and score your own model | [Use the data](#use-the-data) | one archive, 1.4 GB | minutes |
+| repeat all analyses of the paper | [Rerun the analyses](#rerun-the-analyses) | six archives, 4.6 GB | about 40 minutes |
+| build the paper | [Build the paper](#build-the-paper) | this repository | a minute |
+| fit the models again | [Fit the models again](#fit-the-models-again) | the states | hours |
 
-## Quick start
+## Install
 
 ```bash
+git clone https://github.com/williambishop-research/cs2rb.git
+cd cs2rb
 pip install -r requirements.txt
-# download the archive from the DOI above and put its states/ folder at data/states/
-cd data && sha256sum -c SHA256SUMS.txt && cd ..            # all files must report OK
-python benchmark/run_grid.py --data data --inspect           # checks the dataset contract, prints counts
 ```
 
-Load one map for your own model:
+The code needs Python 3.13 and no graphics card. Run every command below from the repository folder, in a Unix shell
+(on Windows, Git Bash).
+
+## Check the main result
+
+The repository holds the losses behind the main result. This Python code takes the models that were chosen on validation loss and
+recomputes the two full-scale gaps. It needs only pandas and pyarrow.
+
+```python
+import json
+import pandas as pd
+
+fits = pd.read_csv("results/v1_1/fits.csv").query("settings == 'tuned' and scale == 1")
+chosen = json.load(open("results/evaluation/selection.json"))["choices"]
+test_sets = pd.DataFrame(json.load(open("results/evaluation/results.json"))["model_table"])
+holdout_sets = pd.DataFrame(json.load(open("results/holdout/holdout_results.json"))["holdout_model_table"])
+test_matches = pd.read_parquet("data/splits.parquet").query("partition == 'test'")
+test_rounds = pd.read_parquet("data/rounds.parquet").merge(test_matches)
+holdout_rounds = pd.read_parquet("data_holdout/rounds.parquet")
+
+for period, sets, column, rounds in [("test", test_sets, "test_mean_individual_log_loss", test_rounds),
+                                     ("holdout", holdout_sets, "mean_log_loss", holdout_rounds)]:
+    states = rounds.groupby("map_name").v1_states.sum()
+    total = 0
+    for name, n in states.items():
+        loss = fits[fits["map"] == name].groupby("family")[["validation_log_loss", f"{period}_log_loss"]].mean()
+        aggregate = loss.sort_values("validation_log_loss").iloc[0, 1]
+        model = chosen[f"{name}__s1"]["tokens"]
+        row = sets[(sets["map"] == name) & (sets.scale == 1) & (sets.model == model)]
+        total += n * (row[column].item() - aggregate)
+    print(period, round(1000 * total / states.sum(), 2))
+```
+
+It prints
+
+```text
+test -0.98
+holdout -0.61
+```
+
+## Get the data
+
+The archives are at https://doi.org/10.5281/zenodo.22970588, which always leads to the newest version. Version 1.0 has
+the DOI 10.5281/zenodo.22970589, and its states are the ones used here.
+
+| Archive | Size | Contents |
+|---|---:|---|
+| `cs2rb_v1_data.zip` | 1.43 GB | states of the training, validation and test matches |
+| `cs2rb_v1_holdout_data.zip` | 0.42 GB | states of the later matches |
+| `cs2rb_v1_predictions.zip` | 0.78 GB | the 336 fits of version 1.0, with the set models of the main comparison |
+| `cs2rb_v1_checks_runs.zip` | 0.77 GB | predictions of all version 1.0 models for the later matches, and the ablation and tuning runs of version 1.0 |
+| `cs2rb_v1.1_fits.zip` | 0.50 GB | the 504 reported aggregate fits |
+| `cs2rb_v1.2_fits.zip` | 0.75 GB | the additional fits of version 1.2 |
+
+Put the archives in the repository folder, unpack the ones you need, and compare the files with their checksums:
+
+```bash
+unzip -q -j cs2rb_v1_data.zip "cs2rb_v1/states/*" -d data/states
+unzip -q -n cs2rb_v1_holdout_data.zip
+mkdir -p runs
+unzip -q cs2rb_v1_predictions.zip -d runs
+unzip -q cs2rb_v1_checks_runs.zip -d runs
+unzip -q cs2rb_v1.1_fits.zip -d runs
+unzip -q cs2rb_v1.2_fits.zip -d runs
+
+(cd data && sha256sum -c SHA256SUMS.txt)
+(cd data_holdout && sha256sum -c SHA256SUMS.txt)
+(cd runs/v1_1_fits && sha256sum -c SHA256SUMS.txt)
+(cd runs/v1_2_fits && sha256sum -c SHA256SUMS.txt)
+```
+
+Every line has to end in `OK`. On macOS the command is `shasum -a 256 -c`.
+
+## Use the data
+
+The first archive is enough to train and score a model. `python benchmark/run_grid.py --data data --inspect` checks
+the files and prints the number of matches and states per map. To load one map:
 
 ```python
 import pandas as pd
 states = pd.read_parquet("data/states/de_mirage.parquet")
 splits = pd.read_parquet("data/splits.parquet").query("map_name == 'de_mirage'")
-train = states[states.match_id.isin(splits.query("partition == 'train'").match_id)]
+train, validation, test = [states[states.match_id.isin(splits[splits.partition == p].match_id)]
+                           for p in ("train", "validation", "test")]
 ```
 
-The label is `label_ct` (1 when CT wins the round). Use the 28 released aggregate columns in `benchmark/models.py` (`AGG_COLS`), the six living-player height summaries derived in `benchmark/v1_1/fit_v11.py` (`HEIGHT_COLS`), and/or the 100 player-token columns `p{0-9}_{side,x,y,z,cos_yaw,sin_yaw,hp,alive,vx,vy}`. `win_reason` and anything in `rounds.parquet` describe the outcome and must not be used as inputs. To compare with the paper, score test log loss per map with the frozen splits and keep all states.
+The target is `label_ct`, which is 1 when the CT side wins the round. The inputs are
 
-## Reproducing the v1.1 paper
+- the 28 aggregate features, listed as `AGG_COLS` in `benchmark/models.py`,
+- the six height features of version 1.1, which `add_height` in `benchmark/v1_1/fit_v11.py` computes from the
+  player columns,
+- ten columns for each of the ten players, `p0_side` to `p9_vy`.
 
-| Output | Command | Files |
-|---|---|---|
-| Rebuild `paper/CS2RB.md` from tracked v1.1 results (no state tables or predictions required) | `python benchmark/v1_1/build_paper.py` | `paper/CS2RB.md` |
-| Render `paper/CS2RB.pdf` (needs `pandoc`, `xelatex`, `TeX Gyre Pagella`) | `python benchmark/v1_1/build_pdf.py` | `paper/CS2RB.pdf` |
-| Refit the 504 v1.1 aggregate models (about 5 core-hours, needs `data/states/` and `data_holdout/states/`) | `bash benchmark/v1_1/run_fits.sh` | `runs/v1_1_fits_rerun/` |
-| Pack the archived v1.0 set-model predictions, once, before any scoring (needs `runs/v1_full/`, `runs/ablation_spatial/` and `runs/holdout_v1/` from the Zenodo archive) | The three `pack_archived_predictions.py` commands below | `runs/v1_1_cache/` |
-| Score v1.1 test and holdout analyses (needs the v1.1 fits, `runs/v1_full/`, the packed cache and `data/states/`) | `python benchmark/v1_1/analyse_v11.py test && python benchmark/v1_1/analyse_v11.py holdout` | `results/v1_1/results_test.json`, `results_holdout.json` |
-| Regenerate v1.1 figures and run independent headline check (needs the same inputs as scoring, plus `data_holdout/states/`) | `python benchmark/v1_1/make_figures.py && python benchmark/v1_1/verify_headline.py` | `paper/figures_v1.1/*.png` |
-| Plant-flag check added after the holdout (needs the same inputs as scoring, plus `data_holdout/states/` and `evidence/`) | `python benchmark/v1_1/posthoc_plant_flag.py` | `results/v1_1/posthoc_plant_flag.json` |
+`win_reason` and the columns of `rounds.parquet` describe the outcome and must not be used as inputs. To compare with
+the paper, choose the model on the validation matches, score the log loss on all test states of each map, and weight
+the maps by their number of states. `evidence/quality_flags.parquet` and `evidence/plant_records.parquet` mark most
+kinds of known data fault, round by round. The [dataset card](DATASET_CARD.md#known-data-faults) explains all of them,
+including those without a flag.
 
-The per-state predictions of the 504 v1.1 fits are not yet archived. Until they are, the scoring, figure, headline-check and plant-flag rows need a refit first (`bash benchmark/v1_1/run_fits.sh`, then set `CS2RB_V11_FITS=runs/v1_1_fits_rerun`) and the packed v1.0 predictions:
+## Rerun the analyses
+
+First put the archived set-model predictions into one file per map:
 
 ```bash
-MAPS6="de_dust2 de_mirage de_inferno de_ancient de_nuke de_anubis"
-python benchmark/v1_1/pack_archived_predictions.py runs runs/v1_1_cache test50 $MAPS6 de_overpass
-python benchmark/v1_1/pack_archived_predictions.py runs runs/v1_1_cache nospace $MAPS6 de_overpass
-python benchmark/v1_1/pack_archived_predictions.py runs runs/v1_1_cache holdout $MAPS6
+MAPS="de_dust2 de_mirage de_inferno de_ancient de_nuke de_anubis"
+python benchmark/v1_1/pack_archived_predictions.py runs runs/v1_1_cache holdout $MAPS
+python benchmark/v1_1/pack_archived_predictions.py runs runs/v1_1_cache test50 $MAPS de_overpass
+python benchmark/v1_1/pack_archived_predictions.py runs runs/v1_1_cache nospace $MAPS de_overpass
 ```
 
-XGBoost is not bit-identical across platforms, so a refit on another system can differ from the reported fits in the fourth decimal place of individual losses.
+Then recompute the two full-scale gaps with a script that shares no code with the analysis. It prints −0.984 and
+−0.605, with intervals that cover the sampling of matches only:
 
-See [benchmark/v1_1/README.md](benchmark/v1_1/README.md) for full v1.1 rerun notes and environment details.
+```bash
+python benchmark/v1_1/verify_headline.py
+```
 
-## Reproducing the v1.0 baseline and audits
+This check needs the first of the three packing commands and the archives `cs2rb_v1_holdout_data.zip`,
+`cs2rb_v1_predictions.zip`, `cs2rb_v1_checks_runs.zip` and `cs2rb_v1.1_fits.zip`. The commands below need all six
+archives.
 
-| Output | Command | Files |
+The reported results, written to `results/v1_1/`:
+
+```bash
+python benchmark/v1_1/analyse_v11.py test
+python benchmark/v1_1/analyse_v11.py holdout
+python benchmark/v1_1/posthoc_plant_flag.py
+```
+
+The released files were written on Linux. On another system the last digits of some values differ, which changes no
+figure in the paper. The checks of version 1.2 read these files, so restore the released ones first:
+
+```bash
+git checkout -- results/v1_1
+```
+
+The checks added in version 1.2, written to `results/v1_2/`. All of them are post hoc:
+
+```bash
+for check in data_facts review_health contrasts breakdowns exclusions no_space ensemble_seeds mlp_order second_system; do
+  python benchmark/v1_2/$check.py
+done
+python benchmark/v1_2/reference_models.py score
+```
+
+On the computer that made the released files of version 1.2, a rerun gives the same files byte for byte.
+[benchmark/v1_1/README.md](benchmark/v1_1/README.md) and
+[benchmark/v1_2/README.md](benchmark/v1_2/README.md) describe each script with its inputs, output and run time.
+
+## Build the paper
+
+```bash
+python benchmark/v1_2/make_figures.py
+python benchmark/v1_2/build_paper.py
+python benchmark/v1_2/build_pdf.py
+```
+
+These commands need the tracked result files only. `build_paper.py` puts every result into the text from these files.
+Constants of the design and numbers cited from other work are typed. `build_pdf.py` also needs a Chromium browser
+(Edge, Chrome or Chromium) and the font Palatino Linotype or TeX Gyre Pagella.
+[paper/source/README.md](paper/source/README.md) explains the source of the text.
+
+## Fit the models again
+
+| Models | Command | Time |
 |---|---|---|
-| The 336 v1.0 fits (16 hours at four threads per fit; 4.4 hours on four parallel processes) | `python benchmark/run_grid.py --data data --out runs/v1_full --maps de_dust2` (first), then `... --resume --maps <other maps>` | `runs/v1_full/jobs/*` (metrics/traces in `results/jobs/`) |
-| v1.0 main evaluation | `python benchmark/evaluate.py --run runs/v1_full --out analyses/v1_full` | `results/evaluation/` |
-| v1.0 secondary analyses (ensembles, tail-trim, timelines) | `python benchmark/secondary.py --run runs/v1_full --analysis analyses/v1_full --data data --out results/secondary` | `results/secondary/` |
-| v1.0 game-situation breakdown | `python benchmark/breakdown.py --run runs/v1_full --analysis analyses/v1_full --data data --out results/breakdown` | `results/breakdown/` |
-| v1.0 out-of-time holdout (`benchmark/holdout_protocol.md`) | `python benchmark/holdout.py --data data --holdout data_holdout --run runs/v1_full --out runs/holdout_v1` then `benchmark/holdout_eval.py ...` | `results/holdout/`, `results/holdout_gate.json` |
-| v1.0 tuned baselines & spatial ablation | `benchmark/stress_tuning.py`, `benchmark/ablation_spatial.py`, `benchmark/robustness_eval.py` | `results/robustness/` |
-| Section 3.3 eligibility audit (needs `data/states/` + `evidence/`) | `python benchmark/audit_eligibility.py` | `results/eligibility_audit_public.json` (matches canary/stored sections of `results/eligibility_audit.json`) |
-| Archived v1.0 paper tables, figures and PDF | `python paper/make_assets.py` then `python paper/build_pdf.py --src paper/CS2RB_v1.0.md --out paper/CS2RB_v1.0.pdf` | `paper/CS2RB_v1.0.md/.pdf`, `paper/figures/` |
+| Aggregate models of version 1.1, 504 fits and the tuning searches | `bash benchmark/v1_1/run_fits.sh` | about 5 core-hours |
+| Set models and aggregate models of version 1.0, 336 fits | `python benchmark/run_grid.py --data data --out runs/v1_full_rerun --maps de_dust2`, then the same with `--resume --maps` and the other maps | 16 hours with four threads |
+| Additional fits of version 1.2 | the `refit_` scripts and `reference_models.py fit` in `benchmark/v1_2/` | 7 minutes to 2 hours a set, and about 4.5 hours for the 80 fits of `refit_nospace.py` |
 
-Every v1.0 fit records the SHA-256 of its inputs, code and protocol (`results/run.json`). The complete v1.0 run directory (`cs2rb_v1_predictions.zip`), holdout state tables (`cs2rb_v1_holdout_data.zip`), and v1.0 check runs (`cs2rb_v1_checks_runs.zip`) are archived at https://doi.org/10.5281/zenodo.22970589. `benchmark/build/` documents construction from the unreleased per-second position files.
+The first command writes to `runs/v1_1_fits_rerun/`. To score these fits, set the folder before running
+`analyse_v11.py`:
 
-## Repository layout
+```bash
+export CS2RB_V11_FITS=runs/v1_1_fits_rerun
+```
+
+A refit on another system, or with another number of threads, gives slightly different models. The loss of an XGBoost
+fit typically moves by 0.2 to 0.3 × 10⁻³ on the test period and by up to 1.6 × 10⁻³ in the largest case found, and by
+up to 2.0 × 10⁻³ on the later matches. [benchmark/v1_1/README.md](benchmark/v1_1/README.md) gives the effect on the
+main result.
+
+## Version 1.0
+
+The paper of version 1.0 ([paper/CS2RB_v1.0.pdf](paper/CS2RB_v1.0.pdf)) and its results are kept, but its main result is
+superseded. Its scripts are in `benchmark/` and its results in `results/`, outside the folders `v1_1` and `v1_2`. These
+commands recompute the results from the archives into the new folder `analyses/`, in about 8 minutes:
+
+```bash
+python benchmark/evaluate.py --run runs/v1_full --out analyses/v1_full
+python benchmark/secondary.py --run runs/v1_full --analysis analyses/v1_full --data data --out analyses/secondary
+python benchmark/breakdown.py --run runs/v1_full --analysis analyses/v1_full --data data --out analyses/breakdown
+python benchmark/holdout_eval.py --holdout-run runs/holdout_v1 --holdout data_holdout --run runs/v1_full \
+    --selection results/evaluation/selection.json --out analyses/holdout
+python benchmark/robustness_eval.py --run runs/v1_full --stress runs/stress_tuning --ablation runs/ablation_spatial \
+    --selection results/evaluation/selection.json --out analyses/robustness
+python benchmark/audit_eligibility.py --out analyses/eligibility_audit_public.json
+```
+
+`benchmark/holdout.py`, `benchmark/stress_tuning.py` and `benchmark/ablation_spatial.py` made the runs of the holdout
+and of the checks, which are in the archive. `benchmark/build/` documents how the states were built from position files
+that are not released. `build_holdout.py --gate` in that folder wrote `results/holdout_gate.json` from the same files.
+`python paper/make_assets.py` and `python paper/build_pdf.py` rebuild the tables, figures and PDF of the version 1.0
+paper. The PDF needs the Cambria and Consolas fonts of Windows.
+
+## Folders
 
 ```text
-benchmark/           v1.0 scripts (run_grid.py, models.py, evaluate.py, secondary.py, breakdown.py,
-                     holdout.py, holdout_eval.py, holdout_protocol.md, stress_tuning.py,
-                     ablation_spatial.py, robustness_eval.py, protocol.json, audit_eligibility.py)
-benchmark/v1_1/      v1.1 protocol (PROTOCOL_v1.1.md), fitting, scoring, paper and figure scripts
-benchmark/build/     construction code for the state tables (documentation)
-data/                metadata, splits, geometry, manifest, checksums (state tables: Zenodo archive)
-data_holdout/        holdout metadata, build report, checksums (state tables: Zenodo archive)
-evidence/            raw-event canary rounds, stored timestamps and freeze diagnostics for the audit
-results/             v1.0 run.json, 336 per-fit metrics/traces, evaluation, holdout, robustness, audit
-results/v1_1/        v1.1 results_test.json, results_holdout.json, fits.csv (504 fits), search_log.csv,
-                     posthoc_plant_flag.json (check added after the holdout)
-paper/               CS2RB.md/.pdf (v1.1), CS2RB_v1.0.md/.pdf (v1.0), v1_1_source/, figures_v1.1/, figures/
+benchmark/v1_1/   scripts of the reported results, the protocol note and the review of version 1.0
+benchmark/v1_2/   scripts of the later checks, the figures and the paper
+benchmark/        scripts of version 1.0, and benchmark/build/ for the construction of the states
+data/             matches, rounds, partitions, geometry and checksums, with the states in data/states/
+data_holdout/     the same for the later matches
+evidence/         exact events of re-parsed rounds, stored timestamps, plant records and data-quality flags
+results/v1_1/     the reported results, with one row per fit in fits.csv
+results/v1_2/     results of the later checks
+results/          results of version 1.0
+runs/             unpacked archives (not tracked)
+paper/            the paper (CS2RB), its source (source/) and figures (figures_v1.2/), the version 1.0 paper with
+                  figures/, and a conference abstract written for version 1.0 (SSAC27_abstract), whose results are
+                  superseded
 ```
 
-## Citation and licence
+The paper of version 1.1, its source and its build scripts are in the version tagged `v1.1`.
 
-Cite the paper and the data archive; see [CITATION.cff](CITATION.cff). The data are licensed under [CC BY 4.0](LICENSE-DATA.md) and the code under the [MIT licence](LICENSE).
+## Citation
+
+The paper:
+
+> Bishop, W. (2026). *CS2RB: Aggregate and Individual-Player Models for Round-Win Prediction in Counter-Strike 2*
+> (version 1.2). https://doi.org/10.5281/zenodo.22970588
+
+The data:
+
+> Bishop, W. (2026). *CS2RB: live round states from professional Counter-Strike 2 matches* (version 1.2) [Data set].
+> Zenodo. https://doi.org/10.5281/zenodo.22970588
+
+[CITATION.cff](CITATION.cff) holds both in machine-readable form.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The data, the dataset card, the result files, the predictions and the
+paper with its figures are under [CC BY 4.0](LICENSE-DATA.md). CS2RB is an independent research project and is not
+affiliated with or endorsed by Valve, HLTV or any tournament organiser.

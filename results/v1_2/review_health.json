@@ -1,0 +1,640 @@
+{
+ "check": "Change in the aggregate models' loss from adding each side's five sorted player health values, fits of the November 2026 review",
+ "status": "Post hoc: extracted in version 1.2 after the holdout results were known, not part of PROTOCOL_v1.1.md. The fits date from 28 November 2026.",
+ "units": "Changes in log loss x 1e-3, with the health values minus without them, so a positive value means a higher loss. loss_with and loss_without are plain log loss.",
+ "added_features": "Ten values: the health of each side's five players sorted from high to low, zero for a dead player. No player identity and no link to a position.",
+ "pooling": "Maps weighted by their states, mean of four seeds. Seed estimates pair the two fits that share a seed.",
+ "uncertainty": "The review folder holds no predictions, so there is no interval of the version 1.1 kind. review_interval is the review's own 95% interval where it reported the contrast. It resamples test matches and leaves out seed variation.",
+ "overlap": "maps_same_as_version_1_1_tuned lists the maps on which the four fits without the health values are identical to the version 1.1 tuned fits (features with height) in validation loss, test loss and stopping iteration.",
+ "source": {
+  "file": "benchmark/v1_1/review_controls/fits.csv",
+  "sha256": "ba9fc24cd6c6ec10106ab2a301948ee6c0fd632ef10f8ddf5f740fe99135025b"
+ },
+ "settings": {
+  "xgboost_published": {
+   "family": "xgboost",
+   "description": "XGBoost at the version 1.0 settings, 28 released features"
+  },
+  "xgboost_published_height": {
+   "family": "xgboost",
+   "description": "XGBoost at the version 1.0 settings, 28 released features and six height summaries"
+  },
+  "xgboost_tuned_height": {
+   "family": "xgboost",
+   "description": "XGBoost tuned on the 28 released features by validation loss, at 20% by the review (depth 3 to 9) and at 100% by version 1.0 (depth 5 to 9), with the six height summaries added"
+  },
+  "mlp_published_height": {
+   "family": "mlp",
+   "description": "MLP at the version 1.0 settings, 28 released features and six height summaries"
+  }
+ },
+ "summary": {
+  "s0.2": {
+   "test": {
+    "settings": 4,
+    "raised": 4,
+    "smallest": 0.3112003165877647,
+    "largest": 0.8041772796637631,
+    "seed_estimates": 16,
+    "seed_estimates_raised": 16
+   },
+   "validation": {
+    "settings": 4,
+    "raised": 4,
+    "smallest": 0.09038565423938501,
+    "largest": 0.5710515463527137,
+    "seed_estimates": 16,
+    "seed_estimates_raised": 15
+   }
+  },
+  "s1": {
+   "test": {
+    "settings": 4,
+    "raised": 4,
+    "smallest": 0.2449452343915675,
+    "largest": 0.48758416449916075,
+    "seed_estimates": 16,
+    "seed_estimates_raised": 15
+   },
+   "validation": {
+    "settings": 4,
+    "raised": 4,
+    "smallest": 0.1571485975420794,
+    "largest": 0.21090407931425822,
+    "seed_estimates": 16,
+    "seed_estimates_raised": 15
+   }
+  }
+ },
+ "changes": {
+  "s0.2": {
+   "xgboost_published": {
+    "test": {
+     "point": 0.377618004471291,
+     "sd_seed": 0.28294818373752734,
+     "seed_points": [
+      0.05549406099338231,
+      0.2656843804055492,
+      0.7164726207087545,
+      0.4728209557774781
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.31349999999999434,
+      "de_mirage": 0.030250000000009436,
+      "de_inferno": 0.7672499999999971,
+      "de_ancient": 0.5007499999999943,
+      "de_nuke": 0.43024999999999314,
+      "de_anubis": 0.23350000000001148,
+      "de_overpass": 0.44124999999999026
+     },
+     "maps_raised": 7,
+     "maps": 7,
+     "loss_without": 0.46023586306349606,
+     "loss_with": 0.46061348106796735,
+     "states": 711651
+    },
+    "validation": {
+     "point": 0.09038565423938501,
+     "sd_seed": 0.1089302731262243,
+     "seed_points": [
+      0.15604912251712402,
+      0.19385228131776222,
+      0.061846871148747755,
+      -0.05020565802609397
+     ],
+     "seeds_raised": 3,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.19274999999999154,
+      "de_mirage": 0.15574999999999617,
+      "de_inferno": -0.533249999999999,
+      "de_ancient": 0.837499999999991,
+      "de_nuke": -0.07449999999999124,
+      "de_anubis": 0.904000000000002,
+      "de_overpass": -1.2385000000000175
+     },
+     "maps_raised": 4,
+     "maps": 7,
+     "loss_without": 0.4617095415873179,
+     "loss_with": 0.4617999272415574,
+     "states": 726225
+    },
+    "model_settings": {},
+    "maps_same_as_version_1_1_tuned": [],
+    "review_interval": {
+     "point": 0.3776410116968541,
+     "lo": 0.09963257422452983,
+     "hi": 0.6681010950265133,
+     "states": 711651,
+     "matches": 1048
+    }
+   },
+   "xgboost_published_height": {
+    "test": {
+     "point": 0.36710690176786215,
+     "sd_seed": 0.22142413140030462,
+     "seed_points": [
+      0.46081952951658917,
+      0.08525251562914142,
+      0.317714674749289,
+      0.604640887176429
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.4350000000000048,
+      "de_mirage": 0.2475000000000116,
+      "de_inferno": 0.5914999999999948,
+      "de_ancient": 0.3297499999999898,
+      "de_nuke": -0.4305000000000003,
+      "de_anubis": 0.37800000000000333,
+      "de_overpass": 1.6197500000000031
+     },
+     "maps_raised": 6,
+     "maps": 7,
+     "loss_without": 0.4598243428292098,
+     "loss_with": 0.46019144973097764,
+     "states": 711651
+    },
+    "validation": {
+     "point": 0.2804909363489275,
+     "sd_seed": 0.14601151307142546,
+     "seed_points": [
+      0.4358330255774681,
+      0.08432995834622602,
+      0.3169425288306095,
+      0.28485823264140653
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.3272499999999873,
+      "de_mirage": 0.4130000000000106,
+      "de_inferno": -0.19924999999998416,
+      "de_ancient": 0.6409999999999888,
+      "de_nuke": -0.018750000000011813,
+      "de_anubis": 1.0072500000000013,
+      "de_overpass": -0.23799999999997434
+     },
+     "maps_raised": 4,
+     "maps": 7,
+     "loss_without": 0.46115531875727217,
+     "loss_with": 0.46143580969362114,
+     "states": 726225
+    },
+    "model_settings": {},
+    "maps_same_as_version_1_1_tuned": []
+   },
+   "xgboost_tuned_height": {
+    "test": {
+     "point": 0.3112003165877647,
+     "sd_seed": 0.1229397999724986,
+     "seed_points": [
+      0.4383883097192173,
+      0.15165770721884878,
+      0.2874492960735058,
+      0.3673059533394871
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": -0.11349999999998861,
+      "de_mirage": 0.15024999999999067,
+      "de_inferno": 0.9757499999999975,
+      "de_ancient": 0.7575000000000082,
+      "de_nuke": -0.09225000000001593,
+      "de_anubis": 0.21199999999998997,
+      "de_overpass": 0.6702500000000111
+     },
+     "maps_raised": 5,
+     "maps": 7,
+     "loss_without": 0.45700342316528747,
+     "loss_with": 0.45731462348187524,
+     "states": 711651
+    },
+    "validation": {
+     "point": 0.31662384109607733,
+     "sd_seed": 0.08761533332566085,
+     "seed_points": [
+      0.26743420427553627,
+      0.21914990395539016,
+      0.3766618486006307,
+      0.40324940755275224
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.07024999999998005,
+      "de_mirage": 0.6037500000000001,
+      "de_inferno": 0.06274999999998643,
+      "de_ancient": 0.8465,
+      "de_nuke": 0.27425000000001754,
+      "de_anubis": 0.33325000000002103,
+      "de_overpass": -0.13775000000000592
+     },
+     "maps_raised": 6,
+     "maps": 7,
+     "loss_without": 0.45826965235705186,
+     "loss_with": 0.45858627619814796,
+     "states": 726225
+    },
+    "model_settings": {
+     "de_dust2": {
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "min_child_weight": 1,
+      "n_estimators": 2000
+     },
+     "de_mirage": {
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "min_child_weight": 1,
+      "n_estimators": 2000
+     },
+     "de_inferno": {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "min_child_weight": 10,
+      "n_estimators": 2000
+     },
+     "de_ancient": {
+      "max_depth": 4,
+      "learning_rate": 0.03,
+      "min_child_weight": 10,
+      "n_estimators": 2000
+     },
+     "de_nuke": {
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "min_child_weight": 1,
+      "n_estimators": 2000
+     },
+     "de_anubis": {
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "min_child_weight": 1,
+      "n_estimators": 2000
+     },
+     "de_overpass": {
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "min_child_weight": 1,
+      "n_estimators": 2000
+     }
+    },
+    "maps_same_as_version_1_1_tuned": [
+     "de_mirage",
+     "de_anubis",
+     "de_overpass"
+    ]
+   },
+   "mlp_published_height": {
+    "test": {
+     "point": 0.8041772796637631,
+     "sd_seed": 0.4699930701518496,
+     "seed_points": [
+      0.7345386067046865,
+      0.3956036343657079,
+      1.4771929794239056,
+      0.609373898160752
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.27900000000000147,
+      "de_mirage": 1.4322499999999962,
+      "de_inferno": 1.5132499999999938,
+      "de_ancient": 0.43849999999999445,
+      "de_nuke": 0.5929999999999824,
+      "de_anubis": -0.09125000000000105,
+      "de_overpass": 1.6815000000000024
+     },
+     "maps_raised": 6,
+     "maps": 7,
+     "loss_without": 0.4570844331452496,
+     "loss_with": 0.45788861042491336,
+     "states": 711651
+    },
+    "validation": {
+     "point": 0.5710515463527137,
+     "sd_seed": 0.4735961586617637,
+     "seed_points": [
+      0.557596937588193,
+      0.3611277124858032,
+      1.2321413308547646,
+      0.13334020448209394
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 1.0437499999999822,
+      "de_mirage": 0.31899999999999984,
+      "de_inferno": 0.4405000000000103,
+      "de_ancient": 0.16199999999999548,
+      "de_nuke": 0.06100000000001937,
+      "de_anubis": 0.6629999999999969,
+      "de_overpass": 1.654249999999996
+     },
+     "maps_raised": 7,
+     "maps": 7,
+     "loss_without": 0.45759949252710935,
+     "loss_with": 0.458170544073462,
+     "states": 726225
+    },
+    "model_settings": {},
+    "maps_same_as_version_1_1_tuned": [
+     "de_mirage"
+    ]
+   }
+  },
+  "s1": {
+   "xgboost_published": {
+    "test": {
+     "point": 0.2449452343915675,
+     "sd_seed": 0.26302228677321593,
+     "seed_points": [
+      0.17187911771357606,
+      -0.0891882046115366,
+      0.5104021802821955,
+      0.386687844182035
+     ],
+     "seeds_raised": 3,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.2297500000000008,
+      "de_mirage": 0.577749999999988,
+      "de_inferno": 0.37299999999999833,
+      "de_ancient": 0.4654999999999798,
+      "de_nuke": -0.1995000000000191,
+      "de_anubis": 0.21150000000000335,
+      "de_overpass": -0.0772500000000148
+     },
+     "maps_raised": 5,
+     "maps": 7,
+     "loss_without": 0.4514209045680397,
+     "loss_with": 0.4516658498024312,
+     "states": 711651
+    },
+    "validation": {
+     "point": 0.202847816448072,
+     "sd_seed": 0.15492671410082107,
+     "seed_points": [
+      0.14601147853627774,
+      0.04530514647663601,
+      0.20762243244173997,
+      0.4124522083376343
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": -0.005499999999991623,
+      "de_mirage": 0.3292499999999893,
+      "de_inferno": 0.0035000000000035003,
+      "de_ancient": 0.8887500000000215,
+      "de_nuke": 0.17924999999999192,
+      "de_anubis": -0.08350000000000024,
+      "de_overpass": -0.10800000000001087
+     },
+     "maps_raised": 4,
+     "maps": 7,
+     "loss_without": 0.45234641321181457,
+     "loss_with": 0.4525492610282626,
+     "states": 726225
+    },
+    "model_settings": {},
+    "maps_same_as_version_1_1_tuned": [],
+    "review_interval": {
+     "point": 0.24495259775240802,
+     "lo": 0.05098358654411005,
+     "hi": 0.4405868517950044,
+     "states": 711651,
+     "matches": 1048
+    }
+   },
+   "xgboost_published_height": {
+    "test": {
+     "point": 0.2650820191357869,
+     "sd_seed": 0.08592911782446055,
+     "seed_points": [
+      0.15481717442960016,
+      0.24073516794046992,
+      0.34542973030320084,
+      0.31934600386987655
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.4735000000000017,
+      "de_mirage": 0.16900000000000248,
+      "de_inferno": 0.36974999999998814,
+      "de_ancient": 0.44500000000000095,
+      "de_nuke": 0.004000000000017878,
+      "de_anubis": 0.24374999999998703,
+      "de_overpass": 0.004000000000017878
+     },
+     "maps_raised": 7,
+     "maps": 7,
+     "loss_without": 0.4509013322689071,
+     "loss_with": 0.4511664142880428,
+     "states": 711651
+    },
+    "validation": {
+     "point": 0.21090407931425822,
+     "sd_seed": 0.05801398007083954,
+     "seed_points": [
+      0.1890950807256739,
+      0.18148701160107203,
+      0.1755096767530782,
+      0.29752454817720875
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.19824999999999704,
+      "de_mirage": 0.008249999999987434,
+      "de_inferno": 0.38149999999999296,
+      "de_ancient": 0.42849999999998445,
+      "de_nuke": 0.3752500000000075,
+      "de_anubis": 0.5219999999999947,
+      "de_overpass": -0.6354999999999833
+     },
+     "maps_raised": 6,
+     "maps": 7,
+     "loss_without": 0.45182834601810734,
+     "loss_with": 0.45203925009742163,
+     "states": 726225
+    },
+    "model_settings": {},
+    "maps_same_as_version_1_1_tuned": []
+   },
+   "xgboost_tuned_height": {
+    "test": {
+     "point": 0.28181854307799226,
+     "sd_seed": 0.11672274589779875,
+     "seed_points": [
+      0.3893630670089672,
+      0.32690493233340084,
+      0.1171122123062934,
+      0.2938939606633075
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.4277500000000045,
+      "de_mirage": 0.38875000000000715,
+      "de_inferno": 0.15574999999999617,
+      "de_ancient": 0.4572499999999924,
+      "de_nuke": 0.10649999999998161,
+      "de_anubis": -0.044000000000030126,
+      "de_overpass": 0.2915000000000001
+     },
+     "maps_raised": 6,
+     "maps": 7,
+     "loss_without": 0.45030497282762194,
+     "loss_with": 0.45058679137069996,
+     "states": 711651
+    },
+    "validation": {
+     "point": 0.1571485975420794,
+     "sd_seed": 0.14353649424413442,
+     "seed_points": [
+      0.35189074184996855,
+      0.017089367620240048,
+      0.1670359888464221,
+      0.09257829185168696
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.19674999999999554,
+      "de_mirage": 0.24149999999999172,
+      "de_inferno": -0.2254999999999896,
+      "de_ancient": 0.6424999999999903,
+      "de_nuke": 0.33099999999999796,
+      "de_anubis": -0.08600000000001662,
+      "de_overpass": -0.44750000000000345
+     },
+     "maps_raised": 4,
+     "maps": 7,
+     "loss_without": 0.451288331014837,
+     "loss_with": 0.451445479612379,
+     "states": 726225
+    },
+    "model_settings": {
+     "de_dust2": {
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "min_child_weight": 1,
+      "n_estimators": 2000
+     },
+     "de_mirage": {
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "min_child_weight": 1,
+      "n_estimators": 2000
+     },
+     "de_inferno": {
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "min_child_weight": 1,
+      "n_estimators": 2000
+     },
+     "de_ancient": {
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "min_child_weight": 10,
+      "n_estimators": 2000
+     },
+     "de_nuke": {
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "min_child_weight": 1,
+      "n_estimators": 2000
+     },
+     "de_anubis": {
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "min_child_weight": 1,
+      "n_estimators": 2000
+     },
+     "de_overpass": {
+      "max_depth": 5,
+      "learning_rate": 0.1,
+      "min_child_weight": 1,
+      "n_estimators": 2000
+     }
+    },
+    "maps_same_as_version_1_1_tuned": [
+     "de_mirage"
+    ]
+   },
+   "mlp_published_height": {
+    "test": {
+     "point": 0.48758416449916075,
+     "sd_seed": 0.33789004076779233,
+     "seed_points": [
+      0.13014469170982826,
+      0.27738726847849504,
+      0.7026353381081302,
+      0.8401693597001895
+     ],
+     "seeds_raised": 4,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.8864999999999706,
+      "de_mirage": 0.5552499999999794,
+      "de_inferno": 1.4037499999999814,
+      "de_ancient": -0.04949999999999399,
+      "de_nuke": 0.31349999999999434,
+      "de_anubis": 0.004000000000004,
+      "de_overpass": -0.20674999999999166
+     },
+     "maps_raised": 5,
+     "maps": 7,
+     "loss_without": 0.45131611506201774,
+     "loss_with": 0.4518036992265169,
+     "states": 711651
+    },
+    "validation": {
+     "point": 0.19586240214809486,
+     "sd_seed": 0.2036553706132687,
+     "seed_points": [
+      0.14500482908190332,
+      -0.04380352232435818,
+      0.44647672690970475,
+      0.23577157492512962
+     ],
+     "seeds_raised": 3,
+     "seeds": 4,
+     "by_map": {
+      "de_dust2": 0.27475000000000416,
+      "de_mirage": -0.2400000000000041,
+      "de_inferno": 0.08374999999999355,
+      "de_ancient": 0.1679999999999876,
+      "de_nuke": -0.03424999999998568,
+      "de_anubis": 0.895999999999994,
+      "de_overpass": 0.7205000000000128
+     },
+     "maps_raised": 5,
+     "maps": 7,
+     "loss_without": 0.45240966498640234,
+     "loss_with": 0.4526055273885504,
+     "states": 726225
+    },
+    "model_settings": {},
+    "maps_same_as_version_1_1_tuned": [
+     "de_inferno",
+     "de_overpass"
+    ]
+   }
+  }
+ },
+ "check_against_review": {
+  "file": "benchmark/v1_1/review_controls/results.json",
+  "test_changes_checked": 8,
+  "largest_difference": 0.0004691051222888154,
+  "tolerance": 0.001
+ }
+}

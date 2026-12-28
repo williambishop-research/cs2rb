@@ -9,3 +9,5 @@ evidence/** -text
 results/** -text
 benchmark/** -text
 data_holdout/** -text
+# results/v1_1/pre_holdout_state.txt records the hash of this file with Unix line endings
+paper/source/history/** text eol=lf

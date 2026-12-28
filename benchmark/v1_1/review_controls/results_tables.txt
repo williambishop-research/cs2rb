@@ -1,0 +1,263 @@
+
+A. What the extra team-level features do to XGBoost at 100% (pooled, x1e-3; negative = better)
+  XGB +height - XGB base                                       -0.52 [-0.71, -0.33]   seeds [-0.64, -0.61, -0.43, -0.4]  seedSD 0.12
+  XGB +health - XGB base                                       +0.24 [+0.05, +0.44]   seeds [0.17, -0.09, 0.51, 0.39]  seedSD 0.26
+  XGB +both   - XGB base                                       -0.25 [-0.50, -0.01]   seeds [-0.49, -0.36, -0.08, -0.08]  seedSD 0.20
+  MLP +height - MLP                                            -0.27 [-0.52, -0.01]   seeds [-0.26, -0.39, 0.06, -0.48]  seedSD 0.24
+  MLP +both   - MLP                                            +0.22 [-0.12, +0.55]   seeds [-0.13, -0.11, 0.77, 0.36]  seedSD 0.43
+  XGB tuned +height - XGB tuned                                -0.50 [-0.68, -0.33]   seeds [-0.53, -0.55, -0.45, -0.48]  seedSD 0.05
+  XGB tuned +both - XGB tuned                                  -0.22 [-0.44, +0.00]   seeds [-0.14, -0.23, -0.33, -0.19]  seedSD 0.08
+
+A. per map: de_dust2
+  XGB +height - XGB base                                       -0.37 [-0.71, -0.03]   seeds [-0.55, -0.81, -0.0, -0.14]  seedSD 0.37
+  XGB +health - XGB base                                       +0.23 [-0.16, +0.63]   seeds [0.13, -0.35, 0.39, 0.75]  seedSD 0.47
+  XGB +both   - XGB base                                       +0.10 [-0.34, +0.55]   seeds [-0.16, -0.12, 0.52, 0.16]  seedSD 0.31
+  MLP +height - MLP                                            +0.00 [-0.37, +0.38]   seeds [0.09, -0.38, -0.02, 0.33]  seedSD 0.29
+  MLP +both   - MLP                                            +0.89 [+0.18, +1.58]   seeds [-0.08, 0.47, 2.18, 1.0]  seedSD 0.96
+  XGB tuned +height - XGB tuned                                -0.14 [-0.35, +0.06]   seeds [0.0, -0.27, -0.17, -0.12]  seedSD 0.11
+  Selected set - XGB base                                      -0.57 [-2.14, +1.00]   seeds [-1.31, -1.22, 0.12, 0.13]  seedSD 0.81
+  Selected set - XGB +height                                   -0.20 [-1.68, +1.25]   seeds [-0.76, -0.41, 0.13, 0.27]  seedSD 0.48
+  Selected set - XGB tuned                                     -0.17 [-1.65, +1.28]   seeds [-0.77, -0.48, 0.18, 0.4]  seedSD 0.55
+  Selected set - XGB tuned +height                             -0.03 [-1.50, +1.42]   seeds [-0.77, -0.21, 0.35, 0.52]  seedSD 0.59
+  Selected set - MLP                                           -1.18 [-2.12, -0.26]   seeds [-1.69, -1.2, -1.63, -0.22]  seedSD 0.68
+  Selected set - MLP +height                                   -1.19 [-2.09, -0.31]   seeds [-1.77, -0.82, -1.62, -0.55]  seedSD 0.60
+
+A. per map: de_mirage
+  XGB +height - XGB base                                       +0.26 [-0.01, +0.53]   seeds [-0.15, 0.29, 0.2, 0.71]  seedSD 0.35
+  XGB +health - XGB base                                       +0.58 [+0.22, +0.94]   seeds [0.21, 0.57, 0.94, 0.59]  seedSD 0.30
+  XGB +both   - XGB base                                       +0.43 [+0.09, +0.77]   seeds [0.29, 0.39, 0.45, 0.59]  seedSD 0.12
+  MLP +height - MLP                                            +0.06 [-0.43, +0.54]   seeds [-0.6, 0.38, 0.0, 0.46]  seedSD 0.48
+  MLP +both   - MLP                                            +0.62 [+0.01, +1.22]   seeds [-0.21, 0.24, 0.88, 1.56]  seedSD 0.77
+  XGB tuned +height - XGB tuned                                -0.11 [-0.33, +0.13]   seeds [-0.5, -0.06, -0.06, 0.19]  seedSD 0.29
+  Selected set - XGB base                                      -0.17 [-1.90, +1.51]   seeds [-0.87, 0.04, -0.44, 0.58]  seedSD 0.62
+  Selected set - XGB +height                                   -0.44 [-2.17, +1.26]   seeds [-0.72, -0.25, -0.64, -0.13]  seedSD 0.29
+  Selected set - XGB tuned                                     +0.21 [-1.43, +1.77]   seeds [-0.38, 0.3, -0.21, 1.13]  seedSD 0.68
+  Selected set - XGB tuned +height                             +0.32 [-1.33, +1.88]   seeds [0.12, 0.36, -0.15, 0.94]  seedSD 0.46
+  Selected set - MLP                                           -1.18 [-2.08, -0.29]   seeds [-2.66, -0.75, -1.05, -0.28]  seedSD 1.03
+  Selected set - MLP +height                                   -1.24 [-2.10, -0.41]   seeds [-2.06, -1.14, -1.05, -0.73]  seedSD 0.57
+
+A. per map: de_inferno
+  XGB +height - XGB base                                       -0.06 [-0.49, +0.39]   seeds [-0.13, -0.23, -0.28, 0.41]  seedSD 0.32
+  XGB +health - XGB base                                       +0.37 [-0.30, +1.06]   seeds [0.27, 0.05, 0.1, 1.07]  seedSD 0.47
+  XGB +both   - XGB base                                       +0.31 [-0.38, +1.02]   seeds [0.27, 0.22, 0.11, 0.66]  seedSD 0.24
+  MLP +height - MLP                                            -0.46 [-1.00, +0.06]   seeds [-0.07, -0.11, 0.46, -2.12]  seedSD 1.13
+  MLP +both   - MLP                                            +0.94 [+0.23, +1.67]   seeds [1.0, 1.2, 1.69, -0.12]  seedSD 0.77
+  XGB tuned +height - XGB tuned                                +0.07 [-0.23, +0.38]   seeds [0.21, -0.32, 0.37, 0.02]  seedSD 0.30
+  Selected set - XGB base                                      -1.31 [-3.65, +1.07]   seeds [-1.8, -1.56, -2.19, 0.3]  seedSD 1.11
+  Selected set - XGB +height                                   -1.25 [-3.57, +1.05]   seeds [-1.66, -1.34, -1.91, -0.11]  seedSD 0.80
+  Selected set - XGB tuned                                     -0.43 [-2.82, +1.95]   seeds [-0.98, -0.74, -1.23, 1.21]  seedSD 1.11
+  Selected set - XGB tuned +height                             -0.50 [-2.86, +1.88]   seeds [-1.19, -0.42, -1.6, 1.2]  seedSD 1.23
+  Selected set - MLP                                           -2.37 [-3.29, -1.45]   seeds [-4.09, -2.49, -2.8, -0.08]  seedSD 1.67
+  Selected set - MLP +height                                   -1.91 [-2.83, -0.97]   seeds [-4.02, -2.38, -3.26, 2.03]  seedSD 2.71
+
+A. per map: de_ancient
+  XGB +height - XGB base                                       -0.07 [-0.47, +0.35]   seeds [-0.3, 0.29, -0.18, -0.09]  seedSD 0.25
+  XGB +health - XGB base                                       +0.47 [-0.10, +1.03]   seeds [0.31, 0.24, 0.97, 0.35]  seedSD 0.34
+  XGB +both   - XGB base                                       +0.38 [-0.29, +1.03]   seeds [-0.13, 0.66, 0.66, 0.33]  seedSD 0.37
+  MLP +height - MLP                                            +0.58 [-0.07, +1.23]   seeds [0.75, -0.18, 1.94, -0.17]  seedSD 1.00
+  MLP +both   - MLP                                            +0.53 [-0.20, +1.25]   seeds [0.27, 0.67, 0.26, 0.93]  seedSD 0.33
+  XGB tuned +height - XGB tuned                                -0.04 [-0.43, +0.36]   seeds [-0.2, -0.22, 0.23, 0.03]  seedSD 0.21
+  Selected set - XGB base                                      -2.57 [-4.25, -0.89]   seeds [-2.0, -3.0, -2.62, -2.65]  seedSD 0.42
+  Selected set - XGB +height                                   -2.50 [-4.22, -0.80]   seeds [-1.7, -3.29, -2.45, -2.56]  seedSD 0.65
+  Selected set - XGB tuned                                     -1.71 [-3.30, -0.12]   seeds [-1.09, -2.34, -1.69, -1.74]  seedSD 0.51
+  Selected set - XGB tuned +height                             -1.68 [-3.21, -0.11]   seeds [-0.89, -2.12, -1.92, -1.77]  seedSD 0.54
+  Selected set - MLP                                           -3.09 [-4.11, -2.04]   seeds [-1.58, -4.01, -3.08, -3.7]  seedSD 1.08
+  Selected set - MLP +height                                   -3.68 [-4.73, -2.59]   seeds [-2.32, -3.84, -5.02, -3.52]  seedSD 1.11
+
+A. per map: de_nuke
+  XGB +height - XGB base                                       -2.48 [-3.19, -1.75]   seeds [-2.41, -2.25, -2.57, -2.68]  seedSD 0.19
+  XGB +health - XGB base                                       -0.20 [-0.57, +0.16]   seeds [-0.08, -0.48, -0.17, -0.07]  seedSD 0.19
+  XGB +both   - XGB base                                       -2.47 [-3.28, -1.65]   seeds [-2.64, -2.57, -2.42, -2.26]  seedSD 0.17
+  MLP +height - MLP                                            -2.01 [-3.05, -0.98]   seeds [-1.75, -1.7, -2.41, -2.2]  seedSD 0.35
+  MLP +both   - MLP                                            -1.70 [-2.88, -0.50]   seeds [-1.74, -1.58, -2.18, -1.3]  seedSD 0.37
+  XGB tuned +height - XGB tuned                                -2.53 [-3.27, -1.78]   seeds [-2.46, -2.59, -2.6, -2.45]  seedSD 0.08
+  Selected set - XGB base                                      -4.63 [-6.39, -2.93]   seeds [-5.76, -3.85, -4.05, -4.86]  seedSD 0.87
+  Selected set - XGB +height                                   -2.15 [-3.71, -0.60]   seeds [-3.35, -1.6, -1.48, -2.18]  seedSD 0.85
+  Selected set - XGB tuned                                     -3.99 [-5.74, -2.31]   seeds [-4.81, -3.31, -3.54, -4.3]  seedSD 0.69
+  Selected set - XGB tuned +height                             -1.46 [-3.01, +0.07]   seeds [-2.34, -0.72, -0.94, -1.85]  seedSD 0.76
+  Selected set - MLP                                           -4.52 [-5.71, -3.38]   seeds [-4.83, -3.86, -4.73, -4.66]  seedSD 0.44
+  Selected set - MLP +height                                   -2.51 [-3.35, -1.67]   seeds [-3.09, -2.16, -2.32, -2.46]  seedSD 0.41
+
+A. per map: de_anubis
+  XGB +height - XGB base                                       +0.10 [-0.44, +0.68]   seeds [-0.08, 0.33, 0.5, -0.32]  seedSD 0.37
+  XGB +health - XGB base                                       +0.21 [-0.45, +0.86]   seeds [0.26, 0.05, 1.08, -0.55]  seedSD 0.67
+  XGB +both   - XGB base                                       +0.35 [-0.40, +1.10]   seeds [0.17, 0.24, 0.54, 0.44]  seedSD 0.17
+  MLP +height - MLP                                            +0.45 [-0.30, +1.20]   seeds [0.66, -0.16, 0.52, 0.8]  seedSD 0.43
+  MLP +both   - MLP                                            +0.46 [-0.63, +1.52]   seeds [0.64, -0.92, 1.42, 0.69]  seedSD 0.99
+  XGB tuned +height - XGB tuned                                -0.00 [-0.47, +0.44]   seeds [0.28, -0.05, -0.26, 0.02]  seedSD 0.22
+  Selected set - XGB base                                      -3.21 [-5.92, -0.54]   seeds [-4.27, -4.09, -3.83, -0.64]  seedSD 1.72
+  Selected set - XGB +height                                   -3.31 [-6.03, -0.69]   seeds [-4.19, -4.42, -4.33, -0.32]  seedSD 2.00
+  Selected set - XGB tuned                                     -2.48 [-5.13, +0.13]   seeds [-3.34, -3.32, -3.69, 0.43]  seedSD 1.95
+  Selected set - XGB tuned +height                             -2.48 [-5.14, +0.20]   seeds [-3.61, -3.27, -3.43, 0.41]  seedSD 1.93
+  Selected set - MLP                                           -0.61 [-1.68, +0.43]   seeds [-1.01, -1.83, -0.94, 1.33]  seedSD 1.35
+  Selected set - MLP +height                                   -1.07 [-2.23, +0.06]   seeds [-1.67, -1.67, -1.46, 0.53]  seedSD 1.07
+
+A. per map: de_overpass
+  XGB +height - XGB base                                       -0.88 [-1.37, -0.37]   seeds [-0.48, -1.92, -0.29, -0.84]  seedSD 0.73
+  XGB +health - XGB base                                       -0.08 [-0.84, +0.72]   seeds [0.17, -0.94, 0.46, -0.01]  seedSD 0.60
+  XGB +both   - XGB base                                       -0.88 [-1.70, -0.01]   seeds [-1.22, -1.59, -0.4, -0.3]  seedSD 0.63
+  MLP +height - MLP                                            -0.22 [-0.90, +0.46]   seeds [-0.63, -0.51, 0.62, -0.38]  seedSD 0.57
+  MLP +both   - MLP                                            -0.43 [-1.48, +0.61]   seeds [-0.33, -1.91, 1.51, -0.99]  seedSD 1.44
+  XGB tuned +height - XGB tuned                                -0.55 [-1.12, +0.02]   seeds [-0.76, 0.16, -0.45, -1.14]  seedSD 0.55
+  Selected set - XGB base                                      -3.61 [-6.76, -0.53]   seeds [-2.98, -4.32, -4.12, -3.03]  seedSD 0.71
+  Selected set - XGB +height                                   -2.73 [-5.74, +0.24]   seeds [-2.5, -2.4, -3.83, -2.2]  seedSD 0.74
+  Selected set - XGB tuned                                     -3.05 [-6.02, -0.11]   seeds [-2.71, -2.37, -4.01, -3.12]  seedSD 0.71
+  Selected set - XGB tuned +height                             -2.50 [-5.38, +0.44]   seeds [-1.95, -2.53, -3.56, -1.98]  seedSD 0.75
+  Selected set - MLP                                           -2.49 [-3.90, -1.09]   seeds [-2.88, -3.98, -2.02, -1.09]  seedSD 1.23
+  Selected set - MLP +height                                   -2.27 [-3.56, -0.99]   seeds [-2.25, -3.47, -2.64, -0.71]  seedSD 1.15
+
+B. Set model minus aggregate model at 100%, fixed pairs (pooled seven maps)
+  Set Transformer - XGB base                                   -2.09 [-2.83, -1.34]   seeds [-2.59, -2.1, -1.91, -1.74]  seedSD 0.37
+  Set Transformer - XGB +height                                -1.57 [-2.30, -0.84]   seeds [-1.95, -1.49, -1.48, -1.34]  seedSD 0.27
+  Set Transformer - XGB +both                                  -1.83 [-2.58, -1.08]   seeds [-2.11, -1.73, -1.83, -1.66]  seedSD 0.20
+  Set Transformer - XGB tuned                                  -1.47 [-2.20, -0.76]   seeds [-1.89, -1.36, -1.49, -1.15]  seedSD 0.31
+  Set Transformer - XGB tuned +height                          -0.97 [-1.68, -0.26]   seeds [-1.36, -0.81, -1.04, -0.67]  seedSD 0.30
+  Set Transformer - XGB tuned +both                            -1.25 [-1.99, -0.53]   seeds [-1.75, -1.13, -1.15, -0.96]  seedSD 0.34
+  Set Transformer - MLP                                        -2.25 [-2.66, -1.85]   seeds [-2.76, -2.27, -2.18, -1.78]  seedSD 0.40
+  Set Transformer - MLP +height                                -1.98 [-2.36, -1.62]   seeds [-2.5, -1.88, -2.25, -1.3]  seedSD 0.52
+  Set Transformer - MLP +both                                  -2.47 [-2.82, -2.11]   seeds [-2.63, -2.16, -2.95, -2.14]  seedSD 0.39
+  Deep Sets - XGB base                                         -1.73 [-2.46, -0.99]   seeds [-2.01, -2.19, -1.6, -1.1]  seedSD 0.49
+  Deep Sets - XGB +height                                      -1.21 [-1.93, -0.49]   seeds [-1.37, -1.59, -1.18, -0.69]  seedSD 0.38
+  Deep Sets - XGB +both                                        -1.47 [-2.21, -0.73]   seeds [-1.52, -1.83, -1.52, -1.01]  seedSD 0.34
+  Deep Sets - XGB tuned                                        -1.11 [-1.83, -0.40]   seeds [-1.3, -1.46, -1.18, -0.51]  seedSD 0.42
+  Deep Sets - XGB tuned +height                                -0.61 [-1.31, +0.09]   seeds [-0.78, -0.9, -0.73, -0.03]  seedSD 0.40
+  Deep Sets - XGB tuned +both                                  -0.89 [-1.61, -0.18]   seeds [-1.17, -1.23, -0.85, -0.32]  seedSD 0.42
+  Deep Sets - MLP                                              -1.89 [-2.31, -1.47]   seeds [-2.17, -2.36, -1.88, -1.14]  seedSD 0.54
+  Deep Sets - MLP +height                                      -1.62 [-2.02, -1.24]   seeds [-1.91, -1.97, -1.94, -0.65]  seedSD 0.64
+  Deep Sets - MLP +both                                        -2.11 [-2.49, -1.72]   seeds [-2.04, -2.25, -2.64, -1.49]  seedSD 0.48
+
+B. Same, six maps without Nuke
+  Set Transformer - XGB base                                   -1.59 [-2.42, -0.78]   seeds [-1.98, -1.76, -1.5, -1.14]  seedSD 0.36
+  Set Transformer - XGB +height                                -1.45 [-2.27, -0.65]   seeds [-1.68, -1.47, -1.48, -1.17]  seedSD 0.21
+  Set Transformer - XGB +both                                  -1.77 [-2.60, -0.95]   seeds [-1.91, -1.82, -1.87, -1.47]  seedSD 0.20
+  Set Transformer - XGB tuned                                  -0.98 [-1.77, -0.19]   seeds [-1.32, -0.98, -1.09, -0.54]  seedSD 0.33
+  Set Transformer - XGB tuned +height                          -0.87 [-1.67, -0.08]   seeds [-1.17, -0.83, -1.06, -0.44]  seedSD 0.32
+  Set Transformer - XGB tuned +both                            -1.19 [-2.00, -0.39]   seeds [-1.55, -1.22, -1.22, -0.77]  seedSD 0.32
+  Set Transformer - MLP                                        -1.81 [-2.22, -1.39]   seeds [-2.36, -1.96, -1.69, -1.22]  seedSD 0.48
+  Set Transformer - MLP +height                                -1.88 [-2.29, -1.48]   seeds [-2.38, -1.82, -2.23, -1.07]  seedSD 0.59
+  Set Transformer - MLP +both                                  -2.40 [-2.78, -2.02]   seeds [-2.54, -2.13, -3.03, -1.9]  seedSD 0.49
+  Deep Sets - XGB base                                         -1.42 [-2.24, -0.62]   seeds [-1.94, -1.77, -1.22, -0.76]  seedSD 0.54
+  Deep Sets - XGB +height                                      -1.28 [-2.09, -0.48]   seeds [-1.65, -1.48, -1.2, -0.8]  seedSD 0.37
+  Deep Sets - XGB +both                                        -1.60 [-2.43, -0.78]   seeds [-1.87, -1.83, -1.59, -1.1]  seedSD 0.35
+  Deep Sets - XGB tuned                                        -0.81 [-1.61, -0.04]   seeds [-1.29, -0.99, -0.81, -0.17]  seedSD 0.47
+  Deep Sets - XGB tuned +height                                -0.70 [-1.50, +0.08]   seeds [-1.14, -0.84, -0.78, -0.07]  seedSD 0.45
+  Deep Sets - XGB tuned +both                                  -1.02 [-1.84, -0.22]   seeds [-1.51, -1.23, -0.94, -0.4]  seedSD 0.47
+  Deep Sets - MLP                                              -1.64 [-2.06, -1.22]   seeds [-2.32, -1.97, -1.41, -0.85]  seedSD 0.65
+  Deep Sets - MLP +height                                      -1.71 [-2.13, -1.30]   seeds [-2.35, -1.84, -1.95, -0.7]  seedSD 0.71
+  Deep Sets - MLP +both                                        -2.23 [-2.64, -1.82]   seeds [-2.5, -2.14, -2.75, -1.53]  seedSD 0.53
+
+C. Validation-selected pair at 100% (pooled seven maps)
+  Paper's selected pair, families as published  [paper: -1.74]   -1.74 [-2.40, -1.08]   seeds [-2.24, -2.05, -1.66, -1.0]  seedSD 0.55
+  Same families, + height features                             -1.31 [-1.96, -0.66]   seeds [-1.65, -1.52, -1.32, -0.74]  seedSD 0.40
+  Selected set - XGB tuned  [paper: -1.46]                     -1.46 [-2.19, -0.75]   seeds [-1.84, -1.55, -1.69, -0.76]  seedSD 0.48
+  Selected set - XGB tuned +height                             -0.96 [-1.67, -0.25]   seeds [-1.31, -1.0, -1.24, -0.28]  seedSD 0.47
+  Selected set - XGB tuned +both                               -1.24 [-1.98, -0.52]   seeds [-1.7, -1.32, -1.36, -0.57]  seedSD 0.48
+  Selected set - validation-selected of {XGB tuned +height, MLP +height}   -0.94 [-1.62, -0.27]   seeds [-1.34, -1.08, -1.16, -0.17]  seedSD 0.52
+
+C. Same, six maps without Nuke
+  Paper's selected pair, families as published  [paper: -1.74]   -1.18 [-1.90, -0.46]   seeds [-1.56, -1.7, -1.2, -0.25]  seedSD 0.65
+  Same families, + height features                             -1.14 [-1.87, -0.43]   seeds [-1.32, -1.51, -1.28, -0.46]  seedSD 0.47
+  Selected set - XGB tuned  [paper: -1.46]                     -0.97 [-1.75, -0.19]   seeds [-1.27, -1.21, -1.33, -0.08]  seedSD 0.60
+  Selected set - XGB tuned +height                             -0.86 [-1.65, -0.07]   seeds [-1.12, -1.05, -1.3, 0.02]  seedSD 0.60
+  Selected set - XGB tuned +both                               -1.18 [-1.99, -0.38]   seeds [-1.49, -1.44, -1.46, -0.31]  seedSD 0.58
+  Selected set - validation-selected of {XGB tuned +height, MLP +height}   -0.84 [-1.59, -0.10]   seeds [-1.15, -1.15, -1.2, 0.16]  seedSD 0.66
+
+D. Set model minus aggregate model at 20% (pooled seven maps)
+  Set Transformer - XGB base                                   -5.60 [-6.65, -4.48]   seeds [-6.32, -4.98, -5.87, -5.22]  seedSD 0.61
+  Set Transformer - XGB +height                                -5.19 [-6.24, -4.09]   seeds [-5.88, -4.44, -5.52, -4.9]  seedSD 0.64
+  Set Transformer - XGB tuned20 (paper grid)                   -3.80 [-4.86, -2.72]   seeds [-4.54, -3.1, -4.11, -3.47]  seedSD 0.64
+  Set Transformer - XGB tuned20                                -2.63 [-3.66, -1.58]   seeds [-3.04, -2.19, -2.9, -2.39]  seedSD 0.41
+  Set Transformer - XGB tuned20 +height                        -2.36 [-3.39, -1.33]   seeds [-2.9, -1.92, -2.62, -2.02]  seedSD 0.48
+  Set Transformer - XGB tuned20 +both                          -2.68 [-3.72, -1.62]   seeds [-3.34, -2.07, -2.91, -2.38]  seedSD 0.56
+  Set Transformer - MLP +height                                -2.45 [-2.92, -1.97]   seeds [-2.96, -1.38, -2.91, -2.54]  seedSD 0.73
+  Set Transformer - MLP +both                                  -3.25 [-3.73, -2.77]   seeds [-3.69, -1.78, -4.39, -3.14]  seedSD 1.11
+  Deep Sets - XGB base                                         -5.16 [-6.21, -4.06]   seeds [-5.27, -5.21, -5.65, -4.49]  seedSD 0.49
+  Deep Sets - XGB +height                                      -4.74 [-5.80, -3.67]   seeds [-4.84, -4.66, -5.3, -4.17]  seedSD 0.47
+  Deep Sets - XGB tuned20 (paper grid)                         -3.36 [-4.43, -2.29]   seeds [-3.49, -3.33, -3.89, -2.74]  seedSD 0.48
+  Deep Sets - XGB tuned20                                      -2.19 [-3.21, -1.17]   seeds [-2.0, -2.42, -2.68, -1.65]  seedSD 0.46
+  Deep Sets - XGB tuned20 +height                              -1.92 [-2.94, -0.91]   seeds [-1.86, -2.14, -2.4, -1.28]  seedSD 0.48
+  Deep Sets - XGB tuned20 +both                                -2.23 [-3.26, -1.20]   seeds [-2.3, -2.29, -2.69, -1.65]  seedSD 0.43
+  Deep Sets - MLP +height                                      -2.00 [-2.45, -1.56]   seeds [-1.91, -1.61, -2.69, -1.8]  seedSD 0.48
+  Deep Sets - MLP +both                                        -2.81 [-3.27, -2.35]   seeds [-2.65, -2.0, -4.17, -2.41]  seedSD 0.95
+  Selected set - XGB tuned20 +height                           -2.38 [-3.39, -1.37]   seeds [-2.48, -2.67, -2.67, -1.71]  seedSD 0.46
+  Selected set - MLP +height  (paper's 20% pair with height)   -2.46 [-2.89, -2.03]   seeds [-2.53, -2.13, -2.96, -2.23]  seedSD 0.37
+  Selected set - validation-selected of {XGB tuned20 +height, MLP +height}   -1.67 [-2.32, -1.04]   seeds [-1.72, -1.46, -1.88, -1.62]  seedSD 0.18
+
+D. Same, six maps without Nuke
+  Set Transformer - XGB base                                   -5.29 [-6.50, -4.04]   seeds [-6.02, -4.43, -5.56, -5.14]  seedSD 0.68
+  Set Transformer - XGB +height                                -4.99 [-6.21, -3.76]   seeds [-5.56, -4.06, -5.3, -5.06]  seedSD 0.65
+  Set Transformer - XGB tuned20 (paper grid)                   -3.34 [-4.52, -2.16]   seeds [-4.09, -2.36, -3.57, -3.33]  seedSD 0.72
+  Set Transformer - XGB tuned20                                -2.22 [-3.37, -1.05]   seeds [-2.55, -1.63, -2.45, -2.26]  seedSD 0.41
+  Set Transformer - XGB tuned20 +height                        -2.24 [-3.38, -1.08]   seeds [-2.7, -1.59, -2.47, -2.2]  seedSD 0.48
+  Set Transformer - XGB tuned20 +both                          -2.63 [-3.80, -1.42]   seeds [-3.24, -1.8, -2.84, -2.63]  seedSD 0.60
+  Set Transformer - MLP +height                                -2.75 [-3.28, -2.22]   seeds [-3.23, -1.42, -3.35, -3.01]  seedSD 0.90
+  Set Transformer - MLP +both                                  -3.59 [-4.14, -3.06]   seeds [-4.04, -1.57, -4.92, -3.85]  seedSD 1.42
+  Deep Sets - XGB base                                         -5.01 [-6.22, -3.78]   seeds [-5.1, -5.12, -5.6, -4.21]  seedSD 0.58
+  Deep Sets - XGB +height                                      -4.71 [-5.92, -3.50]   seeds [-4.63, -4.75, -5.34, -4.13]  seedSD 0.50
+  Deep Sets - XGB tuned20 (paper grid)                         -3.06 [-4.25, -1.87]   seeds [-3.17, -3.06, -3.62, -2.4]  seedSD 0.50
+  Deep Sets - XGB tuned20                                      -1.94 [-3.09, -0.78]   seeds [-1.63, -2.32, -2.49, -1.33]  seedSD 0.56
+  Deep Sets - XGB tuned20 +height                              -1.96 [-3.09, -0.80]   seeds [-1.77, -2.29, -2.51, -1.27]  seedSD 0.56
+  Deep Sets - XGB tuned20 +both                                -2.35 [-3.52, -1.14]   seeds [-2.31, -2.5, -2.89, -1.7]  seedSD 0.50
+  Deep Sets - MLP +height                                      -2.47 [-2.95, -2.01]   seeds [-2.3, -2.11, -3.39, -2.07]  seedSD 0.62
+  Deep Sets - MLP +both                                        -3.32 [-3.82, -2.81]   seeds [-3.11, -2.27, -4.96, -2.92]  seedSD 1.15
+  Selected set - XGB tuned20 +height                           -2.26 [-3.38, -1.10]   seeds [-2.19, -2.49, -2.53, -1.83]  seedSD 0.32
+  Selected set - MLP +height  (paper's 20% pair with height)   -2.77 [-3.23, -2.32]   seeds [-2.72, -2.31, -3.41, -2.64]  seedSD 0.46
+  Selected set - validation-selected of {XGB tuned20 +height, MLP +height}   -1.83 [-2.58, -1.08]   seeds [-1.75, -1.51, -2.12, -1.92]  seedSD 0.26
+
+D. Tuning effect on XGBoost at 20% (pooled)
+  XGB tuned20 (paper grid) - XGB base                          -1.79 [-2.15, -1.43]   seeds [-1.78, -1.88, -1.76, -1.75]  seedSD 0.06
+  XGB tuned20 - XGB base                                       -2.97 [-3.47, -2.45]   seeds [-3.28, -2.79, -2.97, -2.84]  seedSD 0.22
+  XGB tuned20 +height - XGB base                               -3.23 [-3.75, -2.70]   seeds [-3.41, -3.06, -3.25, -3.21]  seedSD 0.14
+  XGB tuned20 +both - XGB base                                 -2.92 [-3.49, -2.34]   seeds [-2.97, -2.91, -2.96, -2.84]  seedSD 0.06
+  XGB +both - XGB base                                         -0.04 [-0.35, +0.27]   seeds [0.03, -0.46, -0.03, 0.28]  seedSD 0.31
+  XGB +height - XGB base                                       -0.41 [-0.62, -0.21]   seeds [-0.43, -0.54, -0.35, -0.32]  seedSD 0.10
+  XGB +health - XGB base                                       +0.38 [+0.10, +0.67]   seeds [0.06, 0.27, 0.72, 0.47]  seedSD 0.28
+
+E. Change in the gap from 20% to 100% (positive = set-model advantage narrowed; pooled seven maps)
+  Set Transformer - XGB base: change 20% to 100%  [paper: +3.3]   +3.51 [+2.56, +4.46]   seeds [3.72, 2.88, 3.96, 3.48]  seedSD 0.46
+  Set Transformer - XGB tuned at each scale, paper's grid at both   +2.33 [+1.42, +3.24]   seeds [2.65, 1.74, 2.62, 2.32]  seedSD 0.42
+  Set Transformer - XGB tuned at each scale, 20% grid extended to depth 3   +1.16 [+0.25, +2.05]   seeds [1.15, 0.83, 1.41, 1.24]  seedSD 0.24
+  Set Transformer - XGB tuned at each scale, +height           +1.40 [+0.49, +2.29]   seeds [1.54, 1.11, 1.58, 1.35]  seedSD 0.22
+  Set Transformer - MLP +height                                +0.47 [-0.01, +0.94]   seeds [0.46, -0.5, 0.66, 1.24]  seedSD 0.72
+  Deep Sets - XGB base: change 20% to 100%  [paper: +3.3]      +3.43 [+2.47, +4.38]   seeds [3.27, 3.02, 4.05, 3.39]  seedSD 0.44
+  Deep Sets - XGB tuned at each scale, paper's grid at both    +2.25 [+1.35, +3.16]   seeds [2.19, 1.87, 2.71, 2.23]  seedSD 0.35
+  Deep Sets - XGB tuned at each scale, 20% grid extended to depth 3   +1.08 [+0.19, +1.95]   seeds [0.69, 0.96, 1.51, 1.14]  seedSD 0.34
+  Deep Sets - XGB tuned at each scale, +height                 +1.31 [+0.41, +2.19]   seeds [1.08, 1.24, 1.67, 1.26]  seedSD 0.25
+  Deep Sets - MLP +height                                      +0.38 [-0.10, +0.87]   seeds [-0.0, -0.37, 0.76, 1.15]  seedSD 0.69
+  Selected set - XGB tuned +height at each scale               +1.42 [+0.51, +2.34]   seeds [1.16, 1.67, 1.43, 1.43]  seedSD 0.21
+  Selected set - validation-selected of {XGB tuned +height, MLP +height} at each scale   +0.74 [-0.06, +1.54]   seeds [0.38, 0.38, 0.72, 1.45]  seedSD 0.51
+
+E. Same, six maps without Nuke
+  Set Transformer - XGB base: change 20% to 100%  [paper: +3.3]   +3.69 [+2.58, +4.76]   seeds [4.04, 2.67, 4.06, 4.0]  seedSD 0.68
+  Set Transformer - XGB tuned at each scale, paper's grid at both   +2.36 [+1.34, +3.35]   seeds [2.77, 1.38, 2.48, 2.79]  seedSD 0.66
+  Set Transformer - XGB tuned at each scale, 20% grid extended to depth 3   +1.24 [+0.21, +2.25]   seeds [1.23, 0.65, 1.36, 1.72]  seedSD 0.45
+  Set Transformer - XGB tuned at each scale, +height           +1.37 [+0.34, +2.39]   seeds [1.52, 0.77, 1.41, 1.76]  seedSD 0.42
+  Set Transformer - MLP +height                                +0.87 [+0.34, +1.40]   seeds [0.84, -0.41, 1.12, 1.93]  seedSD 0.97
+  Deep Sets - XGB base: change 20% to 100%  [paper: +3.3]      +3.58 [+2.51, +4.64]   seeds [3.15, 3.35, 4.39, 3.44]  seedSD 0.55
+  Deep Sets - XGB tuned at each scale, paper's grid at both    +2.24 [+1.22, +3.24]   seeds [1.88, 2.06, 2.81, 2.23]  seedSD 0.40
+  Deep Sets - XGB tuned at each scale, 20% grid extended to depth 3   +1.13 [+0.11, +2.13]   seeds [0.34, 1.33, 1.69, 1.16]  seedSD 0.57
+  Deep Sets - XGB tuned at each scale, +height                 +1.26 [+0.24, +2.26]   seeds [0.64, 1.45, 1.74, 1.2]  seedSD 0.47
+  Deep Sets - MLP +height                                      +0.76 [+0.24, +1.31]   seeds [-0.05, 0.27, 1.44, 1.37]  seedSD 0.76
+  Selected set - XGB tuned +height at each scale               +1.40 [+0.37, +2.42]   seeds [1.07, 1.44, 1.23, 1.86]  seedSD 0.34
+  Selected set - validation-selected of {XGB tuned +height, MLP +height} at each scale   +0.99 [+0.12, +1.85]   seeds [0.61, 0.36, 0.92, 2.08]  seedSD 0.76
+
+F. Wider XGBoost search at 100% (depth 3 and 4 added)
+  (inputs not available yet)
+
+Validation-selected aggregate per map
+  de_dust2     paper 100%: xgboost | best effort 100%: XGB tuned +height@100 | paper 20%: mlp | best effort 20%: MLP +height@20
+  de_mirage    paper 100%: xgboost | best effort 100%: XGB tuned +height@100 | paper 20%: mlp | best effort 20%: XGB tuned20 +height@20
+  de_inferno   paper 100%: xgboost | best effort 100%: XGB tuned +height@100 | paper 20%: mlp | best effort 20%: XGB tuned20 +height@20
+  de_ancient   paper 100%: xgboost | best effort 100%: XGB tuned +height@100 | paper 20%: mlp | best effort 20%: MLP +height@20
+  de_nuke      paper 100%: xgboost | best effort 100%: XGB tuned +height@100 | paper 20%: mlp | best effort 20%: MLP +height@20
+  de_anubis    paper 100%: mlp | best effort 100%: XGB tuned +height@100 | paper 20%: mlp | best effort 20%: MLP +height@20
+  de_overpass  paper 100%: mlp | best effort 100%: MLP +height@100 | paper 20%: mlp | best effort 20%: MLP +height@20
+
+Four-seed mean test log loss
+  de_dust2: {'XGB base@100': 0.4511, 'XGB +height@100': 0.4507, 'XGB +health@100': 0.4513, 'XGB +both@100': 0.4512, 'MLP +both@100': 0.4526, 'MLP +height@100': 0.4517, 'Deep Sets@100': 0.4504, 'Set Transformer@100': 0.4505, 'MLP@100': 0.4517, 'XGB base@20': 0.46, 'XGB +height@20': 0.4596, 'XGB +health@20': 0.4603, 'XGB +both@20': 0.46, 'MLP +both@20': 0.4586, 'MLP +height@20': 0.4583, 'Deep Sets@20': 0.4558, 'Set Transformer@20': 0.4559, 'XGB tuned@100': 0.4507, 'XGB tuned +both@100': 0.451, 'XGB tuned +height@100': 0.4506, 'XGB tuned20 +height@20': 0.4574, 'XGB tuned20@20': 0.4573, 'XGB tuned20 +both@20': 0.4573, 'XGB tuned20 (paper grid)@20': 0.4583}
+  de_mirage: {'XGB base@100': 0.4488, 'XGB +height@100': 0.4491, 'XGB +health@100': 0.4494, 'XGB +both@100': 0.4492, 'MLP +both@100': 0.4504, 'MLP +height@100': 0.4499, 'Deep Sets@100': 0.4489, 'Set Transformer@100': 0.4486, 'MLP@100': 0.4498, 'XGB base@20': 0.4551, 'XGB +height@20': 0.455, 'XGB +health@20': 0.4551, 'XGB +both@20': 0.4552, 'MLP +both@20': 0.4565, 'MLP +height@20': 0.455, 'Deep Sets@20': 0.4531, 'Set Transformer@20': 0.453, 'XGB tuned@100': 0.4484, 'XGB tuned +both@100': 0.4487, 'XGB tuned +height@100': 0.4483, 'XGB tuned20 +height@20': 0.452, 'XGB tuned20@20': 0.4519, 'XGB tuned20 +both@20': 0.4521, 'XGB tuned20 (paper grid)@20': 0.4536}
+  de_inferno: {'XGB base@100': 0.4605, 'XGB +height@100': 0.4604, 'XGB +health@100': 0.4608, 'XGB +both@100': 0.4608, 'MLP +both@100': 0.4625, 'MLP +height@100': 0.461, 'Deep Sets@100': 0.4585, 'Set Transformer@100': 0.4591, 'MLP@100': 0.4615, 'XGB base@20': 0.4666, 'XGB +height@20': 0.4668, 'XGB +health@20': 0.4674, 'XGB +both@20': 0.4674, 'MLP +both@20': 0.4682, 'MLP +height@20': 0.4667, 'Deep Sets@20': 0.465, 'Set Transformer@20': 0.4631, 'XGB tuned@100': 0.4596, 'XGB tuned +both@100': 0.4598, 'XGB tuned +height@100': 0.4596, 'XGB tuned20 +height@20': 0.4646, 'XGB tuned20@20': 0.465, 'XGB tuned20 +both@20': 0.4656, 'XGB tuned20 (paper grid)@20': 0.4657}
+  de_ancient: {'XGB base@100': 0.4478, 'XGB +height@100': 0.4477, 'XGB +health@100': 0.4482, 'XGB +both@100': 0.4481, 'MLP +both@100': 0.4488, 'MLP +height@100': 0.4489, 'Deep Sets@100': 0.4462, 'Set Transformer@100': 0.4452, 'MLP@100': 0.4483, 'XGB base@20': 0.4584, 'XGB +height@20': 0.4582, 'XGB +health@20': 0.4589, 'XGB +both@20': 0.4586, 'MLP +both@20': 0.4549, 'MLP +height@20': 0.4544, 'Deep Sets@20': 0.4502, 'Set Transformer@20': 0.4509, 'XGB tuned@100': 0.4469, 'XGB tuned +both@100': 0.4473, 'XGB tuned +height@100': 0.4469, 'XGB tuned20 +height@20': 0.4551, 'XGB tuned20@20': 0.455, 'XGB tuned20 +both@20': 0.4559, 'XGB tuned20 (paper grid)@20': 0.456}
+  de_nuke: {'XGB base@100': 0.4517, 'XGB +height@100': 0.4492, 'XGB +health@100': 0.4515, 'XGB +both@100': 0.4492, 'MLP +both@100': 0.4499, 'MLP +height@100': 0.4495, 'Deep Sets@100': 0.4484, 'Set Transformer@100': 0.447, 'MLP@100': 0.4516, 'XGB base@20': 0.4604, 'XGB +height@20': 0.4594, 'XGB +health@20': 0.4608, 'XGB +both@20': 0.4589, 'MLP +both@20': 0.4547, 'MLP +height@20': 0.4541, 'Deep Sets@20': 0.4545, 'Set Transformer@20': 0.4532, 'MLP@20': 0.456, 'XGB tuned@100': 0.451, 'XGB tuned +both@100': 0.4486, 'XGB tuned +height@100': 0.4485, 'XGB tuned20 +height@20': 0.4562, 'XGB tuned20@20': 0.4579, 'XGB tuned20 +both@20': 0.4561, 'XGB tuned20 (paper grid)@20': 0.4594}
+  de_anubis: {'XGB base@100': 0.4491, 'XGB +height@100': 0.4492, 'XGB +health@100': 0.4493, 'XGB +both@100': 0.4495, 'MLP +both@100': 0.447, 'MLP +height@100': 0.447, 'Deep Sets@100': 0.4459, 'Set Transformer@100': 0.4458, 'MLP@100': 0.4465, 'XGB base@20': 0.4611, 'XGB +height@20': 0.4606, 'XGB +health@20': 0.4613, 'XGB +both@20': 0.461, 'MLP +both@20': 0.4541, 'MLP +height@20': 0.4542, 'Deep Sets@20': 0.4513, 'Set Transformer@20': 0.4516, 'XGB tuned@100': 0.4484, 'XGB tuned +both@100': 0.4483, 'XGB tuned +height@100': 0.4484, 'XGB tuned20 +height@20': 0.4574, 'XGB tuned20@20': 0.4569, 'XGB tuned20 +both@20': 0.4577, 'XGB tuned20 (paper grid)@20': 0.4585}
+  de_overpass: {'XGB base@100': 0.4517, 'XGB +height@100': 0.4508, 'XGB +health@100': 0.4516, 'XGB +both@100': 0.4508, 'MLP +both@100': 0.4502, 'MLP +height@100': 0.4504, 'Deep Sets@100': 0.4486, 'Set Transformer@100': 0.4481, 'MLP@100': 0.4506, 'XGB base@20': 0.4628, 'XGB +height@20': 0.4618, 'XGB +health@20': 0.4633, 'XGB +both@20': 0.4634, 'MLP +both@20': 0.4584, 'MLP +height@20': 0.4568, 'Deep Sets@20': 0.4557, 'Set Transformer@20': 0.4541, 'XGB tuned@100': 0.4511, 'XGB tuned +both@100': 0.4509, 'XGB tuned +height@100': 0.4506, 'XGB tuned20 +height@20': 0.4585, 'XGB tuned20@20': 0.459, 'XGB tuned20 +both@20': 0.4591, 'XGB tuned20 (paper grid)@20': 0.4595}

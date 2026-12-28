@@ -1,0 +1,23 @@
+{
+ "what": "The two archives that pack_fits.py makes: the predictions of the aggregate fits of version 1.1, and those of the additional fits that results/v1_2 depends on. members counts the files in an archive, with its README.txt and SHA256SUMS.txt. fits does not count the seven files of the reference models. Unpack each archive inside the folder unpack_inside, which gives the folder under gives.",
+ "archives": [
+  {
+   "file": "cs2rb_v1.1_fits.zip",
+   "bytes": 496496714,
+   "sha256": "847f379741b6c6538cbc2d7403d192685c2e8daf4eb7b95a8aa72f86372aa871",
+   "members": 57,
+   "fits": 504,
+   "unpack_inside": "runs",
+   "gives": "runs/v1_1_fits"
+  },
+  {
+   "file": "cs2rb_v1.2_fits.zip",
+   "bytes": 746604448,
+   "sha256": "57968a0bdbcae21c39c1a2372a4b523e2e457cbd04240029cdf95d9dcc386db1",
+   "members": 706,
+   "fits": 676,
+   "unpack_inside": "runs",
+   "gives": "runs/v1_2_fits"
+  }
+ ]
+}

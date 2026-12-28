@@ -1,0 +1,163 @@
+# Hyphenation points for benchmark/v1_2/build_pdf.py (British and Australian spelling).
+# A word that is not listed is never divided. Add words in lower case, separated by white space, with "-" at each allowed break.
+ab-lated ab-la-tion ab-la-tions ab-sence ab-so-lute ab-stract ac-cessed ac-count ac-count-ing ac-counts ac-cur-acy
+ac-cur-ate ac-know-ledge-ment ac-know-ledge-ments ac-know-ledg-ments ac-tions ad-di-tion ad-di-tional ad-di-tion-ally
+ad-di-tions ad-dress ad-equate ad-justed ad-just-ment ad-opted ad-vance ad-vances ad-vant-age ad-vant-ages af-fected
+af-fects af-fili-ated af-fili-ation af-ter-wards ag-greg-ate ag-greg-ated ag-greg-ates ag-grega-tion agree-ment
+al-gorithm al-gorithms al-low-ance al-tern-at-ive al-tern-at-ively al-though ama-teur am-bigu-ous ana-lysed ana-lyses
+ana-lysis ana-lyst ana-lysts ana-lyt-ical ana-lyt-ics ana-lyz-ing an-not-ated an-nounce-ment an-nulled an-onym-ous
+an-other an-swered an-swer-ing an-ti-cip-ate an-ti-cip-ated any-thing any-where ap-par-ent ap-par-ently ap-pear-ance
+ap-peared ap-pears ap-pendix ap-plica-tion ap-plica-tions ap-plied ap-plies ap-proaches ap-pro-pri-ate ap-prox-im-ate
+ap-prox-im-ately ar-bit-rary ar-chi-tec-tural ar-chi-tec-ture ar-chi-tec-tures ar-chived ar-gu-ment arith-metic
+ar-range-ment ar-ti-facts as-cend-ing as-serted as-ser-tion as-serts as-sess-ment as-sess-ments as-signed as-sign-ment
+as-sign-ments as-sisted as-so-ci-ated as-sump-tion as-sump-tions as-ter-isk asym-metry at-tached at-tack-ing
+at-tend-ing at-ten-tion at-trib-ute at-trib-uted at-trib-utes at-tri-bu-tion audi-ence aud-itor aus-tralian au-thors
+auto-mat-ic-ally avail-ab-il-ity avail-able av-er-age av-er-aged av-er-ages av-er-aging bach-elor back-ground
+base-line base-lines bear-ing be-cause be-comes be-fore-hand be-gin-ning be-ha-viour be-longs bench-mark bench-marks
+bomb-site bomb-sites boost-ing boot-strap border-line bound-ar-ies bound-ary brack-ets break-down break-downs
+bring-ing brit-ish broad-cast broad-casters build-ing bul-lets busi-ness byte-code cal-ib-rated cal-ib-rat-ing
+cal-ib-ra-tion cal-lout cal-louts cap-tion cap-tions cap-ture car-ried car-rier car-ries car-ry-ing cata-log
+cat-egor-ical cat-egor-ies cat-egory cent-ral chal-lenge chan-ging char-ac-ter-istic char-ac-ter-ist-ics char-ac-ters
+check-sums choos-ing chro-no-lo-gical chro-no-lo-gic-ally cita-tion cita-tions clas-si-fica-tion clas-si-fier
+clas-si-fiers clas-sify clean-room clear-est clos-ing coef-fi-cient coef-fi-cients col-lect col-lected col-lec-tion
+col-lec-tions col-lide col-lides com-bina-tion com-bina-tions com-bine com-bined com-bines com-mand com-mands com-ment
+com-mer-cial com-mer-cially com-mit-ted com-mons com-mun-ity com-par-able com-par-at-ive com-par-at-ively com-pare
+com-pared com-pares com-par-ing com-par-ison com-par-is-ons com-peti-tion com-pet-it-ive com-pet-it-ors com-pila-tion
+com-ple-ment-ary com-plete com-pleted com-pletely com-plex-ity com-pon-ent com-pon-ents com-posi-tion com-pre-hens-ive
+com-prises com-pu-ta-tion com-pu-ta-tional com-pute com-puted com-puter com-puters com-put-ing con-cat-en-ated
+con-cen-trate con-cen-trated con-cen-trates con-cen-tra-tion con-cep-tual con-cern con-cerns con-ces-sion con-clude
+con-cluded con-clud-ing con-clu-sion con-clu-sions con-di-tion con-di-tional con-di-tioned con-di-tions con-ducted
+con-fer-ence con-fid-ence con-fid-ent con-fid-ently con-fig-ura-tion con-fig-ura-tions con-fined con-firm
+con-firma-tion con-firm-at-ory con-firmed con-firms con-nec-tion con-nec-tions con-secu-tive con-sequence
+con-sequences con-sequently con-ser-vat-ive con-sid-er-able con-sid-er-ably con-sid-era-tion con-sid-era-tions
+con-sidered con-siders con-sist-ency con-sist-ent con-sist-ently con-sists con-stant con-stants con-sti-tute con-struc-tion
+con-tact con-tain con-tained con-tain-ing con-tains con-tent con-tents con-text con-tinue con-tinu-ous con-tinu-ously
+con-tract con-trac-tions con-tra-dicted con-trary con-trast con-trasts con-trib-ute con-trib-uted con-tri-bu-tion
+con-tri-bu-tions con-trol con-trolled con-trols con-veni-ence con-ven-tion con-ven-tional con-ver-gence con-veys
+con-vo-lu-tional cor-pora-tion cor-rect cor-rected cor-rect-ing cor-rec-tion cor-rec-tions cor-rectly cor-rects
+cor-rela-tion cor-rela-tions cor-res-pond-ence cor-res-pond-ing cor-res-pond-ingly cor-res-ponds cos-metic
+coun-ter-part coun-ter-parts count-ing cov-er-age cov-er-ing cre-ates cre-at-ive cred-ited cred-its cri-teria
+cri-terion cri-ti-cises cur-rent data-base data-bases data-set data-sets de-cem-ber de-cided de-cides de-cision
+de-cisions de-cis-ive de-clare de-crease de-creases de-fault de-faults de-fender de-fenders de-fend-ing de-fens-ible
+de-fi-cit defini-tion defini-tions de-fusal de-fus-als de-grees de-lib-er-ately demon-strate demon-strated
+demon-strates demo-parser de-parts de-par-ture de-par-tures de-pend-ence de-pend-ent de-pend-ing de-pends de-rived
+de-scribe de-scribed de-scribes de-scrib-ing de-scrip-tion de-scrip-tions de-script-ive de-script-ively de-tailed
+de-tails de-tect-able de-tect-ably de-tected de-tec-tion de-term-ine de-term-ined de-term-ines de-term-in-istic
+de-vel-oped de-vel-op-ment de-vel-op-ments de-vi-ation de-vi-ations dia-critic diag-nostic diag-nostics dic-tion-ary
+dif-fer-ence dif-fer-ences dif-fer-ent dif-fer-ently dif-fers dif-fi-cult dif-fi-culties dif-fi-culty di-men-sion
+di-men-sional di-men-sions dir-ec-tion dir-ec-tions dir-ectly dir-ect-ory dis-ad-vant-age dis-agree dis-agree-ment
+dis-agree-ments dis-close dis-closed dis-clos-ure dis-cover dis-cov-ery dis-crep-an-cies dis-crep-ancy dis-cuss
+dis-cusses dis-cuss-ing dis-cus-sion dis-cus-sions dis-plays dis-tance dis-tances dis-tinct dis-tin-guish
+dis-tin-guish-able dis-tin-guish-ably dis-tin-guished dis-tin-guishes dis-trib-uted dis-tri-bu-tion dis-tri-bu-tions
+di-vided docu-ment docu-menta-tion docu-mented docu-ments dorais-wamy down-load drop-ping du-plic-ate du-plic-ated
+du-plic-ates dy-nam-ics easi-est eco-nomic eco-nom-ic-ally eco-nom-ics eco-nomy edit-ing ed-it-or-ial ef-fect-ive
+ef-fect-ively ef-fects ef-fi-ciency ef-fi-cient ele-ment ele-ments eli-gib-il-ity eli-gible elim-in-ated
+elim-in-at-ing elim-ina-tion else-where em-bed-ding em-bed-dings em-pir-ical en-cod-ings en-cour-ages en-dorsed
+en-gage-ment en-gin-eered en-larged en-semble en-sembles en-tirely en-tit-ies en-vir-on-ment en-vir-on-ments equal-ity
+equip-ment equi-val-ence equi-val-ent es-sen-tial es-tab-lish es-tab-lished es-tab-lishes es-tab-lish-ing esti-mand
+esti-mands es-tim-ate es-tim-ated es-tim-ates es-tim-at-ing es-tima-tion es-tim-ator evalu-ate evalu-ated evalu-ates
+evalu-at-ing evalu-ation evalu-ations every-thing every-where evid-ence ex-actly ex-am-ina-tion ex-amined ex-am-ines
+ex-ample ex-amples ex-cep-tion ex-cep-tions ex-clude ex-cluded ex-cludes ex-clud-ing ex-clu-sion ex-clu-sions
+exe-cu-tion ex-ist-ing ex-pecta-tion ex-pected ex-pects ex-pens-ive ex-peri-ment ex-peri-mental ex-peri-ments ex-plain
+ex-plained ex-plain-ing ex-plains ex-plana-tion ex-plana-tions ex-plan-at-ory ex-pli-cit ex-pli-citly ex-plode
+ex-ploded ex-plodes ex-plod-ing ex-plora-tion ex-plor-at-ory ex-plo-sion ex-ported ex-porter ex-tended ex-tends ex-ten-sion
+ex-ten-sions ex-tens-ive ex-ternal ex-tern-ally ex-tract ex-trac-tion fail-ure fam-il-ies fa-vours feas-ible fea-ture
+fea-tures feb-ru-ary fif-tieth fig-ures fi-nal-ised find-ing find-ings fin-ished fit-ting five-fold flat-ter-ing
+fol-lowed fol-low-ing fol-lows for-bids fore-cast fore-caster fore-cast-ing fore-casts forma-tion for-mula for-ward
+frac-tion frame-work fram-ing free-dom fre-quency fre-quently func-tion func-tions fun-da-mental fur-ther fur-thest
+gain-ing gen-eral gen-er-al-isa-tion gen-er-al-ise gen-er-al-ity gen-er-ate gen-er-ated gen-era-tion gen-er-at-ive
+gen-er-ator geo-metry gradi-ent graph-ical gren-ade gren-ades han-di-cap hap-pened head-ings head-line heat-map
+help-ful het-ero-gen-eous his-to-gram his-tor-ical his-tory hold-ing hold-out hold-outs ho-ri-zontal ho-ri-zont-ally
+how-ever hyper-para-meter hyper-para-meters hy-po-theses hy-po-thesis iden-tical iden-ti-fica-tion iden-ti-fied
+iden-ti-fiers iden-ti-fies iden-tify iden-tity ig-nored ig-nores ig-nor-ing il-lus-trates il-lus-tra-tion im-me-di-ate
+im-me-di-ately im-ple-menta-tion im-ple-menta-tions im-ple-mented im-plica-tion im-plica-tions im-pli-cit im-port-ance
+im-port-ant im-pre-cise im-prove im-proved im-prove-ment im-prove-ments im-proves in-clude in-cluded in-cludes
+in-clud-ing in-clu-sion in-com-plete in-con-sist-ent in-crease in-creased in-creases in-creas-ing in-creas-ingly
+in-de-pend-ent in-de-pend-ently in-dic-ates in-dica-tion in-dic-ator in-dic-at-ors in-dis-tin-guish-able in-di-vidual
+in-di-vidu-ally in-fer-ence in-ferred in-flu-ence in-flu-enced in-flu-ences in-forma-tion in-form-at-ive
+in-fra-struc-ture in-her-ent ini-tial ini-tially in-ser-tion in-spect in-stance in-stances in-stead in-struc-tion
+in-struc-tions in-suf-fi-cient in-teger in-tegers in-teg-ra-tion in-tended in-ten-tion in-ter-ac-tion in-ter-ac-tions
+in-terest in-ter-est-ing in-ternal in-ter-na-tional in-ter-pret in-ter-pretable in-ter-preta-tion in-ter-preta-tions
+in-ter-val in-ter-vals in-tro-duced in-tro-duc-tion in-vari-ance in-vari-ant in-vent-ory in-vest-iga-tion ir-regu-lar isol-ated
+it-era-tion it-era-tions jack-knife janu-ary join-ing judge-ment jus-tify keep-ing kin-emat-ics know-ledge la-belled
+lan-guage lan-guages lead-ing leak-age learn-ing leav-ing le-gends legib-il-ity let-ter-ing let-ting lib-rary li-cence
+li-cences li-cense li-censed like-li-hood like-wise lim-ita-tion lim-ita-tions list-ing lit-eral lit-er-at-ure
+load-ing loc-ally loc-ates loca-tion loca-tions log-ar-ithm log-ar-ithms lo-gistic look-ing lower-ing ma-chine
+mag-nitude mag-nitudes main-tain main-tained ma-jor-ity man-age-ment mani-fest mar-ginal mar-gin-ally mark-down
+mask-ing match-ing ma-ter-ial ma-teri-als mat-tered mat-ters max-imum mean-ing mean-ing-ful meas-ure meas-ured
+meas-ure-ment meas-ure-ments meas-ures mech-an-ism mech-an-isms meet-ing men-tion men-tioned men-tions meta-data
+meth-odo-lo-gical meth-odo-logy meth-ods met-rics mil-lion mil-lions mini-batch mini-batches min-imal min-imum
+mis-fire mis-labelled mis-lead miss-ing mis-states mix-ture mod-el-ing mod-el-ling mod-er-ate modi-fica-tion mod-ules
+mo-ments mono-tonic mor-stat-ter mo-tiv-ate mo-tiv-ated move-ment move-ments multi-layer mul-tiple mul-ti-pli-city
+mul-ti-plied nar-rowed nar-rower nar-row-ing nar-rowly nar-rows nat-ural ne-ces-sar-ily ne-ces-sary neg-at-ive
+neigh-bour-ing net-work net-works norm-al-isa-tion norm-al-ised no-ti-fied no-vem-ber num-ber-ing num-bers nu-meric
+nu-mer-ical nu-mer-ic-ally ob-ject-ive ob-jects ob-ser-va-tion ob-ser-va-tions ob-served ob-tained oc-ca-sional oc-curred
+oc-to-ber of-fens-ive of-fi-cial omis-sion omit-ted open-ing op-er-at-ing op-era-tion op-era-tional op-pon-ent
+op-pon-ents op-por-tun-ity op-pos-ite op-timal op-tim-isa-tion op-tim-ised op-tim-iser op-tional op-tion-ally op-tions
+or-der-ing or-din-ary or-gan-isa-tion or-gan-iser ori-ginal ori-gin-ally oth-er-wise out-come out-comes out-look out-num-ber
+out-per-formed out-puts out-side out-sider over-es-tim-ate over-fit-ted over-fit-ting over-lap over-lap-ping over-pass
+over-ride over-state over-stated over-states over-time over-view over-write over-writ-ing pack-age pair-ing pair-ings
+para-graph para-graphs par-al-lel para-meter para-meters para-met-ric par-quet pars-ing par-tially par-ti-cip-ate
+par-ticu-lar par-ticu-larly par-ti-tion par-ti-tions pas-sage pa-tience pat-tern pat-terns pen-al-ties pen-alty
+per-cent-age per-cent-ages per-cent-ile per-cent-iles percep-tron per-fectly per-form-ance per-form-ances per-haps
+peri-ods per-man-ent per-man-ently per-mis-sion per-muta-tion per-muta-tions per-muted per-sist-ent per-spect-ive
+phys-ical place-holder place-holders place-ment plant-ing plat-form plat-forms plaus-ible plaus-ibly play-ers plot-ted
+pool-ing popu-la-tion por-tion posi-tion pos-i-tional posi-tioned pos-i-tion-ing posi-tions pos-it-ive pos-it-ives
+pos-sib-il-ity pos-sible pos-sibly po-ten-tial po-ten-tially prac-tical prac-tic-ally prac-tice pre-ced-ent pre-cedes
+pre-ced-ing pre-cise pre-cisely pre-ci-sion pre-de-cessor pre-dict pre-dicted pre-dict-ing pre-dic-tion pre-dic-tions
+pre-dict-ive pre-dictor pre-dict-ors pre-dicts pref-er-ence pre-ferred pre-lim-in-ary pre-para-tion pre-pared
+pre-print pre-pro-cessing pres-ence presenta-tion pre-vent pre-vi-ous pre-vi-ously prin-ciple print-ing pri-or-ity
+pri-vacy prob-ab-il-istic prob-ab-il-it-ies prob-ab-il-ity prob-ably pro-ced-ure pro-ced-ures pro-ceed-ings pro-cess
+pro-cessed pro-cesses pro-cessing pro-duce pro-duced pro-duces pro-duc-tion pro-fes-sional pro-fes-sion-als pro-file
+pro-gramme pro-gram-ming pro-gress pro-ject pro-jec-tion prom-in-ent prom-ises prom-ising prop-erly prop-er-ties
+prop-erty pro-por-tion pro-por-tional pro-por-tion-ally pro-por-tions pro-posal pro-posed pro-spect-ive
+pro-spect-ively pro-tec-tion pro-tocol pro-to-cols pro-to-type proven-ance pub-lica-tion pub-lica-tions pub-licly
+pub-lish pub-lished pub-lish-ing pur-pose quad-rat-ure quali-fica-tion quali-fier quali-fiers qual-ify qual-ity
+quant-ile quant-iles quant-ity ques-tion ques-tions quot-ing ran-dom-ised ran-domly rank-ing ravan-bakhsh read-able
+read-ing re-analyses re-analysis reas-on-able reas-on-ably re-build re-build-ing re-builds re-built re-ceive re-ceived re-ceives
+re-cently re-clas-si-fied re-cog-nise re-cog-nised re-cog-nising re-com-menda-tion re-com-mended re-com-pute
+re-com-puted re-com-putes re-corded re-cord-ing re-cord-ings re-cords re-cover re-curs-ive re-dis-trib-uted
+re-dis-tri-bu-tion re-drawn re-duced re-duces re-duc-tion ref-er-ence ref-er-ences re-fined re-fitted re-fitting
+re-flect re-flects re-freshed re-gard-ing re-gard-less re-gen-er-ate re-gen-er-ated re-gen-er-ates re-gional re-gister
+re-gistered re-gis-tra-tion re-gres-sion re-gres-sions regu-lar-isa-tion regu-lar-ised reim-plement reimple-ments
+re-lated re-la-tion re-la-tion-ship re-la-tion-ships rel-at-ive rel-at-ively re-lease re-leased re-leases rel-ev-ant
+re-li-ab-il-ity re-li-able re-li-ably re-load-ing re-mainder re-mained re-main-ing re-mains re-marks re-moval
+re-movals re-moved re-moves re-moving re-paired re-pairs re-peated re-peatedly re-peat-ing re-peats re-pe-ti-tion
+re-place re-placed re-place-ment re-pla-cing re-played rep-lic-ated rep-lic-ates rep-lica-tion re-ported re-port-ing
+re-ports re-pos-it-ory rep-res-ent rep-res-enta-tion rep-res-enta-tions rep-res-ent-at-ive rep-res-ented rep-res-ents
+re-pro-duce re-pro-duced re-pro-duces re-pro-du-cib-il-ity re-pro-du-cible re-pro-du-cing re-pro-duc-tion re-quest
+re-quests re-quire re-quired re-quire-ment re-quire-ments re-quires re-run-ning resam-ple resam-pled resam-ples
+resam-pling re-search re-searcher re-semble re-sembles re-serve re-served re-shuffled re-sid-ual re-sid-uals
+res-olu-tion re-solved resolv-ing re-source re-spect re-spect-ive re-spect-ively re-spond re-sponse re-spons-ible
+re-starts re-store re-stored re-stricted re-stric-tion re-stric-tions re-stricts result-ing re-tained ret-ro-spect-ive
+re-tuned re-turned re-turns re-veals re-versed re-verses re-vers-ing re-viewed re-view-ing re-views re-vised re-vises
+re-vi-sion re-weighted re-write ro-bust-ness ro-ta-tion round-ing run-ning salakhut-dinov sa-li-nas samp-ling
+sat-is-fact-ory sat-is-fied satter-thwaite scaf-fold scal-able scal-ing scen-ario sched-ule sched-ul-ing sci-entific
+scor-ing screen-ing sec-ond-ary sec-tion sec-tions se-lected se-lect-ing se-lec-tion se-lects semi-colons sens-it-ive
+sens-it-iv-ity sen-tence sen-tences sep-ar-ate sep-ar-ated sep-ar-ately sep-ar-ates sep-ara-tion sep-tem-ber se-quence
+se-quences se-quen-tial set-ting set-tings sev-eral shal-lower shal-low-est shap-ley shrink-ing sig-ni-fic-ance
+sig-ni-fic-ant sig-ni-fic-antly sim-ilar sim-il-ar-ity sim-il-arly sim-pler sim-pli-city simu-la-tion situ-ation
+situ-ations slight-ly small-er small-est snap-shot soft-ware solu-tion some-times some-what span-ning spa-tial speak-ing
+spe-cific spe-cific-ally spe-cifica-tion spe-cified sta-bil-ity stand-ard stand-ard-isa-tion stand-ard-ised stand-ing
+start-ing state-ment state-ments sta-tion-ary stat-istic stat-ist-ical stat-ist-ic-ally stat-ist-ics stead-ily
+stop-ping stra-tegic strong-er struc-tural struc-ture struc-tures stud-ied stud-ies sub-ject sub-mit-ted sub-mit-ting
+sub-sample sub-sampled sub-samples sub-sampling sub-sequent sub-sequently sub-sets sub-stance sub-stan-tial
+sub-stan-tially suc-cess-ful suc-cess-ive suf-fi-cient suf-fi-ciently sug-gested sug-ges-tion sug-gests sum-mar-ies
+sum-mar-ise sum-mar-ised sum-mar-ises sum-mary su-per-sede su-per-seded su-per-sedes sup-ple-ment sup-ple-ment-ary
+sup-plied sup-plies sup-port sup-ported sup-port-ing sup-ports sup-pose sur-face sur-pris-ing sur-round-ing sur-vive
+sur-vives sur-viv-ing sym-metry syn-thetic sys-tem-atic sys-tem-at-ic-ally sys-tems tac-tics team-mates tech-nical
+tech-nique tech-niques tem-plate tem-poral tend-ency ter-minal test-ing them-selves the-or-et-ical there-fore
+thou-sand thou-sands thresh-old thresh-olds through-out time-line time-lines time-stamp time-stamps to-gether tol-er-ance
+touch-ing tour-na-ment tour-na-ments track-ing trail-ing train-ing tra-ject-or-ies tra-ject-ory trans-forma-tion
+trans-forma-tions trans-former trans-formers trans-ition trans-par-ent treat-ing treat-ment type-set type-set-ting
+typ-ical typ-ic-ally ul-ti-mately un-af-fected un-avail-able un-biased un-cer-tain un-cer-tain-ties un-cer-tainty
+un-changed un-com-pressed un-con-firmed un-de-cided un-defined un-der-es-tim-ate un-der-lie un-der-ly-ing
+un-der-stand-ing un-der-stated un-der-states un-dis-closed un-docu-mented un-ed-ited un-equal un-ex-pected
+un-for-tu-nately uni-form uni-ver-sity un-known un-likely un-marked un-masked un-matched un-modi-fied un-ordered un-packed
+un-planned un-planted un-pub-lished un-ranked un-re-lated un-re-leased un-scored un-screened un-tested un-touched
+un-tracked un-tuned un-usual up-dated up-dates up-grade up-loaded use-fully util-ity valid-ated valid-ation valu-able
+valu-ing vari-ab-il-ity vari-able vari-ables vari-ance vari-ances vari-ant vari-ation vari-ations vec-tors
+ve-lo-cit-ies ve-lo-city ver-dict veri-fica-tion veri-fied ver-sion ver-sions ver-tical ver-tic-ally view-point
+vis-ible visu-al-isa-tion volat-ile warn-ing weak-ened weak-ness weak-nesses weigh-ing weight-ed weight-ing wel-come when-ever
+which-ever widen-ing wide-spread will-ing win-dows with-drawn with-draws with-drew word-ing work-flow work-ing
+work-shop writ-ing writ-ten xeno-poulos yard-stick

@@ -1,0 +1,957 @@
+{
+ "note": "Post hoc: added in version 1.2 after the holdout results were known. Not part of PROTOCOL_v1.1.md. Definitions in benchmark/v1_2/data_facts.py.",
+ "checked_recordings": {
+  "recordings": 48,
+  "rounds": 1010,
+  "checked": 962,
+  "unchecked": 48,
+  "unchecked_first_rounds": 17,
+  "unchecked_starts_after_freeze_end": 8,
+  "unchecked_equipment_missing": 8,
+  "unchecked_either": 8,
+  "unchecked_either_and_first_round": 8,
+  "checked_starts_after_freeze_end": 0,
+  "checked_equipment_missing": 0
+ },
+ "export_end_after_decision": {
+  "unit": "seconds, last_exported_tick minus resolution_tick",
+  "all_checked_rounds": {
+   "n": 962,
+   "mean": 4.032614345114345,
+   "median": 3.609375,
+   "p5": -0.6695312499999998,
+   "p95": 6.953125,
+   "min": -114.21875,
+   "max": 95.59375,
+   "below_zero": 56
+  },
+  "last_round_of_the_recording": {
+   "n": 45,
+   "mean": -2.6510416666666665,
+   "median": -2.90625,
+   "p5": -4.48125,
+   "p95": -0.5500000000000003,
+   "min": -4.578125,
+   "max": -0.25,
+   "below_zero": 45
+  },
+  "other_rounds": {
+   "n": 917,
+   "mean": 4.360601826608506,
+   "median": 3.75,
+   "p5": 0.45000000000000007,
+   "p95": 6.971874999999999,
+   "min": -114.21875,
+   "max": 95.59375,
+   "below_zero": 11
+  },
+  "other_rounds_not_cut_short": {
+   "n": 913,
+   "mean": 4.545779709748083,
+   "median": 3.75,
+   "p5": 0.47187500000000004,
+   "p95": 6.975,
+   "min": -1.53125,
+   "max": 95.59375,
+   "below_zero": 7
+  },
+  "more_than_10_s_after_the_decision": {
+   "rounds": 39,
+   "by_round_num": {
+    "12": 25,
+    "13": 1,
+    "24": 3,
+    "27": 4,
+    "30": 2,
+    "33": 2,
+    "36": 1,
+    "39": 1
+   }
+  }
+ },
+ "explosions": {
+  "exploded_rounds": 192,
+  "plant_to_explosion_s": {
+   "n": 192,
+   "mean": 41.0,
+   "median": 41.0,
+   "p5": 41.0,
+   "p95": 41.0,
+   "min": 41.0,
+   "max": 41.0
+  },
+  "live_states": 16747,
+  "live_states_kept": 16730,
+  "live_states_removed": {
+   "states": 17,
+   "rounds": 17,
+   "in_exploded_rounds": 17,
+   "with_plant_flag_in_the_export": 17,
+   "seconds_after_plant": {
+    "n": 17,
+    "mean": 40.72702205882353,
+    "median": 40.765625,
+    "p5": 40.3625,
+    "p95": 40.959375,
+    "min": 40.1875,
+    "max": 40.984375
+   },
+   "time_since_plant_s": {
+    "n": 17,
+    "mean": 40.311764705882354,
+    "median": 40.3,
+    "p5": 40.08,
+    "p95": 40.6,
+    "min": 40.0,
+    "max": 40.6
+   },
+   "seconds_before_explosion": {
+    "n": 17,
+    "mean": 0.27297794117647056,
+    "median": 0.234375,
+    "p5": 0.040625,
+    "p95": 0.6374999999999998,
+    "min": 0.015625,
+    "max": 0.8125
+   }
+  },
+  "live_states_kept_at_least_40_s_after_plant": 26,
+  "time_since_plant_s_of_these_kept_states": {
+   "n": 26,
+   "mean": 39.61538461538461,
+   "median": 39.7,
+   "p5": 39.15,
+   "p95": 39.9,
+   "min": 39.0,
+   "max": 39.9
+  },
+  "note": "The eligibility rule removes a state once time_since_plant is 40 s or more. This column runs about 0.6 s behind the plant tick, so live states at least 40 s after the tick can be kept. All removed live states have the plant flag and a time_since_plant of 40 s or more, and they lie in exploded rounds. No live state with a time_since_plant of 40 s or more is kept."
+ },
+ "export_end_after_stored_plant": {
+  "exploded_rounds_with_stored_plant_tick": 6093,
+  "export_ends_before_the_explosion": 126,
+  "share": 0.0206794682422452,
+  "of_which_recording_cut_short": 83,
+  "of_which_last_round_of_the_recording": 27,
+  "of_which_neither": 16,
+  "seconds_after_plant": {
+   "n": 6093,
+   "mean": 44.15669107992779,
+   "median": 44.359375,
+   "p5": 41.265625,
+   "p95": 47.506249999999994,
+   "min": -2.125,
+   "max": 155.6875
+  }
+ },
+ "time_since_plant": {
+  "unit": "seconds, time_since_plant minus (tick - plant tick) / 64, corpus states with planted = 1",
+  "against_stored_timestamps": {
+   "rounds": 17240,
+   "states": 103253,
+   "error_s": {
+    "n": 103253,
+    "mean": -0.5660728061241214,
+    "median": -0.5687499046325684,
+    "p5": -1.0218753814697266,
+    "p95": -0.11874961853027344,
+    "min": -2.7375001907348633,
+    "max": 31.221875190734863
+   },
+   "share_too_low": 0.9999225204110292,
+   "share_within_1_s": 0.9285250791744549
+  },
+  "against_raw_recordings": {
+   "rounds": 466,
+   "states": 2873,
+   "error_s": {
+    "n": 2873,
+    "mean": -0.5810291946032842,
+    "median": -0.5843750238418579,
+    "p5": -1.018750074505806,
+    "p95": -0.13749980926513672,
+    "min": -1.1062507629394531,
+    "max": -0.034374237060546875
+   },
+   "share_too_low": 1.0,
+   "share_within_1_s": 0.9282979463974939
+  }
+ },
+ "partition_roles": {
+  "matches": 5725,
+  "matches_with_different_roles_on_different_maps": 493,
+  "train_and_validation": 268,
+  "train_and_test": 17,
+  "validation_and_test": 226,
+  "all_three": 9
+ },
+ "refit_agreement": {
+  "unit": "x 10^-3 log loss, set model minus aggregate model, pooled over maps",
+  "test": {
+   "selected pair": {
+    "s0.2": {
+     "published_v1.0": -2.3316380652332733,
+     "refit_v1.1": -2.345069847367492,
+     "difference": -0.013431782134218473
+    },
+    "s0.5": {
+     "published_v1.0": -2.250522585315459,
+     "refit_v1.1": -2.2963650182832676,
+     "difference": -0.045842432967808655
+    },
+    "s1": {
+     "published_v1.0": -1.7418398417321614,
+     "refit_v1.1": -1.7516856308787467,
+     "difference": -0.009845789146585293
+    },
+    "change": {
+     "published_v1.0": 0.5897982235012103,
+     "refit_v1.1": 0.5933842164887307,
+     "difference": 0.003585992987520492
+    }
+   },
+   "deepsets-xgboost": {
+    "s0.2": {
+     "published_v1.0": -5.00352042718178,
+     "refit_v1.1": -5.155122879621583,
+     "difference": -0.15160245243980341
+    },
+    "s0.5": {
+     "published_v1.0": -2.387092049861333,
+     "refit_v1.1": -2.5168749408109,
+     "difference": -0.12978289094956708
+    },
+    "s1": {
+     "published_v1.0": -1.7367750403694593,
+     "refit_v1.1": -1.7250546101565372,
+     "difference": 0.011720430212922128
+    },
+    "change": {
+     "published_v1.0": 3.2667453868124188,
+     "refit_v1.1": 3.430068269465106,
+     "difference": 0.16332288265268735
+    }
+   },
+   "deepsets-mlp": {
+    "s0.2": {
+     "published_v1.0": -1.871975637873373,
+     "refit_v1.1": -1.8854074200075979,
+     "difference": -0.013431782134224912
+    },
+    "s0.5": {
+     "published_v1.0": -1.3687062532841279,
+     "refit_v1.1": -1.3666446433919186,
+     "difference": 0.0020616098922092707
+    },
+    "s1": {
+     "published_v1.0": -1.88777791496642,
+     "refit_v1.1": -1.9242322447580273,
+     "difference": -0.03645432979160734
+    },
+    "change": {
+     "published_v1.0": -0.015802277093021254,
+     "refit_v1.1": -0.038824824750504056,
+     "difference": -0.0230225476574828
+    }
+   },
+   "settransformer-xgboost": {
+    "s0.2": {
+     "published_v1.0": -5.445420357024925,
+     "refit_v1.1": -5.597022809464606,
+     "difference": -0.15160245243968173
+    },
+    "s0.5": {
+     "published_v1.0": -3.1397194726047437,
+     "refit_v1.1": -3.269502363554377,
+     "difference": -0.12978289094963325
+    },
+    "s1": {
+     "published_v1.0": -2.0969436122301417,
+     "refit_v1.1": -2.085223182017213,
+     "difference": 0.01172043021292879
+    },
+    "change": {
+     "published_v1.0": 3.3484767447947217,
+     "refit_v1.1": 3.5117996274475103,
+     "difference": 0.1633228826527886
+    }
+   },
+   "settransformer-mlp": {
+    "s0.2": {
+     "published_v1.0": -2.313875567716447,
+     "refit_v1.1": -2.327307349850775,
+     "difference": -0.013431782134327719
+    },
+    "s0.5": {
+     "published_v1.0": -2.121333676027551,
+     "refit_v1.1": -2.1192720661354865,
+     "difference": 0.0020616098920647197
+    },
+    "s1": {
+     "published_v1.0": -2.247946486827158,
+     "refit_v1.1": -2.284400816618832,
+     "difference": -0.036454329791673956
+    },
+    "change": {
+     "published_v1.0": 0.06592908088933372,
+     "refit_v1.1": 0.04290653323186967,
+     "difference": -0.023022547657464046
+    }
+   }
+  },
+  "test_largest_absolute_difference": {
+   "selected_pair": {
+    "single_scale": 0.045842432967808655,
+    "change": 0.003585992987520492
+   },
+   "pairs_against_mlp": {
+    "single_scale": 0.036454329791673956,
+    "change": 0.0230225476574828
+   },
+   "pairs_against_xgboost": {
+    "single_scale": 0.15160245243980341,
+    "change": 0.1633228826527886
+   }
+  },
+  "holdout": {
+   "selected pair": {
+    "s0.2": {
+     "published_v1.0": -1.7994593327133563,
+     "refit_v1.1": -1.82469656506509,
+     "difference": -0.025237232351733585
+    },
+    "s0.5": {
+     "published_v1.0": -2.3932214622033006,
+     "refit_v1.1": -2.398997214845322,
+     "difference": -0.005775752642021459
+    },
+    "s1": {
+     "published_v1.0": -1.7291600133094178,
+     "refit_v1.1": -1.7143921816028391,
+     "difference": 0.014767831706578693
+    },
+    "change": {
+     "published_v1.0": 0.0702993194040022,
+     "refit_v1.1": 0.11030438346225097,
+     "difference": 0.04000506405824876
+    }
+   }
+  }
+ },
+ "plant_records": {
+  "source": "evidence/plant_records.parquet, rules in benchmark/v1_2/export_plant_records.py",
+  "agreement": {
+   "with_stored_timestamps": {
+    "rounds": 34431,
+    "rounds_with_stored_plant_tick": 18608,
+    "of_which_without_stored_plant_time": 139,
+    "of_which_no_stored_end_of_freeze_time": 132,
+    "of_which_plant_event_before_the_end_of_freeze_time": 7,
+    "differences": 0
+   },
+   "with_raw_recordings": {
+    "note": "evidence/canary_rounds.parquet holds plants before the decision only. A plant just after the decision is in the round record alone.",
+    "rounds": 962,
+    "rounds_with_raw_plant": 488,
+    "raw_plant_not_in_the_record": 0,
+    "recorded_plant_without_raw_plant": 18,
+    "recorded_plant_without_raw_plant_by_ending": {
+     "ct_killed": 17,
+     "time_ran_out": 1
+    }
+   }
+  },
+  "recording_cut_short_against_raw_recordings": {
+   "note": "pause_ticks_before_resolution in evidence/canary_rounds.parquet counts the ticks before the decision on which a timeout or pause flag is set. The parser drops these ticks from the position files.",
+   "checked_rounds": 962,
+   "marked_as_cut_short": 4,
+   "with_pause_ticks_before_the_decision": 4,
+   "both": 4,
+   "marked_rounds": [
+    {
+     "demo_id": 9545,
+     "round_num": 11,
+     "win_reason": "ct_killed",
+     "pause_ticks_before_the_decision": 1028,
+     "last_exported_tick_after_the_decision_s": -17.859375
+    },
+    {
+     "demo_id": 9902,
+     "round_num": 6,
+     "win_reason": "ct_killed",
+     "pause_ticks_before_the_decision": 59,
+     "last_exported_tick_after_the_decision_s": -1.34375
+    },
+    {
+     "demo_id": 9907,
+     "round_num": 5,
+     "win_reason": "bomb_defused",
+     "pause_ticks_before_the_decision": 1024,
+     "last_exported_tick_after_the_decision_s": -18.203125
+    },
+    {
+     "demo_id": 14196,
+     "round_num": 9,
+     "win_reason": "time_ran_out",
+     "pause_ticks_before_the_decision": 7293,
+     "last_exported_tick_after_the_decision_s": -114.21875
+    }
+   ]
+  },
+  "corpus": {
+   "rounds": 273053,
+   "first_rounds": 12721,
+   "plant_recorded": {
+    "rounds": 146905,
+    "first_rounds": 7767,
+    "later_rounds": 139138
+   },
+   "plant_time_missing": {
+    "rounds": 957,
+    "first_rounds": 912,
+    "later_rounds": 45,
+    "with_plant_flag": 0,
+    "equipment_missing": 921,
+    "starts_after_freeze_end": 912,
+    "first_rounds_equipment_missing": 912,
+    "first_rounds_starts_after_freeze_end": 911,
+    "with_equipment_record": {
+     "rounds": 36,
+     "first_rounds": 0,
+     "later_rounds": 36,
+     "by_ending": {
+      "bomb_defused": 4,
+      "bomb_exploded": 5,
+      "ct_killed": 17,
+      "t_killed": 8,
+      "time_ran_out": 2
+     }
+    },
+    "share_of_planted_rounds": 0.006514414077124673,
+    "share_of_planted_first_rounds": 0.11741985322518347,
+    "states": 13961,
+    "by_ending": {
+     "bomb_defused": 259,
+     "bomb_exploded": 137,
+     "ct_killed": 550,
+     "t_killed": 8,
+     "time_ran_out": 3
+    }
+   },
+   "equipment_missing": {
+    "rounds": 1632,
+    "first_rounds": 1607,
+    "later_rounds": 25,
+    "plant_recorded": 921,
+    "plant_time_missing": 921,
+    "with_plant_flag": 0
+   },
+   "starts_after_freeze_end": {
+    "rounds": 1612,
+    "first_rounds": 1609,
+    "later_rounds": 3,
+    "plant_recorded": 914,
+    "plant_time_missing": 912,
+    "with_plant_flag": 1
+   },
+   "export_ends_before_plant": {
+    "rounds": 4483,
+    "by_ending": {
+     "bomb_defused": 15,
+     "bomb_exploded": 31,
+     "ct_killed": 4347,
+     "time_ran_out": 90
+    }
+   },
+   "bomb_ended_rounds_without_plant_flag": {
+    "rounds": 635,
+    "first_rounds": 385,
+    "later_rounds": 250,
+    "by_cause": {
+     "plant_time_missing": {
+      "rounds": 396,
+      "first_rounds": 380,
+      "later_rounds": 16,
+      "equipment_missing": 387,
+      "starts_after_freeze_end": 381,
+      "first_rounds_equipment_missing": 380,
+      "first_rounds_starts_after_freeze_end": 380
+     },
+     "recording_cut_short": {
+      "rounds": 231,
+      "first_rounds": 3,
+      "later_rounds": 228,
+      "no_plant_in_the_record": 185,
+      "export_ends_before_the_recorded_plant": 46
+     },
+     "other": {
+      "rounds": 8,
+      "first_rounds": 2,
+      "later_rounds": 6,
+      "no_plant_in_the_record": 7,
+      "export_reaches_past_the_recorded_plant": 1
+     }
+    }
+   },
+   "recording_cut_short": {
+    "rounds": 1833,
+    "first_rounds": 51,
+    "later_rounds": 1782,
+    "share_of_rounds": 0.006712982461280411,
+    "recordings": 1640,
+    "states": 27508,
+    "share_of_states": 0.005768104904524738,
+    "by_ending": {
+     "bomb_defused": 74,
+     "bomb_exploded": 784,
+     "ct_killed": 366,
+     "t_killed": 408,
+     "time_ran_out": 201
+    }
+   }
+  },
+  "train": {
+   "rounds": 191052,
+   "first_rounds": 8904,
+   "plant_recorded": {
+    "rounds": 103274,
+    "first_rounds": 5449,
+    "later_rounds": 97825
+   },
+   "plant_time_missing": {
+    "rounds": 610,
+    "first_rounds": 582,
+    "later_rounds": 28,
+    "with_plant_flag": 0,
+    "equipment_missing": 589,
+    "starts_after_freeze_end": 582,
+    "first_rounds_equipment_missing": 582,
+    "first_rounds_starts_after_freeze_end": 581,
+    "with_equipment_record": {
+     "rounds": 21,
+     "first_rounds": 0,
+     "later_rounds": 21,
+     "by_ending": {
+      "bomb_defused": 2,
+      "bomb_exploded": 4,
+      "ct_killed": 9,
+      "t_killed": 5,
+      "time_ran_out": 1
+     }
+    },
+    "share_of_planted_rounds": 0.005906617348025641,
+    "share_of_planted_first_rounds": 0.1068085887318774,
+    "states": 8880,
+    "by_ending": {
+     "bomb_defused": 174,
+     "bomb_exploded": 83,
+     "ct_killed": 347,
+     "t_killed": 5,
+     "time_ran_out": 1
+    }
+   },
+   "equipment_missing": {
+    "rounds": 1028,
+    "first_rounds": 1014,
+    "later_rounds": 14,
+    "plant_recorded": 589,
+    "plant_time_missing": 589,
+    "with_plant_flag": 0
+   },
+   "starts_after_freeze_end": {
+    "rounds": 1018,
+    "first_rounds": 1016,
+    "later_rounds": 2,
+    "plant_recorded": 584,
+    "plant_time_missing": 582,
+    "with_plant_flag": 1
+   },
+   "export_ends_before_plant": {
+    "rounds": 3204,
+    "by_ending": {
+     "bomb_defused": 7,
+     "bomb_exploded": 19,
+     "ct_killed": 3110,
+     "time_ran_out": 68
+    }
+   },
+   "bomb_ended_rounds_without_plant_flag": {
+    "rounds": 411,
+    "first_rounds": 250,
+    "later_rounds": 161,
+    "by_cause": {
+     "plant_time_missing": {
+      "rounds": 257,
+      "first_rounds": 245,
+      "later_rounds": 12,
+      "equipment_missing": 251,
+      "starts_after_freeze_end": 246,
+      "first_rounds_equipment_missing": 245,
+      "first_rounds_starts_after_freeze_end": 245
+     },
+     "recording_cut_short": {
+      "rounds": 150,
+      "first_rounds": 3,
+      "later_rounds": 147,
+      "no_plant_in_the_record": 124,
+      "export_ends_before_the_recorded_plant": 26
+     },
+     "other": {
+      "rounds": 4,
+      "first_rounds": 2,
+      "later_rounds": 2,
+      "no_plant_in_the_record": 3,
+      "export_reaches_past_the_recorded_plant": 1
+     }
+    }
+   },
+   "recording_cut_short": {
+    "rounds": 1250,
+    "first_rounds": 35,
+    "later_rounds": 1215,
+    "share_of_rounds": 0.006542721353348826,
+    "recordings": 1125,
+    "states": 18663,
+    "share_of_states": 0.00560264032267942,
+    "by_ending": {
+     "bomb_defused": 53,
+     "bomb_exploded": 524,
+     "ct_killed": 265,
+     "t_killed": 275,
+     "time_ran_out": 133
+    }
+   }
+  },
+  "validation": {
+   "rounds": 41322,
+   "first_rounds": 1905,
+   "plant_recorded": {
+    "rounds": 22014,
+    "first_rounds": 1148,
+    "later_rounds": 20866
+   },
+   "plant_time_missing": {
+    "rounds": 175,
+    "first_rounds": 167,
+    "later_rounds": 8,
+    "with_plant_flag": 0,
+    "equipment_missing": 168,
+    "starts_after_freeze_end": 167,
+    "first_rounds_equipment_missing": 167,
+    "first_rounds_starts_after_freeze_end": 167,
+    "with_equipment_record": {
+     "rounds": 7,
+     "first_rounds": 0,
+     "later_rounds": 7,
+     "by_ending": {
+      "bomb_defused": 1,
+      "ct_killed": 4,
+      "t_killed": 2
+     }
+    },
+    "share_of_planted_rounds": 0.007949486690287999,
+    "share_of_planted_first_rounds": 0.14547038327526132,
+    "states": 2550,
+    "by_ending": {
+     "bomb_defused": 46,
+     "bomb_exploded": 23,
+     "ct_killed": 103,
+     "t_killed": 2,
+     "time_ran_out": 1
+    }
+   },
+   "equipment_missing": {
+    "rounds": 308,
+    "first_rounds": 304,
+    "later_rounds": 4,
+    "plant_recorded": 168,
+    "plant_time_missing": 168,
+    "with_plant_flag": 0
+   },
+   "starts_after_freeze_end": {
+    "rounds": 304,
+    "first_rounds": 304,
+    "later_rounds": 0,
+    "plant_recorded": 167,
+    "plant_time_missing": 167,
+    "with_plant_flag": 0
+   },
+   "export_ends_before_plant": {
+    "rounds": 639,
+    "by_ending": {
+     "bomb_defused": 4,
+     "bomb_exploded": 6,
+     "ct_killed": 622,
+     "time_ran_out": 7
+    }
+   },
+   "bomb_ended_rounds_without_plant_flag": {
+    "rounds": 115,
+    "first_rounds": 67,
+    "later_rounds": 48,
+    "by_cause": {
+     "plant_time_missing": {
+      "rounds": 69,
+      "first_rounds": 67,
+      "later_rounds": 2,
+      "equipment_missing": 68,
+      "starts_after_freeze_end": 67,
+      "first_rounds_equipment_missing": 67,
+      "first_rounds_starts_after_freeze_end": 67
+     },
+     "recording_cut_short": {
+      "rounds": 43,
+      "first_rounds": 0,
+      "later_rounds": 43,
+      "no_plant_in_the_record": 33,
+      "export_ends_before_the_recorded_plant": 10
+     },
+     "other": {
+      "rounds": 3,
+      "first_rounds": 0,
+      "later_rounds": 3,
+      "no_plant_in_the_record": 3,
+      "export_reaches_past_the_recorded_plant": 0
+     }
+    }
+   },
+   "recording_cut_short": {
+    "rounds": 297,
+    "first_rounds": 10,
+    "later_rounds": 287,
+    "share_of_rounds": 0.007187454624655147,
+    "recordings": 253,
+    "states": 4535,
+    "share_of_states": 0.006244621157354815,
+    "by_ending": {
+     "bomb_defused": 15,
+     "bomb_exploded": 134,
+     "ct_killed": 56,
+     "t_killed": 63,
+     "time_ran_out": 29
+    }
+   }
+  },
+  "test": {
+   "rounds": 40679,
+   "first_rounds": 1912,
+   "plant_recorded": {
+    "rounds": 21617,
+    "first_rounds": 1170,
+    "later_rounds": 20447
+   },
+   "plant_time_missing": {
+    "rounds": 172,
+    "first_rounds": 163,
+    "later_rounds": 9,
+    "with_plant_flag": 0,
+    "equipment_missing": 164,
+    "starts_after_freeze_end": 163,
+    "first_rounds_equipment_missing": 163,
+    "first_rounds_starts_after_freeze_end": 163,
+    "with_equipment_record": {
+     "rounds": 8,
+     "first_rounds": 0,
+     "later_rounds": 8,
+     "by_ending": {
+      "bomb_defused": 1,
+      "bomb_exploded": 1,
+      "ct_killed": 4,
+      "t_killed": 1,
+      "time_ran_out": 1
+     }
+    },
+    "share_of_planted_rounds": 0.007956700744784198,
+    "share_of_planted_first_rounds": 0.13931623931623932,
+    "states": 2531,
+    "by_ending": {
+     "bomb_defused": 39,
+     "bomb_exploded": 31,
+     "ct_killed": 100,
+     "t_killed": 1,
+     "time_ran_out": 1
+    }
+   },
+   "equipment_missing": {
+    "rounds": 296,
+    "first_rounds": 289,
+    "later_rounds": 7,
+    "plant_recorded": 164,
+    "plant_time_missing": 164,
+    "with_plant_flag": 0
+   },
+   "starts_after_freeze_end": {
+    "rounds": 290,
+    "first_rounds": 289,
+    "later_rounds": 1,
+    "plant_recorded": 163,
+    "plant_time_missing": 163,
+    "with_plant_flag": 0
+   },
+   "export_ends_before_plant": {
+    "rounds": 640,
+    "by_ending": {
+     "bomb_defused": 4,
+     "bomb_exploded": 6,
+     "ct_killed": 615,
+     "time_ran_out": 15
+    }
+   },
+   "bomb_ended_rounds_without_plant_flag": {
+    "rounds": 109,
+    "first_rounds": 68,
+    "later_rounds": 41,
+    "by_cause": {
+     "plant_time_missing": {
+      "rounds": 70,
+      "first_rounds": 68,
+      "later_rounds": 2,
+      "equipment_missing": 68,
+      "starts_after_freeze_end": 68,
+      "first_rounds_equipment_missing": 68,
+      "first_rounds_starts_after_freeze_end": 68
+     },
+     "recording_cut_short": {
+      "rounds": 38,
+      "first_rounds": 0,
+      "later_rounds": 38,
+      "no_plant_in_the_record": 28,
+      "export_ends_before_the_recorded_plant": 10
+     },
+     "other": {
+      "rounds": 1,
+      "first_rounds": 0,
+      "later_rounds": 1,
+      "no_plant_in_the_record": 1,
+      "export_reaches_past_the_recorded_plant": 0
+     }
+    }
+   },
+   "recording_cut_short": {
+    "rounds": 286,
+    "first_rounds": 6,
+    "later_rounds": 280,
+    "share_of_rounds": 0.007030654637527963,
+    "recordings": 262,
+    "states": 4310,
+    "share_of_states": 0.006056339413560861,
+    "by_ending": {
+     "bomb_defused": 6,
+     "bomb_exploded": 126,
+     "ct_killed": 45,
+     "t_killed": 70,
+     "time_ran_out": 39
+    }
+   }
+  },
+  "holdout": {
+   "rounds": 68348,
+   "first_rounds": 3177,
+   "plant_recorded": {
+    "rounds": 37067,
+    "first_rounds": 1971,
+    "later_rounds": 35096
+   },
+   "plant_time_missing": {
+    "rounds": 224,
+    "first_rounds": 212,
+    "later_rounds": 12,
+    "with_plant_flag": 0,
+    "equipment_missing": 213,
+    "starts_after_freeze_end": 213,
+    "first_rounds_equipment_missing": 212,
+    "first_rounds_starts_after_freeze_end": 212,
+    "with_equipment_record": {
+     "rounds": 11,
+     "first_rounds": 0,
+     "later_rounds": 11,
+     "by_ending": {
+      "bomb_exploded": 4,
+      "ct_killed": 3,
+      "t_killed": 4
+     }
+    },
+    "share_of_planted_rounds": 0.006043111123101411,
+    "share_of_planted_first_rounds": 0.10755961440892947,
+    "states": 3310,
+    "by_ending": {
+     "bomb_defused": 68,
+     "bomb_exploded": 42,
+     "ct_killed": 110,
+     "t_killed": 4
+    }
+   },
+   "equipment_missing": {
+    "rounds": 409,
+    "first_rounds": 408,
+    "later_rounds": 1,
+    "plant_recorded": 213,
+    "plant_time_missing": 213,
+    "with_plant_flag": 0
+   },
+   "starts_after_freeze_end": {
+    "rounds": 412,
+    "first_rounds": 411,
+    "later_rounds": 1,
+    "plant_recorded": 215,
+    "plant_time_missing": 213,
+    "with_plant_flag": 2
+   },
+   "export_ends_before_plant": {
+    "rounds": 1151,
+    "by_ending": {
+     "bomb_defused": 1,
+     "bomb_exploded": 11,
+     "ct_killed": 1122,
+     "time_ran_out": 17
+    }
+   },
+   "bomb_ended_rounds_without_plant_flag": {
+    "rounds": 180,
+    "first_rounds": 109,
+    "later_rounds": 71,
+    "by_cause": {
+     "plant_time_missing": {
+      "rounds": 110,
+      "first_rounds": 105,
+      "later_rounds": 5,
+      "equipment_missing": 106,
+      "starts_after_freeze_end": 106,
+      "first_rounds_equipment_missing": 105,
+      "first_rounds_starts_after_freeze_end": 105
+     },
+     "recording_cut_short": {
+      "rounds": 70,
+      "first_rounds": 4,
+      "later_rounds": 66,
+      "no_plant_in_the_record": 58,
+      "export_ends_before_the_recorded_plant": 12
+     },
+     "other": {
+      "rounds": 0,
+      "first_rounds": 0,
+      "later_rounds": 0,
+      "no_plant_in_the_record": 0,
+      "export_reaches_past_the_recorded_plant": 0
+     }
+    }
+   },
+   "recording_cut_short": {
+    "rounds": 515,
+    "first_rounds": 14,
+    "later_rounds": 501,
+    "share_of_rounds": 0.007534968104406859,
+    "recordings": 456,
+    "states": 7719,
+    "share_of_states": 0.006475252856988265,
+    "by_ending": {
+     "bomb_defused": 21,
+     "bomb_exploded": 224,
+     "ct_killed": 106,
+     "t_killed": 101,
+     "time_ran_out": 63
+    }
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
-"""Generate every table and figure of the CS2RB paper from released result files.
+"""Generate every table and figure of the CS2RB version 1.0 paper from released result files.
 
-  python paper/make_assets.py            # rewrites marked blocks in paper/CS2RB.md, writes paper/figures/*.png
+  python paper/make_assets.py            # rewrites marked blocks in paper/CS2RB_v1.0.md, writes paper/figures/*.png
 
 Inputs (all in the repository):
   data/dataset_manifest.json, data/matches.parquet, data/splits.parquet
@@ -61,7 +61,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results", type=Path, default=ROOT / "results")
     ap.add_argument("--data", type=Path, default=ROOT / "data")
-    ap.add_argument("--paper", type=Path, default=ROOT / "paper" / "CS2RB.md")
+    ap.add_argument("--paper", type=Path, default=ROOT / "paper" / "CS2RB_v1.0.md")
     ap.add_argument("--figures", type=Path, default=ROOT / "paper" / "figures")
     args = ap.parse_args()
     ev = json.loads((args.results / "evaluation" / "results.json").read_text())
